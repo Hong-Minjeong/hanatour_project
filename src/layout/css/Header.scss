@@ -10,6 +10,7 @@ $menuW: 110px;
 //clamp(최소, 기본, 최대)
 $mMenuFont: clamp(12px, 3.8vw, 24px);
 
+// 1뎁스나 눌리는 버튼들 공통 양식
 @mixin menu_btn($fontSize:1rem){
   background-color: transparent;
   border: none;
@@ -17,26 +18,35 @@ $mMenuFont: clamp(12px, 3.8vw, 24px);
   cursor: pointer;
 }
 
-ul,
-li,
-ol {
-  list-style: none;
+//검색창
+@mixin search_box($w, $ml, $btnSize){
+  position: relative;
+  margin-left: $ml;
+  width: $w;
+  height: 46px;
+  border-radius: 25px;
+  border: 2px solid $fontColor;
+
+  [type="text"] {
+    @include menu_btn;
+    padding: 0 10px;
+    width: 90%;
+    height: 100%;
+    outline: none;
+  }
+  [type="button"] {
+    @include menu_btn($btnSize);
+    position: absolute;
+    top: 9px;
+    right: 9px;
+  }
 }
 
-body {
-  overflow-x: hidden;
-}
+ul,li,ol { list-style: none; }
+body {  overflow-x: hidden; }
 
 //PC 헤더
 @media screen and (min-width:1025px) {
-  .logo_pc {
-    display: block;
-  }
-
-  .logo_tm {
-    display: none;
-  }
-
   .header_pc_wrap {
     display: block;
   }
@@ -79,27 +89,7 @@ body {
       align-items: center;
 
       .search_box {
-        position: relative;
-        margin-left: 20px;
-        width: 449px;
-        height: 46px;
-        border-radius: 25px;
-        border: 2px solid $fontColor;
-
-        [type="text"] {
-          padding: 0 10px;
-          width: 90%;
-          outline: none;
-          height: 100%;
-          @include menu_btn(1rem);
-        }
-
-        [type="button"] {
-          @include menu_btn(22px);
-          position: absolute;
-          top: 9px;
-          right: 9px;
-        }
+        @include search_box(449px, 20px, 22px);
       }
     }
   }
@@ -108,7 +98,6 @@ body {
   .gnb_pc {
     position: relative;
     border-top: 1px solid $grayColor;
-
     border-bottom: 1px solid $grayColor;
     z-index: 100;
 
@@ -133,7 +122,6 @@ body {
         align-items: stretch;
 
         >li {
-          position: static;
           width: $menuW;
           display: flex;
           align-items: center;
@@ -151,7 +139,6 @@ body {
             top: 100%;
             left: 0;
             width: 100%;
-            min-width: 140px;
             padding: 12px 0 12px $menuStart;
             background: none;
             gap: 40px;
@@ -272,11 +259,9 @@ body {
         }
       }
     }
-
-  }
-
-  .gnb_pc.all_open .depth1_pc>li:hover .depth2 {
-    display: none;
+    .all_open .depth1_pc>li:hover .depth2 {
+      display: none;
+    }
   }
 }
 
@@ -316,8 +301,6 @@ body {
     overflow: auto;
     scrollbar-width: none;
     white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: none;
 
     position: fixed;
     width: 100%;
@@ -345,27 +328,7 @@ body {
       justify-content: space-between;
 
       .search_box {
-        position: relative;
-        margin-left: 10px;
-        width: 85%;
-        height: 46px;
-        border-radius: 25px;
-        border: 2px solid $fontColor;
-
-        [type="text"] {
-          padding: 0 10px;
-          width: 90%;
-          outline: none;
-          height: 100%;
-          @include menu_btn(1rem);
-        }
-
-        [type="button"] {
-          @include menu_btn(1.25rem);
-          position: absolute;
-          top: 9px;
-          right: 9px;
-        }
+        @include search_box(85%, 10px, 1.25rem);
       }
 
       .btn_close {
@@ -431,19 +394,14 @@ body {
 
       li {
         font-size: $mMenuFont;
-        &::after {
+        &:not(:last-child)::after {
           content: '\00B7';
           margin: 0 8px;
         }
-
-        &:last-child::after {
-            content: '';
-          }
         }
       }
-    .m_nav_banner + .m_nav_bottom {
-      margin-top: 0;
-    }
-
+      .m_nav_banner + .m_nav_bottom {
+        margin-top: 0;
+      }
     }
   }
