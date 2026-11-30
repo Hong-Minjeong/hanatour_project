@@ -5,9 +5,9 @@ export const gnbMenu = [
   {
     id: 1,
     title: '해외여행',
-    path: '/', //여기 이름 정하면 그때 넣으면 될것 같아요 아래 sub 포함
+    path: '/international', //여기 이름 정하면 그때 넣으면 될것 같아요 아래 sub 포함
     sub: [
-      { id: 11, title: '해외여행 홈', path: '/' },
+      { id: 11, title: '해외여행 홈', path: '/international' },
     ],
   },
   { id: 2, title: '국내여행', path: '/r', 
@@ -58,7 +58,7 @@ export const gnbMenu = [
 export const utilMenu = [
   { id: 1, title: '로그인', path: '/login' },
   { id: 2, title: '회원가입', path: '/join' },
-  { id: 3, title: '고객센터', path: '/r' }, //path에 이동하려는 페이지 작성
+  { id: 3, title: '고객센터', path: '/' }, //path에 이동하려는 페이지 작성
 ];
 
 // 헤더 오른쪽: 아이콘 메뉴 ()
@@ -72,7 +72,7 @@ export const iconMenuPC = [
 // 태블릿,모바일
 export const iconMenuTM = [
   { id: 1, title: '홈',  path: '/', icon: faHouse }, 
-  { id: 2, title: '최근본상품', path: '/recent', icon: faClockRotateLeft },
+  { id: 2, title: '최근본상품', path: '/', icon: faClockRotateLeft },
   { id: 3, title: '마이페이지',  path: '/mypage', icon: faUser },
   { id: 4, title: '찜',  path: '/mypage', icon: faHeart },
 ];

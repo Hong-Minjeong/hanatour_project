@@ -10,9 +10,8 @@ import '../layout/css/Header.css'
 
 //링크 이동
 
-// 수정
-// 모바일 태블릿 상단(작은 로고 버튼, 토글 버튼, 뒤로가기 화살표, 제목영역)
-// 모바일 태블릿 내비게이션을 하나 더 만들어서 header안에 넣어두고, 내비게이션도 숨김. 모바일 태블릿 상단의 토글 버튼을 누르면 내비게이션이 나오도록 하는거
+// 수정 필요한거 
+// 모바일 태블릿 서브페이지 상단(뒤로가기 화살표, 제목영역)
 
 //플로트 (display none과 block으로 제어)
 //PC - 최근본상품+탑
@@ -70,7 +69,6 @@ function Header() {
         </div>
 
         {/* 네비게이션 열렸다가 닫혔다가 부분 */}
-        {/* 1번에서 배너 추가해야함 */}
         <nav className={isNavOpen ? 'm_nav on' : 'm_nav'}>
           <div className="m_nav_top">
             <div className="search_box">
@@ -88,7 +86,6 @@ function Header() {
                 <button type='button' onClick={()=>setActiveId(menu.id)}>{menu.title}</button>
               </li>
             })}
-
           </ul>
           <ul className='m_depth2'>
             {activeMenu.sub.map(function(item){
@@ -97,6 +94,13 @@ function Header() {
               </li>
             })}
           </ul>
+
+            {/* 1번일때 배너 추가 */}
+            {activeId === 1 &&(
+              <div className='m_nav_banner'>
+                <img src={`${process.env.PUBLIC_URL}/images/header/tm_nav_banner.jpg`} alt="광고 배너" />
+              </div>
+            )}
 
           <ul className='m_nav_bottom'>
             <li><Link to="/">고객센터</Link></li>

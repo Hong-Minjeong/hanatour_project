@@ -9,6 +9,10 @@ import './layout/css/common.css';
 import Header from './layout/Header';
 import Footer from './layout/Footer';
 import Main from './pages/Main';
+import International from './pages/International.jsx';
+import Join from './pages/Join'
+import Login from './pages/Login.jsx'
+import Mypage from './pages/Mypage.jsx'
 
 function App() {
   return (
@@ -17,6 +21,10 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Main />} />
+          <Route path="/international" element={<International />} />
+          <Route path='/join' element={<Join/>} />
+          <Route path='/login' element={<Login/>} />
+          <Route path='/mypage' element={<Mypage/>} />
           <Route path="*" element={<Main />} />
         </Routes>
         <Footer />
