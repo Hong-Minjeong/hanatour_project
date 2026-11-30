@@ -1,5 +1,6 @@
 import React from 'react'
 import { BrowserRouter , Routes, Route } from 'react-router';
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import './layout/css/Reset.css'; //초기화
 import './layout/css/App.css'; //공통
 import './layout/css/common.css';
