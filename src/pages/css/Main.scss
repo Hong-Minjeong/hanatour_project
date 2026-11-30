@@ -9,7 +9,7 @@
   border:1px solid c.$mainColor1;
   border-radius:10px;
   padding:22px 60px 22px 20px;
-  margin:16px 15px 0 0;
+  margin:16px 0 0 0;
   line-height:22px;
 }
 //여행정보 입력폼 검색버튼 서식 
@@ -23,11 +23,35 @@
   font-size:22px;
   line-height:22px;
 }
+//컨트롤 버튼 서식
+@mixin controlButton{
+  .controlButton{
+    >.controlButtonList{
+      display:flex;
+      gap:1%;
+      justify-content:center;
+      margin:20px 0 0 0;
+      >.controlButtonBullet{
+        width:10px;
+        height:10px;
+        background:c.$grayColor;
+        border-radius:50px;
+      }
+      >.checkedBullet{
+        width:26px;
+        background:c.$mainColor1;
+      }
+    }
+  }
+}
 //@mixin
 
+//main서식
+main{
+  font-family:c.$baseFont, Arial, sans-serif;
+}
 //MainSlide 섹션 서식
 .heroSection{
-  font-family:c.$baseFont, Arial, sans-serif;
   //메인슬라이드 서식
   >.mainSlide{
     position:relative;
@@ -85,7 +109,7 @@
     >.dtInputFormInner{
       width:c.$baseWidth;
       margin:0 auto;
-      padding:30px;
+      padding:30px 1%;
       font-size:22px;
       color:c.$fontColor;
       //해외/국내 탭메뉴 서식
@@ -108,7 +132,7 @@
       //정보입력폼 + 검색버튼 서식
       >.inputInfoList{
         display:flex;
-        gap:10px;
+        gap:24px;
         >.dt{
           @include inputInfo;
           width:320px;
@@ -133,7 +157,6 @@
 
 //Timedeal 섹션 서식
 .timedealSection{
-  font-family:c.$baseFont, Arial, sans-serif;
   font-size:26px;
   margin:60px 0;
   >.timedealContentBox{
@@ -142,7 +165,7 @@
       margin-bottom:20px;
       font-weight:400;
     }
-    width:c.$baseWidth;
+    width:93%;
     margin:0 auto;
     >.timedealContentList{
       display:flex;
@@ -151,6 +174,72 @@
       >.timedealContent{
         width:100%;
       }
+    }
+  }
+}
+
+//Abroad 섹션 서식
+.abroadSection{
+  margin:60px 0;
+  position:relative;
+  >.abroadContentBox{
+    width:c.$baseWidth;
+    margin:0 auto;
+    position:relative;
+    >h2{//해외여행 테마 주제 서식
+      position:absolute;
+      top:96px; left:4%;
+      width:140px;
+      line-height:50px;
+      font-size:34px;
+      color:c.$whiteColor;
+    }
+    >img{//해외여행 테마 이미지 서식
+      display:block;
+      width:400px;
+      border-radius:10px;
+    }
+    >.abroadContentList{//카드디자인 목록 서식
+      position:absolute;
+      top:80px; right:0;
+      display:flex;
+      width:78%;
+    }
+    >.controlButton{//컨트롤 버튼 서식
+      @include controlButton;
+    }
+  }
+}
+
+//Local 섹션 서식
+.localSection{
+  margin:60px 0;
+  position:relative;
+  >.localContentBox{
+    width:c.$baseWidth;
+    margin:0 auto;
+    position:relative;
+    >h2{//해외여행 테마 주제 서식
+      position:absolute;
+      top:96px; left:4%;
+      width:140px;
+      line-height:50px;
+      font-size:34px;
+      color:c.$whiteColor;
+    }
+    >img{//해외여행 테마 이미지 서식
+      display:block;
+      width:400px;
+      border-radius:10px;
+    }
+    >.localContentList{//카드디자인 목록 서식
+      position:absolute;
+      top:80px; right:0;
+      display:flex;
+      width:78%;
+    }
+    >.controlButton{
+      @include controlButton;
     }
   }
 }

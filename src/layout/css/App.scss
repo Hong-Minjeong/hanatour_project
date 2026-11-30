@@ -33,3 +33,21 @@ $subColor3: #3F87DC;
 
 // 카드 그림자
 $cardShadow: 0px 4px 16px rgba(17, 17, 17, 0.15);
+
+//@mixin
+//태그서식(흰배경)
+@mixin Tag1{
+  border:1px solid $mainColor1;
+  border-radius:5px;
+  padding:4px 14px;
+  background:$whiteColor;
+  color:$mainColor1;
+}
+//태그서식(색배경)
+@mixin Tag2{
+  border:1px solid $mainColor1;
+  border-radius:5px;
+  padding:4px 14px;
+  background:$mainColor1;
+  color:$whiteColor;
+}

@@ -1,45 +1,45 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
-.timedealCarddesign {
-  width: 280px;
+.carddesign {
+  width: 93%;
   color: #333333;
   position: relative;
   display: flex;
   flex-direction: column;
 }
-.timedealCarddesign > img {
+.carddesign > img {
   display: block;
   width: 100%;
   border-radius: 10px;
   -o-object-fit: cover;
      object-fit: cover;
 }
-.timedealCarddesign > h3 {
+.carddesign > h3 {
   font-size: 18px;
   margin-top: 24px;
 }
-.timedealCarddesign > .tCost {
+.carddesign > .tCost {
   font-size: 16px;
   color: #848484;
   text-decoration: line-through;
   margin: 8px 0 6px 0;
 }
-.timedealCarddesign > .dCost {
+.carddesign > .dCost {
   font-size: 24px;
   font-weight: bold;
 }
-.timedealCarddesign > .dCost > .dRate {
+.carddesign > .dCost > .dRate {
   color: #f00;
   margin-right: 6px;
 }
-.timedealCarddesign > .dCost > .won {
+.carddesign > .dCost > .won {
   font-size: 20px;
   font-weight: normal;
 }
-.timedealCarddesign > .departureDate {
+.carddesign > .departureDate {
   font-size: 16px;
   margin-top: 6px;
 }
-.timedealCarddesign > .timedealTagBox {
+.carddesign > .TagBox {
   position: absolute;
   top: 10px;
   left: 4%;
@@ -47,14 +47,14 @@
   display: flex;
   gap: 6px;
 }
-.timedealCarddesign > .timedealTagBox > .timedealTag1 {
+.carddesign > .TagBox > .Tag1 {
   border: 1px solid #5E2BB8;
   border-radius: 5px;
   padding: 4px 14px;
   background: #ffffff;
   color: #5E2BB8;
 }
-.timedealCarddesign > .timedealTagBox > .timedealTag2 {
+.carddesign > .TagBox > .Tag2 {
   border: 1px solid #5E2BB8;
   border-radius: 5px;
   padding: 4px 14px;

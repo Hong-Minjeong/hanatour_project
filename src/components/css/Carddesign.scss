@@ -2,28 +2,10 @@
 // 변수 사용례) c.$baseWidth = 1200px
 @use '../../layout/css/App.scss' as c;
 
-// @mixin
-//타임딜 태그서식(흰배경)
-@mixin timedealTag1{
-  border:1px solid c.$mainColor1;
-  border-radius:5px;
-  padding:4px 14px;
-  background:c.$whiteColor;
-  color:c.$mainColor1;
-}
-//타임딜 태그서식(색배경)
-@mixin timedealTag2{
-  border:1px solid c.$mainColor1;
-  border-radius:5px;
-  padding:4px 14px;
-  background:c.$mainColor1;
-  color:c.$whiteColor;
-}
-// @mixin
 
 //카드디자인 서식
-.timedealCarddesign{
-  width:280px;
+.carddesign{
+  width:93%;
   color:c.$fontColor;
   position:relative;
   display:flex;
@@ -60,17 +42,17 @@
     font-size:c.$baseFontSize;
     margin-top:6px;
   }
-  >.timedealTagBox{//타임딜 태그영역 박스
+  >.TagBox{//타임딜 태그영역 박스
     position:absolute;
     top:10px; left:4%;
     font-size:16px;
     display:flex;
     gap:6px;
-    >.timedealTag1{
-      @include timedealTag1;
+    >.Tag1{
+      @include c.Tag1;
     }
-    >.timedealTag2{
-      @include timedealTag2;
+    >.Tag2{
+      @include c.Tag2;
     }
   }
 }
