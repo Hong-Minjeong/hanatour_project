@@ -10,6 +10,12 @@ import Header from './layout/Header';
 import Footer from './layout/Footer';
 import Main from './pages/Main';
 
+// 페이지
+import Join from './pages/Join';
+import Login from './pages/Login';
+import International from './pages/International';
+import Mypage from './pages/Mypage';
+
 function App() {
   return (
     <>
@@ -17,6 +23,10 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Main />} />
+          <Route path="/international" element={<International />} />
+          <Route path="/mypage" element={<Mypage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/join" element={<Join />} />
           <Route path="*" element={<Main />} />
         </Routes>
         <Footer />
