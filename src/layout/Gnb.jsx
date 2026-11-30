@@ -16,7 +16,7 @@ function Gnb() {
 
   return (
     <>
-      <nav>
+      <nav id='gnb_pc' className={isAllOpen ? 'gnb_pc all_open' : 'gnb_pc'}>
         <div className='header_pc'>
           <button type='button' className='btn_all' onClick={() => setIsAllOpen(!isAllOpen)} >
             <FontAwesomeIcon icon={faBars} />
@@ -60,17 +60,17 @@ function Gnb() {
           <div className="all_menu">
             <div className='all_menu_wrap'>
               {gnbMenu.map((menu) => (
-              <dl key={menu.id}>
-                <dt>{menu.title}</dt>
+              <ul key={menu.id}>
+                <li>{menu.title}</li>
                 {menu.sub.map((item) => (
-                  <dd key={item.id}><Link to={item.path}>{item.title}</Link></dd>
+                  <li key={item.id}><Link to={item.path}>{item.title}</Link></li>
                 ))}
-              </dl>
+              </ul>
             ))}
 
             {/* 전체메뉴 닫기 버튼 */}
             <button type="button" className="btn_close" onClick={() => setIsAllOpen(false)}>
-              <FontAwesomeIcon icon={faX} onClick={() => setIsAllOpen(!isAllOpen)} />
+              <FontAwesomeIcon icon={faX}/>
             </button>
             </div>
           </div>
