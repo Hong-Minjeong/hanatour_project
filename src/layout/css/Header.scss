@@ -10,33 +10,98 @@ $menuW: 110px;
 //clamp(최소, 기본, 최대)
 $mMenuFont: clamp(12px, 3.8vw, 24px);
 
-@mixin menu_btn($fontSize:1rem){
+// 1뎁스나 눌리는 버튼들 공통 양식
+@mixin menu_btn($fontSize: 1rem) {
   background-color: transparent;
   border: none;
   font-size: $fontSize;
   cursor: pointer;
 }
 
-ul,
-li,
-ol {
-  list-style: none;
+//검색창
+@mixin search_box($w, $ml, $btnSize) {
+  position: relative;
+  margin-left: $ml;
+  width: $w;
+  height: 46px;
+  border-radius: 25px;
+  border: 2px solid $fontColor;
+
+  [type="text"] {
+    @include menu_btn;
+    padding: 0 10px;
+    width: 90%;
+    height: 100%;
+    outline: none;
+    font-size: 1.125rem;
+  }
+
+  [type="button"] {
+    @include menu_btn($btnSize);
+    position: absolute;
+    top: 9px;
+    right: 9px;
+  }
+}
+
+// 닫기 버튼(PC 전체 패널, 태블릿모바일 네비)
+@mixin close_btn {
+  @include menu_btn;
+  margin-left: auto;
+  align-self: flex-start;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+
+  // 선 두 개
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 4px;
+    background-color: $fontColor;
+    border-radius: 50px;
+  }
+
+  &::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  &::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
 }
 
 body {
   overflow-x: hidden;
 }
 
+header {
+  color: $fontColor;
+  font-weight: 500;
+  color: #333;
+  font-family: "pretendard";
+}
+
+button {
+  color: #333;
+  font-family: "pretendard";
+}
+
 //PC 헤더
 @media screen and (min-width:1025px) {
-  .logo_pc {
-    display: block;
-  }
-
-  .logo_tm {
-    display: none;
-  }
-
   .header_pc_wrap {
     display: block;
   }
@@ -79,27 +144,7 @@ body {
       align-items: center;
 
       .search_box {
-        position: relative;
-        margin-left: 20px;
-        width: 449px;
-        height: 46px;
-        border-radius: 25px;
-        border: 2px solid $fontColor;
-
-        [type="text"] {
-          padding: 0 10px;
-          width: 90%;
-          outline: none;
-          height: 100%;
-          @include menu_btn(1rem);
-        }
-
-        [type="button"] {
-          @include menu_btn(22px);
-          position: absolute;
-          top: 9px;
-          right: 9px;
-        }
+        @include search_box(449px, 20px, 22px);
       }
     }
   }
@@ -108,7 +153,6 @@ body {
   .gnb_pc {
     position: relative;
     border-top: 1px solid $grayColor;
-
     border-bottom: 1px solid $grayColor;
     z-index: 100;
 
@@ -124,7 +168,16 @@ body {
       .btn_all {
         width: $btnAllW;
         @include menu_btn(16px);
-        line-height: 16px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        line-height: 1;
+
+        svg {
+          vertical-align: 0;
+        }
       }
 
       // 1뎁스
@@ -133,14 +186,31 @@ body {
         align-items: stretch;
 
         >li {
-          position: static;
           width: $menuW;
           display: flex;
-          align-items: center;
 
           >a {
-            display: block;
+            display: flex;
+            align-items: center;
             padding: 15px 0;
+            line-height: 1;
+            position: relative;
+
+            &::after {
+              content: '';
+              position: absolute;
+              bottom: -2px;
+              left: 0;
+              width: 0;
+              height: 3px;
+              background-color: $mainColor1;
+              transition: width 0.3s;
+              z-index: 1001;
+            }
+          }
+
+          &:hover > a::after {
+            width: 100%;
           }
 
           .depth2 {
@@ -151,7 +221,6 @@ body {
             top: 100%;
             left: 0;
             width: 100%;
-            min-width: 140px;
             padding: 12px 0 12px $menuStart;
             background: none;
             gap: 40px;
@@ -168,6 +237,7 @@ body {
               transform: translateX(-50%);
               background: #ffffff;
               z-index: -1;
+              box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
             }
 
             li a {
@@ -178,7 +248,6 @@ body {
           }
 
           // 마우스 올리면 보이게
-          // 헤더 호버 애니메이션 (글씨가 보라색으로 된다던가... 확인필요)
           &:hover .depth2 {
             display: flex;
           }
@@ -209,6 +278,83 @@ body {
               text-align: center;
             }
           }
+
+          &.my_menu {
+            position: relative;
+
+            &:hover .my_hover_drop {
+              display: block;
+            }
+          }
+
+          .my_hover_drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            margin-top: 10px;
+            background: $whiteColor;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            z-index: 200;
+
+            .drop_title {
+              padding: 12px 15px;
+              background: $mainColor1;
+              color: $whiteColor;
+              font-size: 13px;
+              border-radius: 8px 8px 0 0;
+            }
+
+            .drop_body {
+              padding: 10px 15px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+
+              ul{
+                padding: 5px 0;
+                &:not(:last-child){
+                  border-bottom: 1px solid $fontColor;
+                }
+                li{
+                  a{
+                    font-size: 13px;
+                    line-height: 16px;
+                  }
+                }
+              }
+
+              .btn_login,
+              .btn_join {
+                display: block;
+                padding: 10px 0;
+                border-radius: 4px;
+                text-align: center;
+                font-size: 13px;
+              }
+
+              .btn_login {
+                background-color: $subColor1;
+              }
+
+              .btn_join {
+                background: #eee;
+              }
+            }
+
+            &::before {
+              content: '';
+              position: absolute;
+              bottom: 100%;
+              left: 50%;
+              transform: translateX(-50%);
+              border: 8px solid transparent;
+              border-bottom-color: $mainColor1;
+            }
+          }
         }
       }
     }
@@ -222,6 +368,7 @@ body {
       width: 100%;
       background-color: $whiteColor;
       z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 
       .all_menu_wrap {
         width: $baseWidth;
@@ -230,6 +377,7 @@ body {
         display: flex;
         gap: 40px;
         box-sizing: border-box;
+        
 
         ul {
           flex: 1;
@@ -239,6 +387,7 @@ body {
             &:first-child {
               font-size: 18px;
               padding-bottom: 20px;
+              font-weight: bold;
 
               &::after {
                 content: '';
@@ -259,26 +408,16 @@ body {
           }
         }
       }
-
       .btn_close {
-        margin-left: auto;
-        align-self: flex-start;
-        @include menu_btn(30px);
-        padding: 0;
-        width: 30px;
-
-        svg {
-          width: 100%;
-        }
+        @include close_btn;
       }
     }
-
+    //열려있으면 호버해도 안보이게
+    &.all_open .depth1_pc>li:hover .depth2 {
+      display: none;
+    }
   }
-
-  .gnb_pc.all_open .depth1_pc>li:hover .depth2 {
-    display: none;
-  }
-}
+} 
 
 // 모바일 태블릿
 @media screen and (max-width:1024px) {
@@ -290,7 +429,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
+    padding: 4%;
 
     .m_logo a {
       display: block;
@@ -308,6 +447,14 @@ body {
       @include menu_btn(50px);
       width: 50px;
       height: 50px;
+      padding: 0; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      svg {
+        width: 100%;
+        height: 100%;
+      }
     }
   }
 
@@ -316,8 +463,6 @@ body {
     overflow: auto;
     scrollbar-width: none;
     white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: none;
 
     position: fixed;
     width: 100%;
@@ -345,54 +490,31 @@ body {
       justify-content: space-between;
 
       .search_box {
-        position: relative;
-        margin-left: 10px;
-        width: 85%;
-        height: 46px;
-        border-radius: 25px;
-        border: 2px solid $fontColor;
-
-        [type="text"] {
-          padding: 0 10px;
-          width: 90%;
-          outline: none;
-          height: 100%;
-          @include menu_btn(1rem);
-        }
-
-        [type="button"] {
-          @include menu_btn(1.25rem);
-          position: absolute;
-          top: 9px;
-          right: 9px;
-        }
+        @include search_box(85%, 10px, 1.25rem);
       }
 
       .btn_close {
-        @include menu_btn(2rem);
-        margin-left: 10px;
-        padding: 0;
-        svg{
-            width: 100%;
-        }
+        @include close_btn;
       }
 
     }
 
     .m_depth1 {
-      margin-top: 2%;
+      margin-top: 5%;
       display: flex;
-      justify-content: space-between; 
+      justify-content: space-between;
+
       li {
         flex-shrink: 0; // 탭이 찌그러지지 않게
       }
+
       button {
         @include menu_btn($mMenuFont);
         padding: 0 0 6px;
       }
-      
+
       li.active button {
-        border-bottom: 2px solid $mainColor1;
+        border-bottom: 5px solid $mainColor1;
         font-weight: bold;
       }
     }
@@ -431,19 +553,16 @@ body {
 
       li {
         font-size: $mMenuFont;
-        &::after {
+
+        &:not(:last-child)::after {
           content: '\00B7';
           margin: 0 8px;
         }
-
-        &:last-child::after {
-            content: '';
-          }
-        }
       }
-    .m_nav_banner + .m_nav_bottom {
+    }
+
+    .m_nav_banner+.m_nav_bottom {
       margin-top: 0;
     }
-
-    }
   }
+}

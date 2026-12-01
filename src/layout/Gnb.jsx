@@ -4,7 +4,7 @@
 //맨 오른쪽 아이콘 메뉴 3개
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBars, faX } from '@fortawesome/free-solid-svg-icons';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { Link } from 'react-router';
 import React, { useState } from 'react'
 import '../layout/css/Header.css'
@@ -13,6 +13,8 @@ import { gnbMenu, iconMenuPC } from '../data/menuData';
 function Gnb() {
   // 전체 메뉴 버튼 눌렀는지 확인
   const [isAllOpen, setIsAllOpen] = useState(false);
+  // 마이메뉴 호버 변경되는지 체크하는 함수
+  const isLoggedIn = false;
 
   return (
     <>
@@ -23,6 +25,7 @@ function Gnb() {
             <span>전체메뉴</span>
           </button>
 
+          {/* 1뎁스 - 해외여행 ~ 혜택 */}
           <ul className="depth1_pc">
             {gnbMenu.map((menu) => (
               <li key={menu.id}>
@@ -42,36 +45,75 @@ function Gnb() {
             ))}
           </ul>
 
+          {/* 마이페이지, 찜 */}
           <ul className="icon_menu">
             {iconMenuPC.map((menu) => (
-              <li key={menu.id}>
+              <li key={menu.id} className={menu.id === 1 ? 'my_menu' : ''}>
                 <Link to={menu.path}>
                   <FontAwesomeIcon icon={menu.icon} />
                   <span>{menu.title}</span>
                 </Link>
+
+                {menu.id === 1 && (
+                  // 마이메뉴 호버했을때, 로그인 전, 로그인 후
+                  <div className='my_hover_drop'>
+                    {isLoggedIn ? (
+                      // 로그인 했을때 보이는 호버 메뉴, 000님에는 추후 로그인 유저의 name값을 받아오도록 수정.
+                      <>
+                        <p className="drop_title">000님, 반갑습니다.</p>
+                        <div className="drop_body">
+                          <ul>
+                            <li><Link to="/mypage">예약내역</Link></li>
+                            <li><Link to="/mypage">찜</Link></li>
+                          </ul>
+                          <ul>
+                            <li><Link to="/mypage">쿠폰(0)</Link></li>
+                            <li><Link to="/mypage">상품권(0)</Link></li>
+                            <li><Link to="/mypage">기프트카드(0)</Link></li>
+                            <li><Link to="/mypage">마일리지 0</Link></li>
+                          </ul>
+                          <ul>
+                            <li><Link to="/mypage">마이페이지</Link></li>
+                            <li><Link to="/mypage">참여내역</Link></li>
+                            <li><Link to="/mypage">1:1문의하기</Link></li>
+                            <li><Link to="/mypage">개인정보수정</Link></li>
+                          </ul>
+                        </div>
+                      </>
+                    ) : (
+                      // 로그인 안했을때 보이는 호버 메뉴
+                      <>
+                        <p className='drop_title'>마이메뉴는 <br/>회원 전용 메뉴입니다.</p>
+                        <div className="drop_body">
+                          <Link to="/login" className="btn_login">로그인</Link>
+                          <Link to="/join" className="btn_join">회원가입</Link>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         </div>
-
 
         {/* 전체메뉴 패널 */}
         {isAllOpen && (
           <div className="all_menu">
             <div className='all_menu_wrap'>
               {gnbMenu.map((menu) => (
-              <ul key={menu.id}>
-                <li>{menu.title}</li>
-                {menu.sub.map((item) => (
-                  <li key={item.id}><Link to={item.path}>{item.title}</Link></li>
-                ))}
-              </ul>
-            ))}
+                <ul key={menu.id}>
+                  <li>{menu.title}</li>
+                  {menu.sub.map((item) => (
+                    <li key={item.id}><Link to={item.path}>{item.title}</Link></li>
+                  ))}
+                </ul>
+              ))}
 
-            {/* 전체메뉴 닫기 버튼 */}
-            <button type="button" className="btn_close" onClick={() => setIsAllOpen(false)}>
-              <FontAwesomeIcon icon={faX}/>
-            </button>
+              {/* 전체메뉴 닫기 버튼 */}
+              <button type="button" className="btn_close" onClick={() => setIsAllOpen(false)}>
+                <span className="blind">닫기</span>
+              </button>
             </div>
           </div>
         )}

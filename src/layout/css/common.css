@@ -3,4 +3,8 @@ a {
   color: #333333;
   font-size: 16px;
   text-decoration: none;
+}
+
+ul, li, ol {
+  list-style: none;
 }/*# sourceMappingURL=common.css.map */
