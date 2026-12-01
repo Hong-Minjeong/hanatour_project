@@ -16,6 +16,10 @@ max-width: $baseWidth;
 margin: 0 auto;
 }
 
+.toggleArrow{
+    display: none; //화살표 숨김
+}
+
 .footerTop{
     display: flex;
     justify-content: space-between;
@@ -133,4 +137,163 @@ padding: 20px 0px 20px 0px;
     .footerAwardsRight > img{
         margin-left: 20px;}
     
+}
+
+// 태블릿 영역
+
+.footerQuickBar, .footerSnsTablet{
+    display: none; //pc에서 숨김
+}
+
+@media (max-width:1024px){
+
+    // 상단(footerTop)에 있던 sns숨김
+    .footerTop .footerSns{
+        display: none;
+    }
+
+    .footerSnsTablet{
+        display: block;
+        width: 100%;
+
+        img{
+            margin: 5px 20px 16px 0!important;
+        }
+    }
+
+    .footerInner{
+        padding: 0 20px; //좌우여백확보
+    }
+    .companyToggle{
+        cursor: pointer;
+    }
+
+    .companyDetails, .footerContact{
+        display: none;
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    .companyDetails.isOpen, .footerContact.isOpen{
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: companyFadeIn 0.22s ease;
+    }
+
+    .toggleArrow{
+        display: inline-block;
+        margin-left: 6px;
+        font-size: $smallFontSize;
+    }
+
+    .footerQuickBar{
+        display: flex;
+        border-bottom: 1px solid $grayColor;
+
+        .quickItem{
+            width: 50%;
+            flex: 1;
+            text-align: center;
+            padding: 14px 10px;
+            
+            a {
+                font-size: $baseFontSize;
+            }
+
+            &:first-child{
+                border-right: 1px solid $grayColor;
+            }
+        }
+    }
+
+    .footerTop{
+        display: block;
+
+    }
+
+    .footerNav{
+        width: 100%;
+        padding: 16px 0;
+
+        >ul{
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        span{
+            display: none;
+        }
+
+        li{
+            display: flex;
+            align-items: center;
+        }
+        li:not(:last-child)::after{
+            content: "·";
+            margin-right: 6px;
+            color: $grayColor;
+        }
+    }
+
+    .footerSns{
+        width: 100%;
+        img{
+            margin: 20px 20px 20px 0px;
+        }
+    }
+    
+    .footerMiddle{
+        display: block;
+    }
+
+    .footerNotice{
+        margin: 5px 0;
+        line-height: 1.8;
+    }
+
+    .footerEscrow{
+        margin-bottom: 25px;
+    }
+}
+
+// 모바일 영역
+@media (max-width:767px){
+    .footerAwards{
+        width: 100%;
+        display: block;
+        .footerAwardsLeft{
+            display: block;
+        }
+        .footerAwardsRight > img{
+            margin-left: 0;
+            padding-right: 10px;
+            width: 40px;
+        }
+    }
+
+    
+    .footerNav > ul{
+        gap: 5px;
+    }
+
+    .footerNotice .indentLine{
+        padding-left: 0px;
+    }
+
+    .footerCopyright{
+        font-size: 11px;
+    }
+}
+
+@keyframes companyFadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
