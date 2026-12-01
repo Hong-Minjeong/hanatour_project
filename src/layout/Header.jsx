@@ -3,19 +3,10 @@ import React, { useState } from 'react'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from 'react-router';
 import { utilMenu, gnbMenu } from '..//data/menuData';
-import { faMagnifyingGlass, faBars, faX } from '@fortawesome/free-solid-svg-icons';
+import { faMagnifyingGlass, faBars } from '@fortawesome/free-solid-svg-icons';
 
 import Gnb from './Gnb';
 import '../layout/css/Header.css'
-
-//링크 이동
-
-// 수정 필요한거 
-// 모바일 태블릿 서브페이지 상단(뒤로가기 화살표, 제목영역)
-
-//플로트 (display none과 block으로 제어)
-//PC - 최근본상품+탑
-//모바일 태블릿 - 탑버튼 + 최근본상품,예약내용,찜
 
 function Header() {
   const [isNavOpen, setIsNavOpen] = useState(false); // 모바일 nav 열림
@@ -26,6 +17,7 @@ function Header() {
     <>
       <header>
         <div className='header_pc_wrap'>
+          {/* 헤더 상단 - 작은글씨 ~ 로고, 검색창 */}
           <div className="header_top">
             {/* 로그인, 회원가입... */}
             <ul className="util">
@@ -56,7 +48,7 @@ function Header() {
           <Gnb />
         </div>
 
-        {/* 모바일 헤더 */}
+        {/* 태블릿, 모바일 - 헤더 */}
         <div className="m_top">
           <h1 className="m_logo">
             <Link to="/">
@@ -68,7 +60,7 @@ function Header() {
           </button>
         </div>
 
-        {/* 네비게이션 열렸다가 닫혔다가 부분 */}
+        {/* 태블릿, 모바일 - 네비게이션 열고 닫힘 부분 */}
         <nav className={isNavOpen ? 'm_nav on' : 'm_nav'}>
           <div className="m_nav_top">
             <div className="search_box">
@@ -76,7 +68,7 @@ function Header() {
               <button type="button"><FontAwesomeIcon icon={faMagnifyingGlass} /></button>
             </div>
             <button type="button" className="btn_close" onClick={() => setIsNavOpen(false)}>
-              <FontAwesomeIcon icon={faX} />
+              <span className="blind">닫기</span>
             </button>
           </div>
 
@@ -109,7 +101,6 @@ function Header() {
           </ul>
 
         </nav>
-
       </header>
     </>
   )
