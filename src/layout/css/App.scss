@@ -51,3 +51,66 @@ $cardShadow: 0px 4px 16px rgba(17, 17, 17, 0.15);
   background:$mainColor1;
   color:$whiteColor;
 }
+
+//입력폼 서식(흰배경)
+@mixin inputInfoLayout1 {
+  border:1px solid $mainColor1;
+  border-radius:10px;
+  padding:22px 60px 22px 20px;
+  margin:16px 0 0 0;
+  line-height:22px;
+}
+//입력폼 서식(색배경)
+@mixin inputInfoLayout2 {
+  border:1px solid $whiteColor;
+  background:$mainColor1;
+  color:$whiteColor;
+  border-radius:10px;
+  padding:22px 60px 22px 20px;
+  margin:16px 0 0 0;
+  line-height:22px;
+}
+
+//버튼 서식(흰배경)
+@mixin inputSubmitLayout1 {
+  border:1px solid $mainColor1;
+  background:$whiteColor;
+  border-radius:50px;
+  padding:22px 60px;
+  margin:16px 0 0 0;
+  font-size:22px;
+  line-height:22px;
+}
+//버튼 서식(색배경)
+@mixin inputSubmitLayout2 {
+  border:1px solid $mainColor1;
+  background:$mainColor1;
+  color:$whiteColor;
+  border-radius:50px;
+  padding:22px 60px;
+  margin:16px 0 0 0;
+  font-size:22px;
+  line-height:22px;
+}
+
+//컨트롤 버튼 서식
+@mixin controlButton{
+  .controlButton{
+    >.controlButtonList{
+      display:flex;
+      gap:1%;
+      justify-content:center;
+      margin:20px 0 0 0;
+      >.controlButtonBullet{
+        width:10px;
+        height:10px;
+        background:$grayColor;
+        border-radius:50px;
+      }
+      >.checkedBullet{
+        width:26px;
+        background:$mainColor1;
+      }
+    }
+  }
+}
