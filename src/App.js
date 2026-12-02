@@ -13,7 +13,7 @@ import Main from './pages/Main';
 // 페이지
 import Join from './pages/Join';
 import Login from './pages/Login';
-import International from './pages/International';
+import International from './pages/International/International';
 import Mypage from './pages/Mypage';
 
 function App() {

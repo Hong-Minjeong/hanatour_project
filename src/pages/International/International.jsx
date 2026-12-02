@@ -1,6 +1,7 @@
 import React from 'react'
-// import a from '..//data/international.json';
-import Productlist from '../components/products/Productlist'
+
+import '../css/RegionList.css';
+import RegionList from './RegionList'
 
 function International() {
   return (
@@ -9,8 +10,9 @@ function International() {
       {/* 연령대별 인기 여행지 */}
       {/* 미주 캐나다, 영국, 일본, 홍콩 */}
       {/* 광고 배너 2개 */}
-      {/* 동남아, 유럽, 일본, 중앙아시아, 괌/사이판/호주 4개씩 */}
-      <Productlist/>
+
+      {/* 동남아~ 부터 괌사이판까지. 개별 카드 형식은 ProductCard.js에 디자인은 ProductsCardDesign.scss에 */}
+      <RegionList/>
       
     </>
   )

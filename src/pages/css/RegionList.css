@@ -1,0 +1,42 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.regionList {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.regionList .regionListTop {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 0;
+}
+.regionList .regionListTop > h3 {
+  font-size: 26px;
+  font-weight: 500;
+}
+.regionList .regionListTop > p {
+  font-size: 13px;
+}
+.regionList .regionListTop ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .regionList {
+    width: 96%;
+    padding: 1% 2%;
+  }
+}
+@media screen and (max-width: 767px) {
+  .regionList {
+    width: 96%;
+    padding: 1% 2%;
+  }
+  .regionList .regionListTop ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}/*# sourceMappingURL=RegionList.css.map */

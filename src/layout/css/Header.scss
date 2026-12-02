@@ -430,6 +430,7 @@ button {
     justify-content: space-between;
     align-items: center;
     padding: 4%;
+    border-bottom: 1px solid $grayColor;
 
     .m_logo a {
       display: block;
@@ -500,7 +501,7 @@ button {
     }
 
     .m_depth1 {
-      margin-top: 5%;
+      margin-top: 6%;
       display: flex;
       justify-content: space-between;
 

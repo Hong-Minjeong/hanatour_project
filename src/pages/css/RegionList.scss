@@ -1,0 +1,58 @@
+@charset 'utf-8';
+@use '../../layout/css/App.scss';
+
+// 동남아.. 상품 4개짜리 이미지
+.regionList {
+  width: App.$baseWidth;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+
+  .regionListTop {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 0;
+
+    >h3 {
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    >p {
+      font-size: 13px;
+
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+
+
+    }
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px){
+  .regionList{
+    width: 96%;
+    padding: 1% 2%;
+
+  }
+
+}
+
+@media screen and (max-width: 767px) {
+  .regionList{
+    width: 96%;
+    padding: 1% 2%;
+    .regionListTop{
+      ul{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+  }
+}
