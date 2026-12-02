@@ -1,10 +1,10 @@
 import React from 'react'
 import './css/Carddesign.css'
 
-function Carddesign() {
+function Carddesign1() {
   return (
     <>
-      <div className="carddesign">
+      <div className="carddesign1">
         <img src={`${process.env.PUBLIC_URL}/images/main/timedealImg1.jpg`} alt="타임딜 상품이미지1"/>
         <h3>[인천/부산/청주/대구] 훗카이도 4일</h3>
         <p className="tCost">949000</p>
@@ -19,4 +19,4 @@ function Carddesign() {
   )
 }
 
-export default Carddesign
+export default Carddesign1

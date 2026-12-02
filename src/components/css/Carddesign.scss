@@ -3,13 +3,14 @@
 @use '../../layout/css/App.scss' as c;
 
 
-//카드디자인 서식
-.carddesign{
+//카드디자인1 서식
+.carddesign1{
   width:93%;
   color:c.$fontColor;
   position:relative;
   display:flex;
   flex-direction:column;
+  border-radius:10px;
   >img{//상품 이미지
     display:block;
     width:100%;
@@ -53,6 +54,44 @@
     }
     >.Tag2{
       @include c.Tag2;
+    }
+  }
+}
+
+//카드디자인2 서식
+.carddesign2{
+  width:93%;
+  color:c.$fontColor;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  box-shadow:c.$cardShadow;
+  background:c.$whiteColor;
+  border-radius:10px;
+  >img{//상품 이미지
+    display:block;
+    width:100%;
+    border-radius:10px;
+    object-fit:cover;
+  }
+  >.carddesign2Text{//텍스트 영역 박스 서식
+    width:90%;
+    margin:0 auto 10px auto;
+    >h3{//상품 제목
+      font-size:18px;
+      margin-top:24px;
+    }
+    >.hashTag{
+      font-size:14px;
+      padding:16px 0;
+    }
+    >.Cost{//할인가(discoutCost)
+      font-size:24px;
+      font-weight:bold;
+      >.won{//원~
+        font-size:20px;
+        font-weight:normal;
+      }
     }
   }
 }

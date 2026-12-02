@@ -1,45 +1,46 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
-.carddesign {
+.carddesign1 {
   width: 93%;
   color: #333333;
   position: relative;
   display: flex;
   flex-direction: column;
+  border-radius: 10px;
 }
-.carddesign > img {
+.carddesign1 > img {
   display: block;
   width: 100%;
   border-radius: 10px;
   -o-object-fit: cover;
      object-fit: cover;
 }
-.carddesign > h3 {
+.carddesign1 > h3 {
   font-size: 18px;
   margin-top: 24px;
 }
-.carddesign > .tCost {
+.carddesign1 > .tCost {
   font-size: 16px;
   color: #848484;
   text-decoration: line-through;
   margin: 8px 0 6px 0;
 }
-.carddesign > .dCost {
+.carddesign1 > .dCost {
   font-size: 24px;
   font-weight: bold;
 }
-.carddesign > .dCost > .dRate {
+.carddesign1 > .dCost > .dRate {
   color: #f00;
   margin-right: 6px;
 }
-.carddesign > .dCost > .won {
+.carddesign1 > .dCost > .won {
   font-size: 20px;
   font-weight: normal;
 }
-.carddesign > .departureDate {
+.carddesign1 > .departureDate {
   font-size: 16px;
   margin-top: 6px;
 }
-.carddesign > .TagBox {
+.carddesign1 > .TagBox {
   position: absolute;
   top: 10px;
   left: 4%;
@@ -47,17 +48,55 @@
   display: flex;
   gap: 6px;
 }
-.carddesign > .TagBox > .Tag1 {
+.carddesign1 > .TagBox > .Tag1 {
   border: 1px solid #5E2BB8;
   border-radius: 5px;
   padding: 4px 14px;
   background: #ffffff;
   color: #5E2BB8;
 }
-.carddesign > .TagBox > .Tag2 {
+.carddesign1 > .TagBox > .Tag2 {
   border: 1px solid #5E2BB8;
   border-radius: 5px;
   padding: 4px 14px;
   background: #5E2BB8;
   color: #ffffff;
+}
+
+.carddesign2 {
+  width: 93%;
+  color: #333333;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 4px 16px rgba(17, 17, 17, 0.15);
+  background: #ffffff;
+  border-radius: 10px;
+}
+.carddesign2 > img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.carddesign2 > .carddesign2Text {
+  width: 90%;
+  margin: 0 auto 10px auto;
+}
+.carddesign2 > .carddesign2Text > h3 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+.carddesign2 > .carddesign2Text > .hashTag {
+  font-size: 14px;
+  padding: 16px 0;
+}
+.carddesign2 > .carddesign2Text > .Cost {
+  font-size: 24px;
+  font-weight: bold;
+}
+.carddesign2 > .carddesign2Text > .Cost > .won {
+  font-size: 20px;
+  font-weight: normal;
 }/*# sourceMappingURL=Carddesign.css.map */

@@ -121,23 +121,24 @@ main {
 .timedealSection {
   font-size: 26px;
   padding: 60px 0;
+  background: #FFFADF;
 }
-.timedealSection > .timedealContentBox {
+.timedealSection > .timedealInner {
   width: 96%;
   max-width: 1200px;
   margin: 0 auto;
 }
-.timedealSection > .timedealContentBox > .timedealTitle {
+.timedealSection > .timedealInner > .timedealTitle {
   color: #333333;
   margin-bottom: 20px;
-  font-weight: 400;
+  font-weight: bold;
 }
-.timedealSection > .timedealContentBox > .timedealContentList {
+.timedealSection > .timedealInner > .timedealContentList {
   display: flex;
   justify-content: space-between;
   list-style: none;
 }
-.timedealSection > .timedealContentBox > .timedealContentList > .timedealContent {
+.timedealSection > .timedealInner > .timedealContentList > .timedealContent {
   width: 100%;
 }
 
@@ -145,12 +146,12 @@ main {
   padding: 60px 0;
   position: relative;
 }
-.abroadSection > .abroadContentBox {
+.abroadSection > .abroadInner {
   width: 1200px;
   margin: 0 auto;
   position: relative;
 }
-.abroadSection > .abroadContentBox > h2 {
+.abroadSection > .abroadInner > h2 {
   position: absolute;
   top: 96px;
   left: 4%;
@@ -159,31 +160,31 @@ main {
   font-size: 34px;
   color: #ffffff;
 }
-.abroadSection > .abroadContentBox > img {
+.abroadSection > .abroadInner > img {
   display: block;
   width: 400px;
   border-radius: 10px;
 }
-.abroadSection > .abroadContentBox > .abroadContentList {
+.abroadSection > .abroadInner > .abroadContentList {
   position: absolute;
   top: 80px;
   right: 0;
   display: flex;
   width: 78%;
 }
-.abroadSection > .abroadContentBox > .controlButton .controlButton > .controlButtonList {
+.abroadSection > .abroadInner > .controlButton .controlButton > .controlButtonList {
   display: flex;
   gap: 1%;
   justify-content: center;
   margin: 20px 0 0 0;
 }
-.abroadSection > .abroadContentBox > .controlButton .controlButton > .controlButtonList > .controlButtonBullet {
+.abroadSection > .abroadInner > .controlButton .controlButton > .controlButtonList > .controlButtonBullet {
   width: 10px;
   height: 10px;
   background: #848484;
   border-radius: 50px;
 }
-.abroadSection > .abroadContentBox > .controlButton .controlButton > .controlButtonList > .checkedBullet {
+.abroadSection > .abroadInner > .controlButton .controlButton > .controlButtonList > .checkedBullet {
   width: 26px;
   background: #5E2BB8;
 }
@@ -192,12 +193,12 @@ main {
   padding: 60px 0;
   position: relative;
 }
-.localSection > .localContentBox {
+.localSection > .localInner {
   width: 1200px;
   margin: 0 auto;
   position: relative;
 }
-.localSection > .localContentBox > h2 {
+.localSection > .localInner > h2 {
   position: absolute;
   top: 96px;
   left: 4%;
@@ -206,80 +207,92 @@ main {
   font-size: 34px;
   color: #ffffff;
 }
-.localSection > .localContentBox > img {
+.localSection > .localInner > img {
   display: block;
   width: 400px;
   border-radius: 10px;
 }
-.localSection > .localContentBox > .localContentList {
+.localSection > .localInner > .localContentList {
   position: absolute;
   top: 80px;
   right: 0;
   display: flex;
   width: 78%;
 }
-.localSection > .localContentBox > .controlButton .controlButton > .controlButtonList {
+.localSection > .localInner > .controlButton .controlButton > .controlButtonList {
   display: flex;
   gap: 1%;
   justify-content: center;
   margin: 20px 0 0 0;
 }
-.localSection > .localContentBox > .controlButton .controlButton > .controlButtonList > .controlButtonBullet {
+.localSection > .localInner > .controlButton .controlButton > .controlButtonList > .controlButtonBullet {
   width: 10px;
   height: 10px;
   background: #848484;
   border-radius: 50px;
 }
-.localSection > .localContentBox > .controlButton .controlButton > .controlButtonList > .checkedBullet {
+.localSection > .localInner > .controlButton .controlButton > .controlButtonList > .checkedBullet {
   width: 26px;
   background: #5E2BB8;
 }
 
 .magazineSection {
   width: 100%;
-  padding: 60px 0;
+  padding: 60px 0 80px 0;
   background: #F9D7C8;
 }
 .magazineSection > .magazineInner {
   max-width: 1200px;
-  width: 96%;
+  width: 90%;
   margin: 0 auto;
-  border: 1px solid #000;
   box-sizing: border-box;
   display: flex;
+  justify-content: space-between;
 }
 .magazineSection > .magazineInner > .magazineLeft {
   position: relative;
+  width: 50%;
 }
 .magazineSection > .magazineInner > .magazineLeft > img:first-child {
   display: block;
   width: 100%;
+  border-radius: 10px;
 }
 .magazineSection > .magazineInner > .magazineLeft > img:nth-child(2) {
   position: absolute;
-  width: 20%;
-  top: 184px;
-  left: -20px;
+  width: 40%;
+  top: 58%;
+  left: -24%;
+  z-index: 10;
 }
 .magazineSection > .magazineInner > .magazineLeft > p {
   position: absolute;
-  bottom: 10px;
-  right: 2%;
-  width: 40%;
-  padding-left: 30px;
+  bottom: 0;
   font-size: 14px;
   color: #ffffff;
+  width: 98%;
+  line-height: 30px;
+  background: #BF7665;
+  border-radius: 0 0 10px 10px;
+  padding-right: 2%;
   text-align: right;
+}
+.magazineSection > .magazineInner > .magazineRight {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightText > h2 {
   font-size: 30px;
   font-weight: bold;
-  padding: 30px 0 20px 0;
+  padding: 4% 0 2% 0;
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightText > p:first-child {
   display: inline-block;
-  border-bottom: 2px solid #333333;
+  position: relative;
   font-size: 16px;
+  padding-bottom: 6px;
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightText > p:first-child::after {
   content: "";
@@ -287,9 +300,9 @@ main {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 4px;
+  height: 3px;
   background-color: #333333;
-  border-radius: 999px;
+  border-radius: 100px;
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightText > p:last-child {
   font-size: 14px;
@@ -297,7 +310,7 @@ main {
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightCarddesign {
   display: flex;
-  margin: 20px 0;
+  gap: 3%;
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightCarddesign > img {
   display: block;
@@ -312,7 +325,7 @@ main {
 .magazineSection > .magazineInner > .magazineRight > .magazineRightCarddesign > .magazineRightCarddesignText {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14%;
   justify-content: center;
 }
 .magazineSection > .magazineInner > .magazineRight > .magazineRightCarddesign > .magazineRightCarddesignText > h3 {
@@ -327,4 +340,121 @@ main {
 .magazineSection > .magazineInner > .magazineRight > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child > span {
   font-size: 14px;
   font-weight: normal;
+}
+
+.anhSection {
+  font-size: 26px;
+  padding: 60px 0;
+}
+.anhSection > .anhInner {
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.anhSection > .anhInner > .anhTitle {
+  color: #333333;
+  font-weight: bold;
+}
+.anhSection > .anhInner > .anhTabmenuList {
+  display: flex;
+  gap: 18px;
+}
+.anhSection > .anhInner > .anhTabmenuList > li {
+  border: 1px solid #5E2BB8;
+  background: #ffffff;
+  color: #5E2BB8;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  padding: 8px 30px;
+  margin: 40px 0 60px 0;
+}
+.anhSection > .anhInner > .anhTabmenuList > li:first-child {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  padding: 8px 30px;
+  margin: 40px 0 60px 0;
+}
+.anhSection > .anhInner > .anhContentList {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+}
+.anhSection > .anhInner > .anhContentList > .anhContent {
+  width: 100%;
+}
+
+.tourTicketSection {
+  background: #D4F6FF;
+}
+.tourTicketSection > .tourTicketInner {
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 0;
+  display: flex;
+  justify-content: space-between;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketText > h2 {
+  font-size: 26px;
+  font-weight: bold;
+  padding-bottom: 10px;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketText > p {
+  font-size: 20px;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList {
+  display: flex;
+  flex-direction: column;
+  gap: 14x;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li {
+  border: 1px solid #5E2BB8;
+  background: #ffffff;
+  color: #5E2BB8;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  width: 50%;
+  font-size: 20px;
+  font-weight: normal;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li:first-child {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  width: 50%;
+  font-size: 20px;
+  font-weight: normal;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketContentList {
+  display: flex;
+  width: 70%;
 }/*# sourceMappingURL=Main.css.map */

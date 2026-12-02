@@ -121,14 +121,15 @@ main{
 .timedealSection{
   font-size:26px;
   padding:60px 0;
-  >.timedealContentBox{
+  background:#FFFADF;
+  >.timedealInner{
     width:96%;
     max-width:c.$baseWidth;
     margin:0 auto;
     >.timedealTitle{
       color:c.$fontColor;
       margin-bottom:20px;
-      font-weight:400;
+      font-weight:bold;
     }
     >.timedealContentList{
       display:flex;
@@ -145,7 +146,7 @@ main{
 .abroadSection{
   padding:60px 0;
   position:relative;
-  >.abroadContentBox{
+  >.abroadInner{
     width:c.$baseWidth;
     margin:0 auto;
     position:relative;
@@ -178,7 +179,7 @@ main{
 .localSection{
   padding:60px 0;
   position:relative;
-  >.localContentBox{
+  >.localInner{
     width:c.$baseWidth;
     margin:0 auto;
     position:relative;
@@ -210,46 +211,57 @@ main{
 //Magazine 섹션 서식
 .magazineSection{
   width:100%;
-  padding:60px 0;
+  padding:60px 0 80px 0;
   background:#F9D7C8;
   >.magazineInner{
     max-width:c.$baseWidth; 
-    width:96%;
+    width:90%;
     margin:0 auto;
-    border:1px solid #000;
     box-sizing:border-box;
     display:flex;
+    justify-content:space-between;
     >.magazineLeft{
       position:relative;
+      width:50%;
       >img:first-child{
         display:block;
         width:100%;
+        border-radius:10px;
       }
       >img:nth-child(2){
         position:absolute;
-        width:20%;
-        top:184px; left:-20px;
+        width:40%;
+        top:58%; left:-24%;
+        z-index:10;
       }
       >p{
         position:absolute;
-        bottom:10px; right:2%;
-        width:40%;
-        padding-left:30px;
+        bottom:0;
         font-size:14px;
         color:c.$whiteColor;
+        width:98%;
+        line-height:30px;
+        background:#BF7665;
+        border-radius:0 0 10px 10px;
+        padding-right:2%;
         text-align:right;
       }
     }
     >.magazineRight{
+      width:48%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-around;
       >.magazineRightText{
         >h2{
           font-size:30px; font-weight:bold;
-          padding:30px 0 20px 0;
+          padding:4% 0 2% 0;
         }
         >p:first-child{
           display:inline-block;
-          border-bottom:2px solid c.$fontColor;
+          position:relative;
           font-size:c.$baseFontSize;
+          padding-bottom:6px;
         }
         //p:first-child 밑줄서식
         >p:first-child::after{
@@ -257,10 +269,10 @@ main{
           position: absolute;
           left: 0;
           bottom: 0;
-          width: 100%;
-          height: 4px;
-          background-color: c.$fontColor;
-          border-radius: 999px;
+          width:100%;
+          height:3px;
+          background-color:c.$fontColor;
+          border-radius:100px;
         }
         >p:last-child{
           font-size:14px;
@@ -269,7 +281,7 @@ main{
       }
       >.magazineRightCarddesign{
         display:flex;
-        margin:20px 0;
+        gap:3%;
         >img{
           display:block;
           width:120px;
@@ -281,7 +293,7 @@ main{
         >.magazineRightCarddesignText{
           display:flex;
           flex-direction:column;
-          gap:20px;
+          gap:14%;
           justify-content:center;
           >h3{
             font-weight:bold;
@@ -296,6 +308,99 @@ main{
           }
         }
       }
+    }
+  }
+}
+
+//AnH 섹션 서식
+.anhSection{
+  font-size:26px;
+  padding:60px 0;
+  >.anhInner{
+    width:96%;
+    max-width:c.$baseWidth;
+    margin:0 auto;
+    >.anhTitle{
+      color:c.$fontColor;
+      font-weight:bold;
+    }
+    >.anhTabmenuList{
+      display:flex;
+      gap:18px;
+      >li{
+        @include c.inputSubmitLayout1;
+        padding:8px 30px;
+        margin:40px 0 60px 0;
+      }
+      >li:first-child{
+        @include c.inputSubmitLayout2;
+        padding:8px 30px;
+        margin:40px 0 60px 0;
+      }
+    }
+    >.anhContentList{
+      display:flex;
+      justify-content:space-between;
+      list-style:none;
+      >.anhContent{
+        width:100%;
+      }
+    }
+  }
+}
+
+//TourTicket 섹션 서식
+.tourTicketSection{
+  background:#D4F6FF;
+  >.tourTicketInner{
+    width:96%;
+    max-width:c.$baseWidth;
+    margin:0 auto;
+    padding:60px 0;
+    display:flex;
+    justify-content:space-between;
+    >.tourTicketInnerLeft{
+      width:20%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-around;
+      >.tourTicketText{
+        >h2{
+          font-size:26px;
+          font-weight:bold;
+          padding-bottom:10px;
+        }
+        >p{
+          font-size:20px;
+        }
+      }
+      >.tourTicketTabmenuList{
+        display:flex;
+        flex-direction:column;
+        gap:14x;
+        >li{
+          @include c.inputSubmitLayout1;
+          width:50%;
+          font-size:20px;
+          font-weight:normal;
+          padding:10px 20px;
+          display:flex;
+          justify-content:space-between;
+        }
+        >li:first-child{
+          @include c.inputSubmitLayout2;
+          width:50%;
+          font-size:20px;
+          font-weight:normal;
+          padding:10px 20px;
+          display:flex;
+          justify-content:space-between;
+        }
+      }
+    }
+    >.tourTicketContentList{
+      display:flex;
+      width:70%;
     }
   }
 }
