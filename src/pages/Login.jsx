@@ -31,7 +31,7 @@ function Login() {
   return (
     <> 
       <div className='loginWrap'>  
-        <Link to="/">
+        <Link to="/" className='loginLogo'>
           <img src='../images/header/logo_pc.png' alt='하나투어' />
         </Link>
 
@@ -57,7 +57,7 @@ function Login() {
 
           <div className='findAccount'>
             <Link to='/sub/wish'>아이디 찾기</Link>
-            <span className='bar'>|</span>
+            <span className='bar'> | </span>
             <Link to='/sub/wish'>비밀번호 찾기</Link>
           </div>
         </div>

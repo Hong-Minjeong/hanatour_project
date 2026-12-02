@@ -83,16 +83,24 @@ $cardShadow: 0px 4px 16px rgba(17, 17, 17, 0.15);
   line-height:22px;
 }
 //버튼 서식(색배경)
-@mixin inputSubmitLayout2 {
+@mixin inputSubmitLayout2($a:22px,$b:60px) {
   border:1px solid $mainColor1;
   background:$mainColor1;
   color:$whiteColor;
   border-radius:50px;
-  padding:22px 60px;
+  padding:$a $b;
   margin:16px 0 0 0;
   font-size:22px;
   line-height:22px;
 }
+
+//로그인/회원가입 버튼 공통서식
+@mixin btn{
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      padding: 10px 0px;
+    }
 
 //컨트롤 버튼 서식
 @mixin controlButton{
