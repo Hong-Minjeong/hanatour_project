@@ -1,7 +1,7 @@
 import React from 'react';
 import '../pages/css/Main.css';
 // import {Swiper, SwiperSlide} from 'swiper/react';
-// import {pagination, Nvaigation, Autoplay} from 'swiper/modules';
+// import {pagination, Navigation, Autoplay} from 'swiper/modules';
 
 function MainSlide() {
   return (

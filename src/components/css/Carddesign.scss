@@ -95,3 +95,74 @@
     }
   }
 }
+
+//카드디자인3 서식
+.carddesign3{
+  position:relative;
+  width:90%;
+  min-width:220px;
+  height:180px;
+
+  //카드디자인 레이아웃 서식
+  >.carddesign3Layout{
+    position:absolute;
+    inset:0;
+    background-color:#ffffff;
+    border:1px solid c.$blackColor;
+    border-radius:26px;
+    pointer-events:none;
+    overflow:hidden;
+
+    // 오른쪽 세로 중앙에 반원 홈 파내기
+    // -webket-mask는 일부 브라우저 호환성을 위해 작성
+    -webkit-mask: radial-gradient(
+      circle calc(18px) at 100% 50%,
+      transparent 99%,
+      #000 100%
+    );
+    mask: radial-gradient(
+      circle calc(18px) at 100% 50%,
+      transparent 99%,
+      #000 100%
+    );
+    //반원 홈 외곽선
+    &::after {
+      content:"";
+      position:absolute;
+      top:50%;
+      right:-18px;
+      width:36px;
+      height:36px;
+      transform:translateY(-50%);
+      border:1px solid c.$blackColor;
+      border-radius:100%;
+    }
+  }
+  //event 컨텐츠 서식
+  >.carddesign3Content{
+    height:99%;
+    z-index:1;
+    //텍스트 서식
+    >.carddesign3Text1{
+      position:relative;
+      top:calc(50% - 30px);
+      padding:0 20px 0 8px;
+      font-size:22px;
+      line-height:30px;
+      >span{
+        color:#0252FF;
+      }
+      //DISCOUNT 서식
+    }
+    >.carddesign3Text2{
+      position:absolute;
+      bottom:1px; left:1px;
+      line-height:46px;
+      width:calc(100% - 2px);
+      text-indent:8px;
+      color:c.$whiteColor;      
+      border-radius:0 0 26px 26px;
+      background:#f00;
+    }
+  }
+}

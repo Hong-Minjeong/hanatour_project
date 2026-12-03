@@ -457,4 +457,48 @@ main {
 .tourTicketSection > .tourTicketInner > .tourTicketContentList {
   display: flex;
   width: 70%;
+}
+
+.eventSection {
+  padding: 60px 0;
+}
+.eventSection > .eventInner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 96%;
+  height: 380px;
+  margin: 0 auto;
+}
+.eventSection > .eventInner > .eventTitle {
+  width: 20%;
+  font-size: 36px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 40px;
+  align-content: center;
+  padding-left: 3%;
+}
+.eventSection > .eventInner > .eventTitle > span {
+  display: inline-block;
+  padding-bottom: 28px;
+}
+.eventSection > .eventInner > .eventLeftBox {
+  position: absolute;
+  background: #5E2BB8;
+  width: 30%;
+  height: 100%;
+  border-radius: 0 10px 10px 0;
+  z-index: -10;
+}
+.eventSection > .eventInner > .eventCarddesignList {
+  width: 78%;
+  padding-top: 100px;
+  text-align: center;
+}
+.eventSection > .eventInner > .eventCarddesignList > li {
+  display: inline-block;
+  width: 30%;
+  margin: 0 1%;
 }/*# sourceMappingURL=Main.css.map */

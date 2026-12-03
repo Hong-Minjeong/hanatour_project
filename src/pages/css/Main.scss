@@ -404,3 +404,48 @@ main{
     }
   }
 }
+
+//Event 섹션 서식
+.eventSection{
+  padding:60px 0;
+  >.eventInner{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    max-width:c.$baseWidth;
+    width:96%;
+    height:380px;
+    margin:0 auto;
+    >.eventTitle{
+      width:20%;
+      font-size:36px;
+      font-weight:bold;
+      color:c.$whiteColor;
+      line-height:40px;
+      align-content:center;
+      padding-left:3%;
+      >span{
+        display:inline-block;
+        padding-bottom:28px;
+      }
+    }
+    >.eventLeftBox{
+      position:absolute;
+      background:c.$mainColor1;
+      width:30%;
+      height:100%;
+      border-radius:0 10px 10px 0;
+      z-index:-10;
+    }
+    >.eventCarddesignList{
+      width:78%;
+      padding-top:100px;
+      text-align:center;
+      >li{
+        display:inline-block;
+        width:30%;
+        margin:0 1%;
+      }
+    }
+  }
+}
