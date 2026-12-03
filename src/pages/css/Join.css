@@ -1,0 +1,115 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.joinWrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  box-sizing: border-box;
+  color: #333333;
+}
+.joinWrap .joinTop .joinTitle {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #333333;
+}
+.joinWrap .joinTop .joinSub {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #848484;
+}
+.joinWrap .benefitList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+.joinWrap .benefitList .benefitItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #E9E4F3;
+}
+.joinWrap .benefitList .benefitItem .benefitTxt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.joinWrap .benefitList .benefitItem .benefitTxt .sub {
+  font-size: 13px;
+  color: #848484;
+}
+.joinWrap .benefitList .benefitItem .benefitTxt .title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333333;
+}
+.joinWrap .benefitList .benefitItem img {
+  width: 48px;
+  height: 48px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.joinWrap .joinBtn {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  padding: 12px 0px;
+  cursor: pointer;
+  display: block;
+  margin-top: 24px;
+  font-size: 16px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.joinWrap .joinBtn:active {
+  transform: scale(0.98);
+  filter: brightness(0.92);
+}
+.joinWrap .snsList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.joinWrap .snsList li a {
+  display: block;
+}
+.joinWrap .snsList li a img {
+  width: 48px;
+  height: auto;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.joinWrap .snsList li a:active {
+  transform: scale(0.98);
+  filter: brightness(0.92);
+}
+.joinWrap .joinNotice {
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  padding-top: 20px;
+  word-break: keep-all;
+}
+@media screen and (max-width: 1024px) {
+  .joinWrap {
+    max-width: 480px;
+    padding: 32px 18px 50px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .joinWrap {
+    max-width: 390px;
+    padding: 28px 16px 44px;
+  }
+}/*# sourceMappingURL=Join.css.map */
