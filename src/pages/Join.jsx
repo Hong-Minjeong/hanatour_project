@@ -44,7 +44,7 @@ function Join() {
         ))}
       </ul>
 
-      <Link to="/join/form" className="joinBtn">
+      <Link to="/join/TermsAgreement" className="joinBtn">
       통합 회원 가입하기
       </Link>
 
