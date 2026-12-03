@@ -12,9 +12,11 @@ import Main from './pages/Main';
 
 // 페이지
 import Join from './pages/Join';
+import TermsAgreement from './pages/TermsAgreement';
 import Login from './pages/Login';
 import International from './pages/International/International';
 import Mypage from './pages/Mypage';
+
 
 function App() {
   return (
@@ -27,6 +29,7 @@ function App() {
           <Route path="/mypage" element={<Mypage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
           <Route path="*" element={<Main />} />
         </Routes>
         <Footer />
