@@ -178,5 +178,86 @@
     "img": "/images/international/Japan1.jpg",
     "category": "5",
     "path":"/" 
+  },
+  {
+    "id": 121,
+    "title": "미서부 9,10일 #전일정 VIP리무진버스 #노쇼핑 #5대캐니언",
+    "txt": "라스베이거스중심가 특급호텔",
+    "price": 3499000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "6",
+    "path":"/" 
+  },
+  {
+    "id": 122,
+    "title": "캐나다 항공일주 10일 #베스트셀러#퀘벡*몬트리올",
+    "txt": "밴프 숙박 및 나이아가라 고층 폭포뷰",
+    "price": 8354100,
+    "img": "/images/international/Japan1.jpg",
+    "category": "6",
+    "path":"/" 
+  },
+  {
+    "id": 123,
+    "title": "오아후/마우이 7일 #쉐라톤 계열 호텔 #렌터카 48시간 포함",
+    "txt": "이웃섬 숙박 및 오아후 2일관광",
+    "price": 5309000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "6",
+    "path":"/" 
+  },
+  {
+    "id": 124,
+    "title": "영국일주 8~11일",
+    "txt": "잉글랜드,스코틀랜드,아일랜드 #최적의코스",
+    "price": 3999000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "7",
+    "path":"/" 
+  },
+  {
+    "id": 125,
+    "title": "서유럽 4국 9일~12일",
+    "txt": "영국/프랑스/스위스/이탈리아를 여행하는 유럽 대표 인기상품",
+    "price": 5549000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "7",
+    "path":"/" 
+  },
+  {
+    "id": 126,
+    "title": "클래식한 매력 런던/파리 7일",
+    "txt": "가족을 위한 맞춤여행",
+    "price": 24000000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "7",
+    "path":"/" 
+  },
+  {
+    "id": 127,
+    "title": "홍콩/마카오 3~4일 #베스트셀러 #핵심일정",
+    "txt": "가성비+가심비",
+    "price": "699000",
+    "img": "/images/international/Japan1.jpg",
+    "category": "8",
+    "path":"/" 
+  },
+  {
+    "id": 128,
+    "title": "홍콩/마카오/주하이 4일",
+    "txt": "#도시여행+힐링더하기 #무제한뷔페 #노쇼핑",
+    "price": 999000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "8",
+    "path":"/" 
+  },
+  {
+    "id": 129,
+    "title": "홍콩&마카오 프라이빗 투어",
+    "txt": "주요 관광지를 모두 돌아볼 수 있는 프라이빗 투어",
+    "price": 9800000,
+    "img": "/images/international/Japan1.jpg",
+    "category": "8",
+    "path":"/" 
   }
 ]

@@ -1,10 +1,10 @@
 import React from 'react'
 import internationalData from '../../data/international.json'
 import ProductCard from '../../components/ProductCard';
-import '../css/RegionList.css';
+
 
 // 해외 페이지 상품 (나중에 국내 하면 국내는 또 따로...?)
-function ProductList() {
+function RegionList() {
   const regions = [
     { category: '1', title: '🏝️ 동남아', txt: '따뜻한 힐링 여행' },
     { category: '2', title: '🏰 유럽', txt: '낭만 가득한 그림같은 풍경들' },
@@ -34,4 +34,4 @@ function ProductList() {
   )
 }
 
-export default ProductList
+export default RegionList
