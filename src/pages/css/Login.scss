@@ -2,10 +2,11 @@
 @import "../../layout/css/App.scss";
 
 
+
 .loginWrap {
     color: $fontColor;
     width: 100%;
-    max-width: 390px;
+    max-width: 600px;
     margin: 0 auto;
     padding: 40px 20px 60px;
     box-sizing: border-box;
@@ -32,7 +33,7 @@
         padding: 0 16px;
         border: 1px solid $grayColor;
         border-radius: 10px;
-        font-size: 14px;
+        font-size: $baseFontSize;
         box-sizing: border-box;
         outline: none;
     }
@@ -41,6 +42,8 @@
     .loginBtn{
       @include inputSubmitLayout2;
       @include btn; 
+      cursor: pointer;
+      font-size: $baseFontSize;
       margin-top: 20px;
       transition: transform 0.12s ease, filter  0.12s ease;}
 
@@ -80,7 +83,7 @@
         border-top: 1px solid #d9d9d9;
         padding-top: 30px;
         text-align: center;
-        font-size: 14px;
+        font-size: $baseFontSize;
 
     } 
 
@@ -93,20 +96,71 @@
         border-bottom: 1px solid #d9d9d9;
 
         img{width: 48px; height: auto;
+            cursor: pointer;
         transition: transform 0.12s ease, filter 0.12s ease;}
         img:active{transform: scale(0.94);
         filter: brightness(0.85);}
     }
 
     .joinGuide{
-        font-size: 14px;
+        font-size: $baseFontSize;
         text-align: center;
-        padding: 30px 0px;
+        padding: 30px 0px 10px 0px;
+
+        b{font-weight: bold;}
     }
 
     .joinBtn{
-        @include inputSubmitLayout2(10px, 119px);
-        font-size: 14px;
+        display: block;
+        @include inputSubmitLayout2;
+        @include btn;
+        font-size: $baseFontSize;
+        transition: transform 0.12s ease, filter 0.12s ease;
+
+        &:active{
+            transform: scale(0.98);
+            filter: brightness(0.92);
+        }
     }
 
+    // 태블릿 구간 (1024x 이하)
+    @media screen and (max-width: 1024px) {
+        max-width: 480px;
+        padding: 32px 18px 50px;
+    }
+
+    // 모바일 구간 (예: 767px 이하 / 390px 모바일 기준 대응)
+    @media screen and (max-width: 767px) {
+        max-width: 390px;
+        padding: 28px 16px 44px;
+
+        .loginLogo img {
+            height: 26px;
+        }
+
+        .loginSubMenu {
+            padding: 22px 0;
+            gap: 8px;
+            font-size: 12px;
+
+            a, .bar {
+                font-size: 12px;
+                white-space: nowrap;
+            }
+        }
+
+        .snsList {
+            gap: 20px;
+
+            img {
+                width: 48px;
+            }
+        }
+
+        .joinGuide {
+            font-size: 13px;
+            padding: 24px 0px 0px 0px;
+        }
+    }
+    
 }
