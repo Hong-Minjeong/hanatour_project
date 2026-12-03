@@ -52,6 +52,18 @@ $cardShadow: 0px 4px 16px rgba(17, 17, 17, 0.15);
   color:$whiteColor;
 }
 
+// 입력버튼 서식 (a(위아래 패딩),b(좌우패딩), borderC, bgC, fSize(폰트 크기와 높이)
+@mixin inputSubmit($a:7px,$b:14, $borderC:$mainColor1,$bgC:$whiteColor, $fSize:22px) {
+  border:1px solid $borderC;
+  background:$bgC;
+  color:$borderC;
+  border-radius:50px;
+  padding:$a $b;
+  font-size: $fSize;
+  line-height: $fSize;
+  cursor: pointer;
+}
+
 //입력폼 서식(흰배경)
 @mixin inputInfoLayout1 {
   border:1px solid $mainColor1;
