@@ -1,1 +1,46 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");/*# sourceMappingURL=TermsAgreement.css.map */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.termsWrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  box-sizing: border-box;
+  color: #333333;
+}
+
+.termsTitle {
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
+
+.termsBox {
+  border: 1px solid #848484;
+  border-radius: 10px;
+  padding: 15px 0px 0px 0px;
+}
+.termsBox .allAgree {
+  padding: 0px 15px 15px;
+  border-bottom: 1px solid #848484;
+}
+.termsBox .termsList {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.termsBox .termsList .termsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.termsBox .termsList .termsRow .checkLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.termsBox .detailBtn {
+  border: none;
+  background: none;
+  font-size: 16px;
+}/*# sourceMappingURL=TermsAgreement.css.map */
