@@ -4,11 +4,10 @@ main {
   color: #333333;
 }
 
-.heroSection > .mainSlide {
+.mainSlideSection > .mainSlide {
   position: relative;
-  height: 700px;
 }
-.heroSection > .mainSlide > .mainSlideText {
+.mainSlideSection > .mainSlide > .mainSlideText {
   width: 440px;
   height: 100%;
   background: rgba(0, 0, 0, 0.5);
@@ -16,24 +15,24 @@ main {
   position: absolute;
   left: 16%;
 }
-.heroSection > .mainSlide > .mainSlideText > .mainSlideTextInner {
+.mainSlideSection > .mainSlide > .mainSlideText > .mainSlideTextInner {
   position: relative;
   top: 34%;
   left: 10%;
   transform: translate(0, -50%);
 }
-.heroSection > .mainSlide > .mainSlideText > .mainSlideTextInner > h2 {
+.mainSlideSection > .mainSlide > .mainSlideText > .mainSlideTextInner > h2 {
   display: inline-block;
   width: 180px;
   line-height: 120%;
   font-size: 40px;
   margin-bottom: 20px;
 }
-.heroSection > .mainSlide > .mainSlideText > .mainSlideTextInner > p {
+.mainSlideSection > .mainSlide > .mainSlideText > .mainSlideTextInner > p {
   line-height: 120%;
   font-size: 20px;
 }
-.heroSection > .mainSlide > .mainSlideText > .pagenation {
+.mainSlideSection > .mainSlide > .mainSlideText > .pagenation {
   display: block;
   width: 116px;
   height: 36px;
@@ -45,68 +44,72 @@ main {
   bottom: 20px;
   left: 10%;
 }
-.heroSection > .mainSlide > img {
+.mainSlideSection > .mainSlide > img {
   display: block;
   width: 100%;
   height: 100%;
   max-height: 700px;
   -o-object-fit: cover;
      object-fit: cover;
+  -o-object-position: center bottom;
+     object-position: center bottom;
 }
-.heroSection > .dtInputForm {
+.mainSlideSection > .dtInputForm {
   width: 100%;
   background: #ffffff;
 }
-.heroSection > .dtInputForm > .dtInputFormInner {
-  width: 1200px;
+.mainSlideSection > .dtInputForm > .dtInputFormInner {
+  width: 96%;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 30px 1%;
   font-size: 22px;
   color: #333333;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio] {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio] {
   display: none;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > label {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > label {
   display: inline-block;
   border: none;
   border-bottom: 1px solid #848484;
+  box-sizing: border-box;
   background: none;
   padding: 4px 16px;
   cursor: pointer;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio]:checked + label {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio]:checked + label {
   border-bottom: 2px solid #5E2BB8;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .inputInfoList {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .inputInfoList {
   display: flex;
   gap: 24px;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .inputInfoList > .dt {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .inputInfoList > .dt {
   border: 1px solid #5E2BB8;
   border-radius: 10px;
   padding: 22px 60px 22px 20px;
   margin: 16px 0 0 0;
   line-height: 22px;
-  width: 320px;
+  width: 26.6%;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .inputInfoList > .start {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .inputInfoList > .start {
   border: 1px solid #5E2BB8;
   border-radius: 10px;
   padding: 22px 60px 22px 20px;
   margin: 16px 0 0 0;
   line-height: 22px;
-  width: 230px;
+  width: 19.2%;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .inputInfoList > .date {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .inputInfoList > .date {
   border: 1px solid #5E2BB8;
   border-radius: 10px;
   padding: 22px 60px 22px 20px;
   margin: 16px 0 0 0;
   line-height: 22px;
-  width: 360px;
+  width: 30%;
 }
-.heroSection > .dtInputForm > .dtInputFormInner > .inputInfoList > button {
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .inputInfoList > button {
   border: 1px solid #5E2BB8;
   background: #5E2BB8;
   color: #ffffff;
@@ -115,9 +118,123 @@ main {
   margin: 16px 0 0 0;
   font-size: 22px;
   line-height: 22px;
-  width: 240px;
+  width: 20%;
 }
 
+@media (max-width: 1024px) {
+  .mainSlideSection > .mainSlide {
+    position: relative;
+  }
+  .mainSlideSection > .mainSlide > .mainSlideText {
+    width: 40%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    position: absolute;
+    left: 16%;
+  }
+  .mainSlideSection > .mainSlide > .mainSlideText > .mainSlideTextInner {
+    position: relative;
+    top: 34%;
+    left: 10%;
+    transform: translate(0, -50%);
+  }
+  .mainSlideSection > .mainSlide > .mainSlideText > .mainSlideTextInner > h2 {
+    display: inline-block;
+    width: 120px;
+    line-height: 120%;
+    font-size: 30px;
+    margin-bottom: 20px;
+  }
+  .mainSlideSection > .mainSlide > .mainSlideText > .mainSlideTextInner > p {
+    line-height: 120%;
+    font-size: 16px;
+  }
+  .mainSlideSection > .mainSlide > .mainSlideText > .pagenation {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: block;
+    width: 116px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 16px;
+    background: #7f837f;
+    text-align: center;
+  }
+  .mainSlideSection > .mainSlide > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -o-object-fit: cover;
+       object-fit: cover;
+    aspect-ratio: inherit;
+  }
+  > .dtInputForm {
+    width: 100%;
+  }
+  > .dtInputForm > .dtInputFormInner {
+    width: 96%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 1%;
+    font-size: 22px;
+    color: #333333;
+  }
+  > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio] {
+    display: none;
+  }
+  > .dtInputForm > .dtInputFormInner > .selectDtMenu > label {
+    display: inline-block;
+    border: none;
+    border-bottom: 1px solid #848484;
+    box-sizing: border-box;
+    background: none;
+    padding: 4px 16px;
+    cursor: pointer;
+  }
+  > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio]:checked + label {
+    border-bottom: 2px solid #5E2BB8;
+  }
+  > .dtInputForm > .dtInputFormInner > .inputInfoList {
+    display: flex;
+  }
+  > .dtInputForm > .dtInputFormInner > .inputInfoList > .dt {
+    border: 1px solid #5E2BB8;
+    border-radius: 10px;
+    padding: 22px 60px 22px 20px;
+    margin: 16px 0 0 0;
+    line-height: 22px;
+    width: 26.6%;
+  }
+  > .dtInputForm > .dtInputFormInner > .inputInfoList > .start {
+    border: 1px solid #5E2BB8;
+    border-radius: 10px;
+    padding: 22px 60px 22px 20px;
+    margin: 16px 0 0 0;
+    line-height: 22px;
+    width: 19.2%;
+  }
+  > .dtInputForm > .dtInputFormInner > .inputInfoList > .date {
+    border: 1px solid #5E2BB8;
+    border-radius: 10px;
+    padding: 22px 60px 22px 20px;
+    margin: 16px 0 0 0;
+    line-height: 22px;
+    width: 30%;
+  }
+  > .dtInputForm > .dtInputFormInner > .inputInfoList > button {
+    border: 1px solid #5E2BB8;
+    background: #5E2BB8;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    width: 20%;
+  }
+}
 .timedealSection {
   font-size: 26px;
   padding: 60px 0;
@@ -147,13 +264,14 @@ main {
   position: relative;
 }
 .abroadSection > .abroadInner {
-  width: 1200px;
+  width: 96%;
+  max-width: 1200px;
   margin: 0 auto;
   position: relative;
 }
 .abroadSection > .abroadInner > h2 {
   position: absolute;
-  top: 96px;
+  top: 17%;
   left: 4%;
   width: 140px;
   line-height: 50px;
@@ -162,12 +280,13 @@ main {
 }
 .abroadSection > .abroadInner > img {
   display: block;
-  width: 400px;
+  width: 33%;
+  min-width: 350px;
   border-radius: 10px;
 }
 .abroadSection > .abroadInner > .abroadContentList {
   position: absolute;
-  top: 80px;
+  top: 10%;
   right: 0;
   display: flex;
   width: 78%;
@@ -194,13 +313,14 @@ main {
   position: relative;
 }
 .localSection > .localInner {
-  width: 1200px;
+  width: 96%;
+  max-width: 1200px;
   margin: 0 auto;
   position: relative;
 }
 .localSection > .localInner > h2 {
   position: absolute;
-  top: 96px;
+  top: 17%;
   left: 4%;
   width: 140px;
   line-height: 50px;
@@ -209,12 +329,13 @@ main {
 }
 .localSection > .localInner > img {
   display: block;
-  width: 400px;
+  width: 33%;
+  min-width: 350px;
   border-radius: 10px;
 }
 .localSection > .localInner > .localContentList {
   position: absolute;
-  top: 80px;
+  top: 10%;
   right: 0;
   display: flex;
   width: 78%;
@@ -493,12 +614,30 @@ main {
   z-index: -10;
 }
 .eventSection > .eventInner > .eventCarddesignList {
-  width: 78%;
-  padding-top: 100px;
-  text-align: center;
+  width: 80%;
+  display: flex;
+  align-self: center;
+  gap: 2%;
 }
 .eventSection > .eventInner > .eventCarddesignList > li {
   display: inline-block;
-  width: 30%;
-  margin: 0 1%;
+  width: 32%;
+}
+.eventSection > .eventInner > .eventCarddesignList > li > img {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 1150px) {
+  .eventSection > .eventInner > .eventCarddesignList {
+    width: 76%;
+    justify-content: space-around;
+  }
+  .eventSection > .eventInner > .eventCarddesignList > li {
+    width: 46%;
+    max-height: 180px;
+  }
+  .eventSection > .eventInner > .eventCarddesignList > li:nth-child(n+3) {
+    display: none;
+  }
 }/*# sourceMappingURL=Main.css.map */

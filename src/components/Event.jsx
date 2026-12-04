@@ -1,5 +1,4 @@
 import React from 'react'
-import Carddesign3 from './Carddesign3'
 
 function Event() {
   return (
@@ -10,13 +9,13 @@ function Event() {
           <div className="eventLeftBox">&nbsp;</div>
           <ul className="eventCarddesignList">
             <li>
-              < Carddesign3 />
+              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign1.png`} />
             </li>
             <li>
-              < Carddesign3 />
+              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign2.png`} />
             </li>
             <li>
-              < Carddesign3 />
+              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign3.png`} />
             </li>
           </ul>
         </article>

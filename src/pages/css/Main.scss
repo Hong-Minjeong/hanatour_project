@@ -7,17 +7,18 @@
 
 //@mixin
 
-//main서식
+//main 공통 서식
 main{
   font-family:c.$baseFont, Arial, sans-serif;
   color:c.$fontColor;
 }
 //MainSlide 섹션 서식
-.heroSection{
+.mainSlideSection{
   //메인슬라이드 서식
   >.mainSlide{
     position:relative;
-    height:700px;
+
+
     //슬라이드 텍스트 서식
     >.mainSlideText{
       width:440px;
@@ -26,11 +27,15 @@ main{
       color:c.$whiteColor;
       position:absolute;
       left:16%;
+
+      //제목+서브텍스트 박스 서식
       >.mainSlideTextInner{
         position:relative;
         top:34%;
         left:10%;
         transform:translate(0, -50%);
+
+        //슬라이드 제목 서식
         >h2{
           display:inline-block;
           width:180px;
@@ -38,11 +43,15 @@ main{
           font-size:40px;
           margin-bottom:20px;
         }
+
+        //서브 텍스트 서식
         >p{
           line-height:120%;
           font-size:20px;
         }
       }
+
+      //페이지네이션 서식
       >.pagenation{
         display:block;
         width:116px; height:36px;
@@ -55,12 +64,15 @@ main{
         left:10%
       }
     }
+
+    //슬라이드 이미지 서식
     >img{
       display:block;
       width:100%;
       height:100%;
       max-height:700px;
       object-fit:cover;
+      object-position:center bottom;
     }
   }
 
@@ -69,7 +81,8 @@ main{
     width:100%;
     background:c.$whiteColor;
     >.dtInputFormInner{
-      width:c.$baseWidth;
+      width:96%;
+      max-width:c.$baseWidth;
       margin:0 auto;
       padding:30px 1%;
       font-size:22px;
@@ -83,6 +96,7 @@ main{
           display:inline-block;
           border:none;
           border-bottom:1px solid c.$grayColor;
+          box-sizing:border-box;
           background:none;
           padding:4px 16px;
           cursor:pointer;
@@ -97,19 +111,19 @@ main{
         gap:24px;
         >.dt{
           @include c.inputInfoLayout1;
-          width:320px;
+          width:26.6%;
         }
         >.start{
           @include c.inputInfoLayout1;
-          width:230px;
+          width:19.2%;
         }
         >.date{
           @include c.inputInfoLayout1;
-          width:360px;
+          width:30%;
         }
         >button{
           @include c.inputSubmitLayout2;
-          width:240px;
+          width:20%;
         }
       }
     }
@@ -117,15 +131,140 @@ main{
 
 }
 
+//tablet MainSlide 섹션 서식
+@media (max-width:1024px) {
+  .mainSlideSection{
+    //메인슬라이드 서식
+    >.mainSlide{
+    position:relative;
+
+    //슬라이드 텍스트 영역 서식
+      >.mainSlideText{
+        width:40%;
+        height:100%;
+        background:rgba(0,0,0,.5);
+        color:c.$whiteColor;
+        position:absolute;
+        left:16%;
+
+        //제목+서브텍스트 박스 서식
+        >.mainSlideTextInner{
+          position:relative;
+          top:34%;
+          left:10%;
+          transform:translate(0, -50%);
+
+          //슬라이드 제목 서식
+          >h2{
+            display:inline-block;
+            width:120px;
+            line-height:120%;
+            font-size:30px;
+            margin-bottom:20px;
+          }
+
+          //서브 텍스트 서식
+          >p{
+            line-height:120%;
+            font-size:16px;
+          }
+        }
+
+        //페이지네이션 서식
+        >.pagenation{
+          position:absolute;
+          bottom:0; 
+          right:0;
+          display:block;
+          width:116px; height:36px;
+          line-height:36px;
+          font-size:16px;
+          background:#7f837f;
+          text-align:center;
+        }
+      }
+
+      //슬라이드 이미지 서식
+      >img{
+        display:block;
+        width:100%;
+        height:auto;
+        object-fit:cover;
+        aspect-ratio:inherit;
+      }
+    }
+  }
+
+  //해외/국내 여행정보 입력폼 서식
+  >.dtInputForm{
+    width:100%;
+    >.dtInputFormInner{
+      width:96%;
+      max-width:c.$baseWidth;
+      margin:0 auto;
+      padding:30px 1%;
+      font-size:22px;
+      color:c.$fontColor;
+      //해외/국내 탭메뉴 서식
+      >.selectDtMenu{
+        >input[type=radio]{
+          display:none;
+        }
+        >label{
+          display:inline-block;
+          border:none;
+          border-bottom:1px solid c.$grayColor;
+          box-sizing:border-box;
+          background:none;
+          padding:4px 16px;
+          cursor:pointer;
+        }
+        >input[type=radio]:checked+label{
+          border-bottom:2px solid c.$mainColor1;
+        }
+      }
+      //정보입력폼 + 검색버튼 서식
+      >.inputInfoList{
+        display:flex;
+        >.dt{
+          @include c.inputInfoLayout1;
+          width:26.6%;
+        }
+        >.start{
+          @include c.inputInfoLayout1;
+          width:19.2%;
+        }
+        >.date{
+          @include c.inputInfoLayout1;
+          width:30%;
+        }
+        >button{
+          @include c.inputSubmitLayout2;
+          width:20%;
+        }
+      }
+    }
+  }
+}
+
+//Mobile MainSlide 섹션 서식
+// @media (max-width:767px){
+
+// }
+
 //Timedeal 섹션 서식
 .timedealSection{
   font-size:26px;
   padding:60px 0;
   background:#FFFADF;
+
+  //슬라이트 텍스트 영역 서식
   >.timedealInner{
     width:96%;
     max-width:c.$baseWidth;
     margin:0 auto;
+
+    //슬라이드 
     >.timedealTitle{
       color:c.$fontColor;
       margin-bottom:20px;
@@ -147,12 +286,13 @@ main{
   padding:60px 0;
   position:relative;
   >.abroadInner{
-    width:c.$baseWidth;
+    width:96%;
+    max-width:c.$baseWidth;
     margin:0 auto;
     position:relative;
     >h2{//해외여행 테마 주제 서식
       position:absolute;
-      top:96px; left:4%;
+      top:17%; left:4%;
       width:140px;
       line-height:50px;
       font-size:34px;
@@ -160,12 +300,13 @@ main{
     }
     >img{//해외여행 테마 이미지 서식
       display:block;
-      width:400px;
+      width:33%;
+      min-width:350px;
       border-radius:10px;
     }
     >.abroadContentList{//카드디자인 목록 서식
       position:absolute;
-      top:80px; right:0;
+      top:10%; right:0;
       display:flex;
       width:78%;
     }
@@ -180,12 +321,13 @@ main{
   padding:60px 0;
   position:relative;
   >.localInner{
-    width:c.$baseWidth;
+    width:96%;
+    max-width:c.$baseWidth;
     margin:0 auto;
     position:relative;
     >h2{//해외여행 테마 주제 서식
       position:absolute;
-      top:96px; left:4%;
+      top:17%; left:4%;
       width:140px;
       line-height:50px;
       font-size:34px;
@@ -193,12 +335,13 @@ main{
     }
     >img{//해외여행 테마 이미지 서식
       display:block;
-      width:400px;
+      width:33%;
+      min-width:350px;
       border-radius:10px;
     }
     >.localContentList{//카드디자인 목록 서식
       position:absolute;
-      top:80px; right:0;
+      top:10%; right:0;
       display:flex;
       width:78%;
     }
@@ -438,13 +581,31 @@ main{
       z-index:-10;
     }
     >.eventCarddesignList{
-      width:78%;
-      padding-top:100px;
-      text-align:center;
+      width:80%;
+      display:flex;
+      align-self: center;
+      gap:2%;
       >li{
         display:inline-block;
-        width:30%;
-        margin:0 1%;
+        width:32%;
+        >img{
+          display:block;
+          width:100%;
+        }
+      }
+    }
+  }
+}
+//Event 섹션 화면폭이 1150px이하가 되면 카드디자인 배치를 2개로 변경
+@media (max-width:1150px) {
+  .eventSection>.eventInner>.eventCarddesignList{
+    width:76%;
+    justify-content:space-around;
+    >li{
+      width:46%;
+      max-height:180px;
+      &:nth-child(n+3){
+        display:none;
       }
     }
   }

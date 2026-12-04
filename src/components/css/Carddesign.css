@@ -76,7 +76,7 @@
 .carddesign2 > img {
   display: block;
   width: 100%;
-  border-radius: 10px;
+  border-radius: 10px 10px 0 0;
   -o-object-fit: cover;
      object-fit: cover;
 }
@@ -88,7 +88,7 @@
   font-size: 18px;
   margin-top: 24px;
 }
-.carddesign2 > .carddesign2Text > .hashTag {
+.carddesign2 > .carddesign2Text > .subText {
   font-size: 14px;
   padding: 16px 0;
 }
@@ -99,58 +99,4 @@
 .carddesign2 > .carddesign2Text > .Cost > .won {
   font-size: 20px;
   font-weight: normal;
-}
-
-.carddesign3 {
-  position: relative;
-  width: 90%;
-  min-width: 220px;
-  height: 180px;
-}
-.carddesign3 > .carddesign3Layout {
-  position: absolute;
-  inset: 0;
-  background-color: #ffffff;
-  border: 1px solid #000000;
-  border-radius: 26px;
-  pointer-events: none;
-  overflow: hidden;
-  -webkit-mask: radial-gradient(circle 18px at 100% 50%, transparent 99%, #000 100%);
-  mask: radial-gradient(circle 18px at 100% 50%, transparent 99%, #000 100%);
-}
-.carddesign3 > .carddesign3Layout::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -18px;
-  width: 36px;
-  height: 36px;
-  transform: translateY(-50%);
-  border: 1px solid #000000;
-  border-radius: 100%;
-}
-.carddesign3 > .carddesign3Content {
-  height: 99%;
-  z-index: 1;
-}
-.carddesign3 > .carddesign3Content > .carddesign3Text1 {
-  position: relative;
-  top: calc(50% - 30px);
-  padding: 0 20px 0 8px;
-  font-size: 22px;
-  line-height: 30px;
-}
-.carddesign3 > .carddesign3Content > .carddesign3Text1 > span {
-  color: #0252FF;
-}
-.carddesign3 > .carddesign3Content > .carddesign3Text2 {
-  position: absolute;
-  bottom: 1px;
-  left: 1px;
-  line-height: 46px;
-  width: calc(100% - 2px);
-  text-indent: 8px;
-  color: #ffffff;
-  border-radius: 0 0 26px 26px;
-  background: #f00;
 }/*# sourceMappingURL=Carddesign.css.map */

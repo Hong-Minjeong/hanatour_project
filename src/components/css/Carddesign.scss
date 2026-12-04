@@ -68,101 +68,36 @@
   box-shadow:c.$cardShadow;
   background:c.$whiteColor;
   border-radius:10px;
+
   >img{//상품 이미지
     display:block;
     width:100%;
-    border-radius:10px;
+    border-radius:10px 10px 0 0;
     object-fit:cover;
   }
+
   >.carddesign2Text{//텍스트 영역 박스 서식
     width:90%;
     margin:0 auto 10px auto;
+
     >h3{//상품 제목
       font-size:18px;
       margin-top:24px;
     }
-    >.hashTag{
+
+    >.subText{//서브텍스트
       font-size:14px;
       padding:16px 0;
     }
+
     >.Cost{//할인가(discoutCost)
       font-size:24px;
       font-weight:bold;
+
       >.won{//원~
         font-size:20px;
         font-weight:normal;
       }
-    }
-  }
-}
-
-//카드디자인3 서식
-.carddesign3{
-  position:relative;
-  width:90%;
-  min-width:220px;
-  height:180px;
-
-  //카드디자인 레이아웃 서식
-  >.carddesign3Layout{
-    position:absolute;
-    inset:0;
-    background-color:#ffffff;
-    border:1px solid c.$blackColor;
-    border-radius:26px;
-    pointer-events:none;
-    overflow:hidden;
-
-    // 오른쪽 세로 중앙에 반원 홈 파내기
-    // -webket-mask는 일부 브라우저 호환성을 위해 작성
-    -webkit-mask: radial-gradient(
-      circle calc(18px) at 100% 50%,
-      transparent 99%,
-      #000 100%
-    );
-    mask: radial-gradient(
-      circle calc(18px) at 100% 50%,
-      transparent 99%,
-      #000 100%
-    );
-    //반원 홈 외곽선
-    &::after {
-      content:"";
-      position:absolute;
-      top:50%;
-      right:-18px;
-      width:36px;
-      height:36px;
-      transform:translateY(-50%);
-      border:1px solid c.$blackColor;
-      border-radius:100%;
-    }
-  }
-  //event 컨텐츠 서식
-  >.carddesign3Content{
-    height:99%;
-    z-index:1;
-    //텍스트 서식
-    >.carddesign3Text1{
-      position:relative;
-      top:calc(50% - 30px);
-      padding:0 20px 0 8px;
-      font-size:22px;
-      line-height:30px;
-      >span{
-        color:#0252FF;
-      }
-      //DISCOUNT 서식
-    }
-    >.carddesign3Text2{
-      position:absolute;
-      bottom:1px; left:1px;
-      line-height:46px;
-      width:calc(100% - 2px);
-      text-indent:8px;
-      color:c.$whiteColor;      
-      border-radius:0 0 26px 26px;
-      background:#f00;
     }
   }
 }

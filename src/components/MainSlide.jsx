@@ -6,7 +6,7 @@ import '../pages/css/Main.css';
 function MainSlide() {
   return (
     <>
-      <section className="heroSection">
+      <section className="mainSlideSection">
         <article className="mainSlide swiper">
           <div className="mainSlideText swiperSlide">
             <div className="mainSlideTextInner">

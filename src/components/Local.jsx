@@ -6,8 +6,8 @@ function Local() {
     <>
       <section className="localSection">
         <article className="localInner swiper">
-          <h2 className="localTitle">해외여행?내맘대로!</h2>
-          <img src={`${process.env.PUBLIC_URL}/images/main/abroadThemeImg.jpg`} alt="해외여행 테마이미지1" className="swiperSlide"/>
+          <h2 className="localTitle">국내여행?내맘대로!</h2>
+          <img src={`${process.env.PUBLIC_URL}/images/main/localThemeImg.jpg`} alt="국내여행 테마이미지1" className="swiperSlide"/>
             <ul className="localContentList swiperSlide">
               <li className="localContent">
                 <Carddesign2 />
