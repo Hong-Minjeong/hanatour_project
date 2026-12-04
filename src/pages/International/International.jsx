@@ -1,13 +1,22 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router';
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
 import '../css/InternationalP.css';
 import RegionList from './RegionList';
+import HeroSlide from './HeroSlide';
+import ClickForm from './ClickForm';
 import ProductCard from '../../components/ProductCard';
 import internationalData from '../../data/international.json'
 
+//추후 추가 : 인기 여행지 클릭 시 이후 상품 목록 페이지로 이동, 어디로 떠나세요~ 이 부분 클릭 시 모달
+//수정 : 정보 수정 및 이미지 추가
+//메인 슬라이드 움직이게 (텍스트, 서브텍스트, 이미지)
+//메인 슬라이드, 미주 ~ 부분 태블릿, 모바일 서식 수정
+
 function International() {
-  // 연령대별.. 클릭 시 아이디를 가져오도록 onClick에 함수를 넣어 setAge에 e.target의 id를넣는다.. 그러면 그 id에 맞춰 아래의 ul을 정보 갱신? (정보 갱신 할 내용을 아래의 ageTour처럼 만들어서?)
-  const [ageTourList, setAgeTourList] = useState();
 
   const [ageId, setAgeId] = useState('1');   // 기본: 20대
 
@@ -19,47 +28,47 @@ function International() {
     { id: '4', label: '50대' },
     { id: '5', label: '60대 이상' },
   ];
-  // 1: 20대. 1부터 5까지 인기랭킹
+  // 1: 20대. 1부터 5까지 인기랭킹, 상품 목록 페이지 개발되면 그쪽 링크 추가
   const ageTour = [
     {
       id: '1', list: [
-        { region: '오사카', img: '/images/international/LOsaka.jpg' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg' },
-        { region: '다낭', img: '/images/international/LDanang.jpg' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
       ]
     }, {
       id: '2', list: [
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg' },
-        { region: '다낭', img: '/images/international/LDanang.jpg' },
-        { region: '오사카', img: '/images/international/LOsaka.jpg' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg' },
-        { region: '괌', img: '/images/international/LGuam.jpg' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
+        { region: '괌', img: '/images/international/LGuam.jpg', path: '/' },
       ]
     }, {
       id: '3', list: [
-        { region: '오사카', img: '/images/international/LOsaka.jpg' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg' },
-        { region: '다낭', img: '/images/international/LDanang.jpg' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
       ]
     }, {
       id: '4', list: [
-        { region: '삿포로', img: '/images/international/LSapporo.jpg' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg' },
-        { region: '다낭', img: '/images/international/LDanang.jpg' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg' },
-        { region: '오사카', img: '/images/international/LOsaka.jpg' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
       ]
     }, {
       id: '5', list: [
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg' },
-        { region: '다낭', img: '/images/international/LDanang.jpg' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg' },
-        { region: '나트랑', img: '/images/international/LNhaTrang.jpg' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
+        { region: '나트랑', img: '/images/international/LNhaTrang.jpg', path: '/' },
       ]
     },
 
@@ -68,16 +77,34 @@ function International() {
   const activeAge = ageTour.find((a) => a.id === ageId);
 
   // 미주 캐나다... 선택하는 영역에 사용될것.
+  //category : international.json에서와 동일
+  //title : 카테고리를 통해 선택된 regions.title의 값을 가져와 .regionTour의 h3에 들어감
+  //bigSrc : 카테고리를 통해 선택된 regions.title의 값을 가져와 .regionTour의 regionTourImg > img에 들어감
+  //smallSrc : .regionTourList의 버튼 배경으로 들어감
   const regions = [
-    { category: '6', title: '미주/캐나다' },
-    { category: '7', title: '영국' },
-    { category: '3', title: '일본' },
-    { category: '8', title: '홍콩' }
+    { category: '6', title: '미주/캐나다', bigSrc: '/images/international/BAmericas.jpg', smallSrc: '' },
+    { category: '7', title: '영국', bigSrc: '/images/international/BUK.jpg', smallSrc: '' },
+    { category: '3', title: '일본', bigSrc: '/images/international/BJapan.jpg', smallSrc: '' },
+    { category: '8', title: '홍콩', bigSrc: '/images/international/BHongkong.jpg', smallSrc: '' }
   ]
+
+  const [regionId, setRegionId] = useState('6');
+
+  // 선택된 지역 정보 하나 (제목, 큰 이미지)
+  const activeRegion = regions.find((r) => r.category === regionId);
+
+  // 선택된 지역의 상품 3개
+  const regionProducts = internationalData
+    .filter((item) => item.category === regionId)
+    .slice(0, 3);
 
   return (
     <>
       {/* 슬라이드 + 입력 폼 */}
+      <section className='heroSection inter'>
+        <HeroSlide className="intl" />
+        <ClickForm />
+      </section>
 
       {/* 연령대별 인기 여행지 */}
       <section className='ageTour'>
@@ -93,13 +120,16 @@ function International() {
         </ul>
 
         <ul className="ageList">
+
           {activeAge.list.map((item, index) => (
             <li key={item.region}>
-              {index < 3 && (
-                <img src={`${process.env.PUBLIC_URL}/images/international/L${index + 1}.png`} alt={`${item.index + 1}`} className='rank' />
-              )}
-              <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={item.region} className='region' />
-              <p>{item.region}</p>
+              <Link to={item.path}>
+                {index < 3 && (
+                  <img src={`${process.env.PUBLIC_URL}/images/international/L${index + 1}.png`} alt={`${item.index + 1}`} className='rank' />
+                )}
+                <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={item.region} className='region' />
+                <p>{item.region}</p>
+              </Link>
             </li>
           ))}
         </ul>
@@ -107,34 +137,43 @@ function International() {
 
       {/* 미주 캐나다, 영국, 일본, 홍콩 */}
       <section className="regionTour">
-        <h3 className="">미주/캐나다</h3>
-        <img src={`${process.env.PUBLIC_URL}/images/main/abroadThemeImg.jpg`} alt="" />
-        <ul className=''>
-          <li>
-            <button value='미주/캐나다'>미주/캐나다</button>
-          </li>
-          <li>
-            <button value='영국'>영국</button>
-          </li>
-          <li>
-            <button value='일본'>일본</button>
-          </li>
-          <li>
-            <button value='홍콩'>홍콩</button>
-          </li>
+        <h3>{activeRegion.title}</h3>
+
+          {/* 뒤의 카드 이미지 */}
+        <div className="regionTourImg">
+          <img src={`${process.env.PUBLIC_URL}${activeRegion.bigSrc}`} alt={activeRegion.title} />
+        </div>
+          {/* 버튼 목록 */}
+        <ul className="regionTourList">
+          {regions.map((r) => (
+            <li key={r.category}>
+              <button
+                className={regionId === r.category ? 'active' : ''}
+                style={r.smallSrc ? { backgroundImage: `url(${process.env.PUBLIC_URL}${r.smallSrc})` } : undefined}
+                onClick={() => setRegionId(r.category)}
+              >
+                {r.title}
+                <FontAwesomeIcon icon={faArrowRight} />
+              </button>
+            </li>
+          ))}
         </ul>
+
+        {/* 버튼 누르면 나오는 목록 (옆의 카드) */}
         <ul className="abroadContentList">
-          <li></li>
+          {regionProducts.map((item) => (
+            <li key={item.id}>
+              <ProductCard item={item} />
+            </li>
+          ))}
         </ul>
       </section>
-
 
       {/* 광고 배너 2개 */}
       <section className='adBanner'>
         <img src={`${process.env.PUBLIC_URL}/images/international/ad1.png`} alt="" className='iBanner iBannerLeft' />
         <img src={`${process.env.PUBLIC_URL}/images/international/ad2.png`} alt="" className='iBanner iBannerRight' />
       </section>
-
 
       {/* 동남아~ 부터 괌사이판까지. 개별 카드 형식은 ProductCard.js에 디자인은 ProductsCardDesign.scss에 */}
       <RegionList />

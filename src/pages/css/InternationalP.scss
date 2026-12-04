@@ -1,7 +1,128 @@
 @charset 'utf-8';
 @use '../../layout/css/App.scss';
 
-$interSectionPadding:2% 0;
+$interSectionPadding: 2% 0 5%;
+
+@mixin inputForm($flex: 1) {
+  margin: 0;
+  flex: $flex;
+  cursor: pointer;
+
+  >span {
+    font-size: 18px;
+  }
+}
+
+// 슬라이드 + 입력 폼
+.heroSection {
+  margin-bottom: 50px;
+  position: relative;
+
+  // 슬라이드
+  .heroSlide {
+    position: relative;
+    height: 700px;
+
+    .heroSlideText {
+      position: absolute;
+      width: 480px;
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(5px);
+      border-radius: 10px;
+      color: App.$whiteColor;
+      top: 20%;
+      left: 16%;
+
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .heroSlideTextInner {
+        padding: 40px 20px 30px;
+
+        >h2 {
+          font-size: 40px;
+        }
+
+        >p {
+          margin-top: 13px;
+          font-size: 20px;
+        }
+      }
+
+      .pagenation {
+        margin: 20px 20px;
+        width: 116px;
+        padding: 5px 0;
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        border: 1px solid App.$whiteColor;
+        border-radius: 50px;
+
+        button {
+          background-color: transparent;
+          border: none;
+          cursor: pointer;
+
+          svg {
+            color: App.$whiteColor;
+          }
+        }
+
+      }
+    }
+
+    >img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+  }
+
+  .clickInputForm {
+    position: absolute;
+    width: App.$baseWidth;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10px;
+    background-color: App.$whiteColor;
+    border-radius: 10px;
+
+    .clickInfoList {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px;
+
+      >.where {
+        @include App.inputInfoLayout1;
+        @include inputForm(3);
+      }
+
+      >.start {
+        @include App.inputInfoLayout1;
+        @include inputForm(2);
+      }
+
+      >.date {
+        @include App.inputInfoLayout1;
+        @include inputForm(4);
+      }
+
+      >button {
+        @include App.inputSubmitLayout2;
+        margin: 0;
+        flex: 1;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // 입력 폼
+
+}
 
 // 연령대별 인기 여행지
 .ageTour {
@@ -29,14 +150,14 @@ $interSectionPadding:2% 0;
 
       // 기본 비활성화
       &.nonactive>button {
-        @include App.inputSubmit(7px, 14px, App.$whiteColor, App.$mainColor1);
+        @include App.inputSubmit(7px, 14px);
         font-size: 16px;
         cursor: pointer;
       }
 
       // 버튼의 액티브 서식?
       &.active>button {
-        @include App.inputSubmit(7px, 14px);
+        @include App.inputSubmit(7px, 14px, App.$whiteColor, App.$mainColor1);
         font-size: 16px;
         cursor: pointer;
       }
@@ -55,8 +176,10 @@ $interSectionPadding:2% 0;
     >li {
       position: relative;
       width: 20%;
+      cursor: pointer;
 
-      .rank {
+      a{
+        .rank {
         position: absolute;
         top: 0;
         left: 0;
@@ -80,49 +203,89 @@ $interSectionPadding:2% 0;
         color: App.$whiteColor;
         font-size: 20px;
       }
+      }
     }
   }
 
 }
 
+// 미주 캐나다
 .regionTour {
   width: App.$baseWidth;
-  padding: $interSectionPadding;
-  margin: 0 auto;
-  box-sizing: border-box;
-  border-radius: 10px;
-  display: block;
+  height: 496px;
   position: relative;
+  margin: 0 auto;
 
-  >h3{
-    position: absolute;
-    font-size: 30px;
-    top: 100px;
-    left: 30px;
-    font-weight: bold;
+  .regionTourImg { 
+    position: absolute; 
+    inset: 0 auto 0 0; 
+    width: 402px; 
+    filter: brightness(60%);
+    img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      border-radius: 8px; 
+    }
+  }
+  h3 {
+    position: relative;
+    z-index: 1;
+    padding: 40px 0 20px 24px;
+    font-size: 26px;
     color: App.$whiteColor;
   }
-  >img{
-    border-radius: 10px;
-  }
-  >ul{
-    position: absolute;
-    top: 200px;
-    left: 30px;
+  .regionTourList{
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 20px;
+    margin-left: 24px;
+    padding: 20px 0;
+    list-style: none;
+    
+    button{
+      display: flex;
+      justify-content: space-between;   // 글자는 왼쪽, 화살표는 오른쪽 끝
+      align-items: center;
+      width: 150px;
+      border: none;
+      border-radius: 50px;
+      color: App.$whiteColor;
+      background: rgba(0, 0, 0, 0.3);   // 이미지가 비치는 반투명
+      font-size: 18px;
+      padding: 8px 16px;
+      cursor: pointer;
+
+      &.active { background: rgba(0,0,0); }
+    }
+  }
+  
+  .abroadContentList {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: App.$whiteColor;
+    border-radius: 10px;
+    gap: 24px;
+    margin-left: 280px; 
+    z-index: 10;
     >li{
-      // 활성화 아닐때
-      >button{
-        @include App.inputSubmit(12px,15px,App.$whiteColor,App.$grayColor, 18px);
-        width: 168px;
-        text-align: left;
-        border: none;
+      width: 289px;
+      height: 439px;
+      .cardDesign{
+        img{
+          height: 70%;
+        }
       }
     }
   }
 }
+
 
 .adBanner {
   display: flex;
@@ -142,9 +305,10 @@ $interSectionPadding:2% 0;
 // 동남아.. 상품 4개짜리 이미지
 .regionList {
   width: App.$baseWidth;
-  margin: 0 auto;
+  margin: 0 auto 50px;
   display: flex;
   flex-direction: column;
+  gap: 50px;
 
   .regionListTop {
     display: flex;
@@ -159,7 +323,6 @@ $interSectionPadding:2% 0;
 
     >p {
       font-size: 13px;
-
     }
 
     ul {
@@ -177,8 +340,8 @@ $interSectionPadding:2% 0;
     margin: 0 auto;
 
     .ageList {
-    padding: 0;
-    height: 130px;
+      padding: 0;
+      height: 130px;
 
       >li {
         width: 126px;
@@ -242,7 +405,8 @@ $interSectionPadding:2% 0;
     width: 96%;
     flex-direction: column;
     gap: 20px;
-    >img{
+
+    >img {
       width: 100%;
     }
   }

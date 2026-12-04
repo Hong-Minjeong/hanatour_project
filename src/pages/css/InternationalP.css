@@ -1,6 +1,129 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.heroSection {
+  margin-bottom: 50px;
+  position: relative;
+}
+.heroSection .heroSlide {
+  position: relative;
+  height: 700px;
+}
+.heroSection .heroSlide .heroSlideText {
+  position: absolute;
+  width: 480px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  color: #ffffff;
+  top: 20%;
+  left: 16%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner {
+  padding: 40px 20px 30px;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner > h2 {
+  font-size: 40px;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner > p {
+  margin-top: 13px;
+  font-size: 20px;
+}
+.heroSection .heroSlide .heroSlideText .pagenation {
+  margin: 20px 20px;
+  width: 116px;
+  padding: 5px 0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  border: 1px solid #ffffff;
+  border-radius: 50px;
+}
+.heroSection .heroSlide .heroSlideText .pagenation button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.heroSection .heroSlide .heroSlideText .pagenation button svg {
+  color: #ffffff;
+}
+.heroSection .heroSlide > img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.heroSection .clickInputForm {
+  position: absolute;
+  width: 1200px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+.heroSection .clickInputForm .clickInfoList {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+}
+.heroSection .clickInputForm .clickInfoList > .where {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  margin: 0;
+  flex: 3;
+  cursor: pointer;
+}
+.heroSection .clickInputForm .clickInfoList > .where > span {
+  font-size: 18px;
+}
+.heroSection .clickInputForm .clickInfoList > .start {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  margin: 0;
+  flex: 2;
+  cursor: pointer;
+}
+.heroSection .clickInputForm .clickInfoList > .start > span {
+  font-size: 18px;
+}
+.heroSection .clickInputForm .clickInfoList > .date {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  margin: 0;
+  flex: 4;
+  cursor: pointer;
+}
+.heroSection .clickInputForm .clickInfoList > .date > span {
+  font-size: 18px;
+}
+.heroSection .clickInputForm .clickInfoList > button {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  margin: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
 .ageTour {
-  padding: 2% 0;
+  padding: 2% 0 5%;
   width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
@@ -18,9 +141,9 @@
   gap: 10px;
 }
 .ageTour .topTabBtn li.nonactive > button {
-  border: 1px solid #ffffff;
-  background: #5E2BB8;
-  color: #ffffff;
+  border: 1px solid #5E2BB8;
+  background: #ffffff;
+  color: #5E2BB8;
   border-radius: 50px;
   padding: 7px 14px;
   font-size: 22px;
@@ -30,9 +153,9 @@
   cursor: pointer;
 }
 .ageTour .topTabBtn li.active > button {
-  border: 1px solid #5E2BB8;
-  background: #ffffff;
-  color: #5E2BB8;
+  border: 1px solid #ffffff;
+  background: #5E2BB8;
+  color: #ffffff;
   border-radius: 50px;
   padding: 7px 14px;
   font-size: 22px;
@@ -52,20 +175,21 @@
 .ageTour .ageList > li {
   position: relative;
   width: 20%;
+  cursor: pointer;
 }
-.ageTour .ageList > li .rank {
+.ageTour .ageList > li a .rank {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 10;
 }
-.ageTour .ageList > li > .region {
+.ageTour .ageList > li a > .region {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   filter: brightness(40%);
 }
-.ageTour .ageList > li > p {
+.ageTour .ageList > li a > p {
   position: absolute;
   top: 45%;
   left: 50%;
@@ -76,50 +200,81 @@
 
 .regionTour {
   width: 1200px;
-  padding: 2% 0;
-  margin: 0 auto;
-  box-sizing: border-box;
-  border-radius: 10px;
-  display: block;
+  height: 496px;
   position: relative;
+  margin: 0 auto;
 }
-.regionTour > h3 {
+.regionTour .regionTourImg {
   position: absolute;
-  font-size: 30px;
-  top: 100px;
-  left: 30px;
-  font-weight: bold;
+  inset: 0 auto 0 0;
+  width: 402px;
+  filter: brightness(60%);
+}
+.regionTour .regionTourImg img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+}
+.regionTour h3 {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0 20px 24px;
+  font-size: 26px;
   color: #ffffff;
 }
-.regionTour > img {
-  border-radius: 10px;
-}
-.regionTour > ul {
-  position: absolute;
-  top: 200px;
-  left: 30px;
+.regionTour .regionTourList {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 20px;
+  margin-left: 24px;
+  padding: 20px 0;
+  list-style: none;
 }
-.regionTour > ul > li > button {
-  border: 1px solid #ffffff;
-  background: #848484;
-  color: #ffffff;
-  border-radius: 50px;
-  padding: 12px 15px;
-  font-size: 18px;
-  line-height: 18px;
-  cursor: pointer;
-  width: 168px;
-  text-align: left;
+.regionTour .regionTourList button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 150px;
   border: none;
+  border-radius: 50px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 18px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.regionTour .regionTourList button.active {
+  background: rgb(0, 0, 0);
+}
+.regionTour .abroadContentList {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: #ffffff;
+  border-radius: 10px;
+  gap: 24px;
+  margin-left: 280px;
+  z-index: 10;
+}
+.regionTour .abroadContentList > li {
+  width: 289px;
+  height: 439px;
+}
+.regionTour .abroadContentList > li .cardDesign img {
+  height: 70%;
 }
 
 .adBanner {
   display: flex;
   gap: 2%;
-  padding: 2% 0;
+  padding: 2% 0 5%;
   width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
@@ -131,9 +286,10 @@
 
 .regionList {
   width: 1200px;
-  margin: 0 auto;
+  margin: 0 auto 50px;
   display: flex;
   flex-direction: column;
+  gap: 50px;
 }
 .regionList .regionListTop {
   display: flex;
@@ -177,7 +333,7 @@
   }
   .regionList {
     width: 96%;
-    padding: 2% 0;
+    padding: 2% 0 5%;
   }
 }
 @media screen and (max-width: 767px) {
@@ -217,7 +373,7 @@
   }
   .regionList {
     width: 96%;
-    padding: 2% 0;
+    padding: 2% 0 5%;
   }
   .regionList .regionListTop ul {
     grid-template-columns: repeat(2, 1fr);
