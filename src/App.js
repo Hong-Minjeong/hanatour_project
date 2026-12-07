@@ -16,6 +16,7 @@ import TermsAgreement from './pages/TermsAgreement';
 import Login from './pages/Login';
 import International from './pages/International/International';
 import Mypage from './pages/Mypage';
+import MemberInfo from './pages/MemberInfo';
 
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/join" element={<Join />} />
           <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
+          <Route path="/memberinfo" element={<MemberInfo />} />
           <Route path="*" element={<Main />} />
         </Routes>
         <Footer />

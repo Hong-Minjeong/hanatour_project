@@ -1,46 +1,214 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 .termsWrap {
-  max-width: 600px;
+  width: 100%;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 40px 20px 60px;
+  padding: 28px 20px 56px;
   box-sizing: border-box;
   color: #333333;
 }
 
 .termsTitle {
-  font-size: 24px;
-  font-weight: bold;
-  line-height: 1.3;
-  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 22px;
+  word-break: keep-all;
 }
 
 .termsBox {
   border: 1px solid #848484;
-  border-radius: 10px;
-  padding: 15px 0px 0px 0px;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
 }
 .termsBox .allAgree {
-  padding: 0px 15px 15px;
+  padding: 16px 16px;
   border-bottom: 1px solid #848484;
 }
+.termsBox .allAgree .allText {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+}
 .termsBox .termsList {
-  padding: 15px;
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+.termsBox .termsList .termsItem {
+  display: flex;
+  flex-direction: column;
 }
 .termsBox .termsList .termsRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-.termsBox .termsList .termsRow .checkLabel {
-  display: flex;
-  align-items: center;
   gap: 8px;
+  min-height: 24px;
+}
+.termsBox .checkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  word-break: keep-all;
+}
+.termsBox .termsText {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #333333;
+}
+.termsBox .linkText {
+  color: #3F87DC;
 }
 .termsBox .detailBtn {
+  flex-shrink: 0;
   border: none;
   background: none;
+  padding: 2px 4px;
+  font-size: 20px;
+  line-height: 1;
+  color: #848484;
+  cursor: pointer;
+}
+.termsBox .channelGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  margin-left: 32px;
+  font-size: 13px;
+  color: #333333;
+}
+
+.customCheck {
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid #848484;
+  border-radius: 4px;
+  background-color: #ffffff;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.customCheck::before {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border-left: 2.4px solid #ffffff;
+  border-bottom: 2.4px solid #ffffff;
+  border-bottom-left-radius: 2px;
+  transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+  transform-origin: center;
+  transition: transform 0.15s ease;
+}
+.customCheck:checked {
+  background-color: #5E2BB8;
+  border-color: #5E2BB8;
+}
+.customCheck:checked::before {
+  transform: rotate(-45deg) translate(0.5px, -1px) scale(1);
+}
+
+.errorMsg {
+  margin-top: 10px;
+  padding-left: 4px;
+  font-size: 13px;
+  color: #e53935;
+  word-break: keep-all;
+}
+
+.nextBtn {
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  padding: 12px 0px;
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px 0;
+  border: none;
+  border-radius: 50px;
+  background-color: #5E2BB8;
+  color: #ffffff;
   font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.nextBtn:active {
+  transform: scale(0.99);
+  filter: brightness(0.95);
+}
+
+@media (min-width: 768px) {
+  .termsWrap {
+    max-width: 580px;
+    padding: 44px 24px 72px;
+  }
+  .termsTitle {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+  .termsBox .allAgree {
+    padding: 18px 22px;
+  }
+  .termsBox .allAgree .allText {
+    font-size: 16px;
+  }
+  .termsBox .termsList {
+    padding: 18px 22px 20px;
+    gap: 14px;
+  }
+  .termsBox .termsText {
+    font-size: 14.5px;
+  }
+  .termsBox .channelGroup {
+    gap: 24px;
+    margin-left: 34px;
+    font-size: 14px;
+  }
+  .nextBtn {
+    margin-top: 26px;
+    padding: 16px 0;
+  }
+}
+@media (min-width: 1024px) {
+  .termsWrap {
+    max-width: 680px;
+    padding: 52px 32px 84px;
+  }
+  .termsTitle {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+  .termsBox {
+    border-radius: 14px;
+  }
+  .termsBox .allAgree {
+    padding: 20px 26px;
+  }
+  .termsBox .termsList {
+    padding: 20px 26px 24px;
+    gap: 15px;
+  }
+  .termsBox .termsText {
+    font-size: 15px;
+  }
+  .nextBtn {
+    margin-top: 28px;
+    padding: 17px 0;
+  }
 }/*# sourceMappingURL=TermsAgreement.css.map */

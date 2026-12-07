@@ -1,53 +1,243 @@
 @charset "utf-8";
 @import "../../layout/css/App.scss";
 
+.termsWrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  box-sizing: border-box;
+  color: $fontColor;
+}
 
-.termsWrap{
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 40px 20px 60px;
-    box-sizing: border-box;
+.termsTitle {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 22px;
+  word-break: keep-all;
+}
+
+.termsBox {
+  border: 1px solid $grayColor;
+  border-radius: 12px;
+  background: $whiteColor;
+  overflow: hidden;
+
+  .allAgree {
+    padding: 16px 16px;
+    border-bottom: 1px solid $grayColor;
+
+    .allText {
+      font-size: 15px;
+      font-weight: 700;
+      color: $fontColor;
+    }
+  }
+
+  .termsList {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .termsItem {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .termsRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 24px;
+    }
+  }
+
+  .checkLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    word-break: keep-all;
+  }
+
+  .termsText {
+    font-size: 13.5px;
+    line-height: 1.4;
     color: $fontColor;
+  }
+
+  .linkText {
+    color: $subColor3;
+  }
+
+  .detailBtn {
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    padding: 2px 4px;
+    font-size: 20px;
+    line-height: 1;
+    color: $grayColor;
+    cursor: pointer;
+  }
+
+  .channelGroup {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 10px;
+    margin-left: 32px;
+    font-size: 13px;
+    color: $fontColor;
+  }
 }
 
-.termsTitle{
-    font-size: 24px;
-    font-weight: bold;
-    line-height: 1.3;
-    margin-bottom: 25px;
+// 시안과 비슷한 적당한 크기(22px)와 두께(2px)의 둥근 체크박스
+.customCheck {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid $grayColor;
+  border-radius: 4px;
+  background-color: $whiteColor;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &::before {
+        content: "";
+        width: 11px;
+        height: 6px;
+        border-left: 2.4px solid $whiteColor;
+        border-bottom: 2.4px solid $whiteColor;
+        border-bottom-left-radius: 2px; // 꺾이는 부분 둥글게!
+        transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+        transform-origin: center;
+        transition: transform 0.15s ease;
+    }
+
+  &:checked {
+    background-color: $mainColor1;
+    border-color: $mainColor1;
+
+    &::before {
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(1);
+    }
+  }
 }
 
-.termsBox{
-    border: 1px solid $grayColor;
-    border-radius: 10px;
-    padding: 15px 0px 0px 0px;
-    .allAgree{
-        padding: 0px 15px 15px;
-        border-bottom: 1px solid $grayColor;
-    }
-    .termsList{
-        padding: 15px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-
-        .termsRow{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-            .checkLabel{
-                display: flex;
-                align-items: center;
-                gap: 8px;
-            }    
-        }
-    }
-    .detailBtn{
-        border: none;
-        background: none;
-        font-size: $baseFontSize;
-    }
+.errorMsg {
+  margin-top: 10px;
+  padding-left: 4px;
+  font-size: 13px;
+  color: #e53935;
+  word-break: keep-all;
 }
 
+.nextBtn {
+  @include btn;
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px 0;
+  border: none;
+  border-radius: 50px;
+  background-color: $mainColor1;
+  color: $whiteColor;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
 
+  &:active {
+    transform: scale(0.99);
+    filter: brightness(0.95);
+  }
+}
+
+// 태블릿 (768px 이상)
+@media (min-width: 768px) {
+  .termsWrap {
+    max-width: 580px;
+    padding: 44px 24px 72px;
+  }
+
+  .termsTitle {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  .termsBox {
+    .allAgree {
+      padding: 18px 22px;
+
+      .allText {
+        font-size: 16px;
+      }
+    }
+
+    .termsList {
+      padding: 18px 22px 20px;
+      gap: 14px;
+    }
+
+    .termsText {
+      font-size: 14.5px;
+    }
+
+    .channelGroup {
+      gap: 24px;
+      margin-left: 34px;
+      font-size: 14px;
+    }
+  }
+
+  .nextBtn {
+    margin-top: 26px;
+    padding: 16px 0;
+  }
+}
+
+// PC (1024px 이상)
+@media (min-width: 1024px) {
+  .termsWrap {
+    max-width: 680px;
+    padding: 52px 32px 84px;
+  }
+
+  .termsTitle {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  .termsBox {
+    border-radius: 14px;
+
+    .allAgree {
+      padding: 20px 26px;
+    }
+
+    .termsList {
+      padding: 20px 26px 24px;
+      gap: 15px;
+    }
+
+    .termsText {
+      font-size: 15px;
+    }
+  }
+
+  .nextBtn {
+    margin-top: 28px;
+    padding: 17px 0;
+  }
+}
