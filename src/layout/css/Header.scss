@@ -121,7 +121,9 @@ button {
 
   //headerpc.jsx에 들어감
   .header_top {
-    width: $baseWidth;
+    width: 100%;
+    max-width: $baseWidth;
+    box-sizing: border-box;
     margin: 0 auto;
     padding: 25px 0;
     position: relative;
@@ -157,12 +159,14 @@ button {
     z-index: 100;
 
     .header_pc {
-      width: $baseWidth;
+      width: 100%;
+      max-width: $baseWidth;
       height: 100%;
       margin: 0 auto;
       display: flex;
       gap: 5px;
       position: relative;
+      box-sizing: border-box;
 
       // 전체메뉴 버튼
       .btn_all {
@@ -371,7 +375,8 @@ button {
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 
       .all_menu_wrap {
-        width: $baseWidth;
+        width: 100%;
+        max-width: $baseWidth;
         margin: 0 auto;
         padding: 30px 0 60px;
         display: flex;

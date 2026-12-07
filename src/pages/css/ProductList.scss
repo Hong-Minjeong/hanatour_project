@@ -1,0 +1,6 @@
+// 상품목록 페이지
+// _*.scss를 쓰는 이유로는 _가 들어가는 파일은 css로 컴파일 되지 않고, 예시로 _PackageItem과 같은 경우는 어차피 ProductList.scss에 넣을거기 때문에 ProductListfmf 컴파일 하면 PackageItem의 css가 그대로 합쳐짐(파일 줄이기)
+//use 사용시 겹치는 서식 있으면 아래에 적힌 파일로 덮이게됨 (주의)
+
+@use '../../layout/css/App.scss';
+@use '../ProductList/css/PackageItem';

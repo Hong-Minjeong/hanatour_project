@@ -15,6 +15,7 @@ import Join from './pages/Join';
 import TermsAgreement from './pages/TermsAgreement';
 import Login from './pages/Login';
 import International from './pages/International/International';
+import ProductList from './pages/ProductList'; 
 import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
 
@@ -27,6 +28,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Main />} />
           <Route path="/international" element={<International />} />
+          <Route path="/products/:city" element={<ProductList />} />
           <Route path="/mypage" element={<Mypage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/join" element={<Join />} />
