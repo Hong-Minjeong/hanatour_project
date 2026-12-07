@@ -2,6 +2,7 @@
   "name": "hanatour_p",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://a01077365221-star.github.io/hanatourfrontend/",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

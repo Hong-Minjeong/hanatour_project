@@ -27,10 +27,10 @@ function Footer() {
           </nav>
 
           <div className='footerSns'>
-            <Link to="/sub/wish"><img src='/images/footer/sns1.png' alt='페이스북' /></Link>
-            <Link to="/sub/wish"><img src='/images/footer/sns2.png' alt='카카오톡' /></Link>
-            <Link to="/sub/wish"><img src='/images/footer/sns3.png' alt='유튜브' /></Link>
-            <Link to="/sub/wish"><img src='/images/footer/sns4.png' alt='인스타그램' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns1.png`} alt='페이스북' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns2.png`} alt='카카오톡' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns3.png`} alt='유튜브' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns4.png`} alt='인스타그램' /></Link>
           </div>
         </div>
 
@@ -86,10 +86,10 @@ function Footer() {
 
             {/* 태블릿/모바일용 SNS 영역 */}
             <div className='footerSns footerSnsTablet'>
-            <Link to="/sub/wish"><img src='/images/footer/sns1.png' alt='페이스북' /></Link>
-            <Link to="/sub/wish"><img src='/images/footer/sns2.png' alt='카카오톡' /></Link>
-            <Link to="/sub/wish"><img src='/images/footer/sns3.png' alt='유튜브' /></Link>
-            <Link to="/sub/wish"><img src='/images/footer/sns4.png' alt='인스타그램' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns1.png`} alt='페이스북' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns2.png`} alt='카카오톡' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns3.png`} alt='유튜브' /></Link>
+            <Link to="/sub/wish"><img src={`${process.env.PUBLIC_URL}/images/footer/sns4.png`} alt='인스타그램' /></Link>
           </div>
 
           </div>
@@ -104,7 +104,7 @@ function Footer() {
         <div className='footerAwards'>
           <div className='footerAwardsLeft'>
             <div className='awardItem'>
-              <img src='/images/footer/f_L_1.png' alt='...' />
+              <img src={`${process.env.PUBLIC_URL}/images/footer/f_L_1.png`} alt='...' />
               <p>소비자중심경영(CCM)
                 <br />
                 7회 연속 사업자 지정(2012~2026) 및
@@ -114,7 +114,7 @@ function Footer() {
             </div>
 
             <div className='awardItem'>
-              <img src='/images/footer/f_L_2.png' alt='...' />
+              <img src={`${process.env.PUBLIC_URL}/images/footer/f_L_2.png`} alt='...' />
               <p>
                 KMAC 선정
                 <br />
@@ -125,7 +125,7 @@ function Footer() {
             </div>
 
             <div className='awardItem'>
-              <img src='/images/footer/f_L_3.png' alt='...' />
+              <img src={`${process.env.PUBLIC_URL}/images/footer/f_L_3.png`} alt='...' />
               <p>
                 한국표준협회 선정
                 <br />
@@ -137,9 +137,9 @@ function Footer() {
           </div>
 
           <div className='footerAwardsRight'>
-            <img src='/images/footer/f_R_1.jpg' alt='인증마크1' />
-            <img src='/images/footer/f_R_2.png' alt='인증마크2' />
-            <img src='/images/footer/f_R_3.png' alt='인증마크3' />
+            <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_1.jpg`} alt='인증마크1' />
+            <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_2.png`} alt='인증마크2' />
+            <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_3.png`} alt='인증마크3' />
           </div>
         </div>
       </div>

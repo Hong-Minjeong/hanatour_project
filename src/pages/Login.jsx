@@ -63,7 +63,7 @@ function Login() {
     <>
       <div className="loginWrap">
         <Link to="/" className="loginLogo">
-          <img src="../images/header/logo_pc.png" alt="하나투어" />
+          <img src={`${process.env.PUBLIC_URL}/images/header/logo_pc.png`} alt="하나투어" />
         </Link>
 
         <form className="loginForm" onSubmit={handleLogin}>
@@ -106,13 +106,13 @@ function Login() {
           <p className="snsTitle">간편하게 로그인하기</p>
           <ul className="snsList">
             <li>
-              <img src="../images/login/naver.png" alt="네이버" />
+              <img src={`${process.env.PUBLIC_URL}/images/login/naver.png`} alt="네이버" />
             </li>
             <li>
-              <img src="../images/login/kakao.png" alt="카카오" />
+              <img src={`${process.env.PUBLIC_URL}/images/login/kakao.png`} alt="카카오" />
             </li>
             <li>
-              <img src="../images/login/apple.png" alt="애플" />
+              <img src={`${process.env.PUBLIC_URL}/images/login/apple.png`} alt="애플" />
             </li>
           </ul>
 

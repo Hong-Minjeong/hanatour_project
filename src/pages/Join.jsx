@@ -7,19 +7,19 @@ const benefits = [
     id:1,
     sub: "현금처럼",
     title: "마일리지 적립 & 사용",
-    img: "../images/login/join1.png",
+    img: `${process.env.PUBLIC_URL}/images/login/join1.png`,
   },
   {
     id:2,
     sub: "회원전용",
     title: "할인쿠폰 & 이벤트",
-    img: "../images/login/join2.png",
+    img: `${process.env.PUBLIC_URL}/images/login/join2.png`,
   },
   {
     id:3,
     sub: "특가알림",
     title: "타임세일 & 하나LIVE",
-    img: "../images/login/join3.png",
+    img: `${process.env.PUBLIC_URL}/images/login/join3.png`,
   },
 ];
 
@@ -51,17 +51,17 @@ function Join() {
       <ul className="snsList">
         <li>
           <Link to="/join/naver">
-            <img src="../images/login/naver.png" alt="네이버"/>
+            <img src={`${process.env.PUBLIC_URL}/images/login/naver.png`} alt="네이버"/>
           </Link>
         </li>
         <li>
           <Link to="/join/kakao">
-            <img src="../images/login/kakao.png" alt="카카오"/>
+            <img src={`${process.env.PUBLIC_URL}/images/login/kakao.png`} alt="카카오"/>
           </Link>
         </li>
         <li>
           <Link to="/join/apple">
-            <img src="../images/login/apple.png" alt="애플"/>
+            <img src={`${process.env.PUBLIC_URL}/images/login/apple.png`} alt="애플"/>
           </Link>
         </li>
       </ul>
