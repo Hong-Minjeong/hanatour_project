@@ -13,6 +13,7 @@
   border-radius: 10px;
   -o-object-fit: cover;
      object-fit: cover;
+  aspect-ratio: 3/4;
 }
 .carddesign1 > h3 {
   font-size: 18px;
@@ -88,7 +89,7 @@
   font-size: 18px;
   margin-top: 24px;
 }
-.carddesign2 > .carddesign2Text > .subText {
+.carddesign2 > .carddesign2Text > .txt {
   font-size: 14px;
   padding: 16px 0;
 }

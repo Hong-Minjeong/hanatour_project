@@ -1,5 +1,6 @@
 import React from 'react'
-import Carddesign from './Carddesign1'
+import Carddesign1 from './Carddesign1'
+import MainData from '../data/main.json'
 
 function Timedeal() {
   return (
@@ -8,18 +9,11 @@ function Timedeal() {
         <article className="timedealInner">
           <h2 className="timedealTitle">타임딜</h2>
           <ul className="timedealContentList swiper">
-            <li className="timedealContent swiperSlide">
-              <Carddesign />
-            </li>
-            <li className="timedealContent swiperSlide">
-              <Carddesign />
-            </li>
-            <li className="timedealContent swiperSlide">
-              <Carddesign />
-            </li>
-            <li className="timedealContent swiperSlide">
-              <Carddesign />
-            </li>
+            {MainData.map(item=>(
+              <li key={item.id} className="timedealContent swiperSlide">
+                <Carddesign1 item={item}/>
+              </li>
+            ))}
           </ul>
         </article>
       </section>

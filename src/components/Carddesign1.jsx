@@ -1,18 +1,20 @@
 import React from 'react'
 import './css/Carddesign.css'
 
-function Carddesign1() {
+function Carddesign1({item}) {
   return (
     <>
       <div className="carddesign1">
-        <img src={`${process.env.PUBLIC_URL}/images/main/timedealImg1.jpg`} alt="타임딜 상품이미지1"/>
-        <h3>[인천/부산/청주/대구] 훗카이도 4일</h3>
-        <p className="tCost">949000</p>
-        <p className="dCost"><span className="dRate">5%</span>899000<span className="won">원~</span></p>
-        <p className="departureDate">11.03~12.22 출발</p>
+        <img src={`${process.env.PUBLIC_URL}${item.image}`} alt="타임딜 상품이미지1"/>
+        <h3>{item.title}</h3>
+        {/* 원가 */}
+        <p className="tCost">{item.tCost}</p>
+        {/* 할인율 + 할인가 */}
+        <p className="dCost"><span className="dRate">{item.dRate*100}%</span>{item.tCost*(1-item.dRate)}<span className="won">원~</span></p>
+        <p className="departureDate">{item.departureDate}</p>
         <div className="TagBox">
-          <span className="Tag1">타임세일</span>
-          <span className="Tag2">즉시출발</span>
+          <span className="Tag1">{item.tag1}</span>
+          <span className="Tag2">{item.tag2}</span>
         </div>
       </div>
     </>

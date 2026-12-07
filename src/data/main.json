@@ -1,0 +1,46 @@
+[
+{
+  "id": 201,
+  "title": "홋카이도 4일",
+  "txt": "",
+  "tCost": "949000",
+  "dRate": "0.05",
+  "image":"/images/main/timedealImg1.jpg",
+  "departureDate": "11.03 ~ 12.22",
+  "tag1": "타임세일",
+  "tag2": "즉시출발"
+},
+{
+  "id": 202,
+  "title": "[월드체인호텔 3박][후루가다 1박 올인클 루시브] 이집트일주9일 #5대특식",
+  "txt": "",
+  "tCost": "3090000",
+  "dRate": "0.10",
+  "image":"/images/main/timedealImg2.jpg",
+  "departureDate": "11.01 ~ 12.30",
+  "tag1": "타임세일",
+  "tag2": "즉시출발"
+},
+{
+  "id": 203,
+  "title": "[중남미 핵심일주] 마추픽추/우유니/이과수/칸쿤 13일",
+  "txt": "",
+  "tCost": "1499000",
+  "dRate": "0.13",
+  "image":"/images/main/timedealImg3.jpg",
+  "departureDate": "11.06 ~ 12.10",
+  "tag1": "타임세일",
+  "tag2": "즉시출발"
+},
+{
+  "id": 204,
+  "title": "시드니 6,7일",
+  "txt": "",
+  "tCost": "1299000",
+  "dRate": "0.15",
+  "image":"/images/main/timedealImg4.jpg",
+  "departureDate": "11.11 ~ 12.31",
+  "tag1": "타임세일",
+  "tag2": "즉시출발"
+}
+]
