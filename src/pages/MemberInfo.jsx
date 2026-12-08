@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
-import "./css/MemberInfo.scss";
+import "./css/MemberInfo.css";
 
 const EMAIL_DOMAINS = [
   "직접 입력",
@@ -107,7 +107,7 @@ function MemberInfo() {
 
     console.log("회원가입 데이터:", payload);
     alert("회원가입이 완료되었습니다!");
-    navigate("/login"); // 프로젝트 라우트 경로에 맞게 조정하세요.
+    navigate("/login");
   };
 
   return (
@@ -159,37 +159,38 @@ function MemberInfo() {
           />
         </div>
 
-        {/* 3. 이름 */}
-        <div className="fieldGroup">
-          <label className="fieldLabel" htmlFor="name">
-            <span>이름</span>
-            <span className="requiredBadge">필수</span>
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            className="textInput"
-            value={formData.name}
-            onChange={handleChange}
-            placeholder="이름을 입력해주세요"
-          />
-        </div>
+        {/* 3 & 4. 이름 / 닉네임 (PC: 좌우 나란히, 태블릿·모바일: 세로 배치) */}
+        <div className="nameNicknameRow">
+          <div className="fieldGroup">
+            <label className="fieldLabel" htmlFor="name">
+              <span>이름</span>
+              <span className="requiredBadge">필수</span>
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              className="textInput"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="이름을 입력해주세요"
+            />
+          </div>
 
-        {/* 4. 닉네임 */}
-        <div className="fieldGroup">
-          <label className="fieldLabel" htmlFor="nickname">
-            <span>닉네임</span>
-          </label>
-          <input
-            id="nickname"
-            name="nickname"
-            type="text"
-            className="textInput"
-            value={formData.nickname}
-            onChange={handleChange}
-            placeholder="사용할 별명이 있다면 입력해주세요."
-          />
+          <div className="fieldGroup">
+            <label className="fieldLabel" htmlFor="nickname">
+              <span>닉네임</span>
+            </label>
+            <input
+              id="nickname"
+              name="nickname"
+              type="text"
+              className="textInput"
+              value={formData.nickname}
+              onChange={handleChange}
+              placeholder="사용할 별명이 있다면 입력해주세요."
+            />
+          </div>
         </div>
 
         {/* 5. 이메일 */}

@@ -1,1 +1,278 @@
-@charset 'utf-8';
+@charset "utf-8";
+@import "../../layout/css/App.scss";
+
+$breakpoint-tablet: 1024px;
+$breakpoint-mobile: 767px;
+
+// 색상 파생 변수
+$mainColor1Hover: darken($mainColor1, 8%);
+$placeholderColor: lighten($grayColor, 15%);
+$borderColor: lighten($grayColor, 10%);
+
+.memberInfoWrap {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: $whiteColor;
+  color: $fontColor;
+  font-family: $baseFont, sans-serif;
+  padding: 36px 24px 64px;
+  box-sizing: border-box;
+
+  @media screen and (max-width: $breakpoint-tablet) {
+    padding: 32px 18px 50px;
+  }
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    padding: 28px 16px 44px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+}
+
+/* 1. 상단 헤더 (← 회원정보 입력) */
+.memberHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto 32px;
+
+  @media screen and (max-width: $breakpoint-tablet) {
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    max-width: 390px;
+    margin-bottom: 24px;
+  }
+
+  .backBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    font-weight: 700;
+    color: $blackColor;
+    cursor: pointer;
+    line-height: 1;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  .memberTitle {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $blackColor;
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      font-size: 18px;
+    }
+  }
+}
+
+/* 2. 메인 폼 컨테이너 (PC -> 태블릿 -> 모바일 너비 축소) */
+.memberForm {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+
+  @media screen and (max-width: $breakpoint-tablet) {
+    max-width: 480px;
+  }
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    max-width: 390px;
+  }
+}
+
+/* 3. PC 좌우 나란히 배치 / 태블릿·모바일 전체 너비 세로 배치 (이름 + 닉네임) */
+.nameNicknameRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+
+  > .fieldGroup {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+
+  @media screen and (max-width: $breakpoint-tablet) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    > .fieldGroup {
+      flex: none;
+      width: 100%;
+    }
+  }
+}
+
+/* 4. 개별 입력 필드 그룹 */
+.fieldGroup {
+  width: 100%;
+  margin-bottom: 22px;
+  min-width: 0;
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    margin-bottom: 18px;
+  }
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $fontColor;
+
+  .requiredBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: $mainColor1;
+    color: $whiteColor;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+/* 5. 공통 인풋 및 셀렉트 박스 */
+.textInput,
+.domainSelect {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid $borderColor;
+  border-radius: 8px;
+  background-color: $whiteColor;
+  font-size: 14px;
+  color: $fontColor;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  &::placeholder {
+    color: $placeholderColor;
+  }
+
+  &:focus {
+    border-color: $mainColor1;
+    box-shadow: 0 0 0 2px rgba($mainColor1, 0.12);
+  }
+}
+
+/* 6. 이메일 영역 (아이디 + 도메인 선택) */
+.emailRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    gap: 8px;
+  }
+
+  .textInput,
+  .domainSelect {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .domainSelect {
+    appearance: none;
+    padding-right: 32px;
+    color: $grayColor;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23848484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+  }
+}
+
+.directDomainInput {
+  margin-top: 10px;
+}
+
+/* 7. 연락처 영역 (3단 분할 + 하이픈) */
+.phoneRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    gap: 5px;
+  }
+
+  .phoneInput {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    padding: 0 6px;
+  }
+
+  .dash {
+    flex-shrink: 0;
+    color: $grayColor;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+/* 8. 하단 회원가입 제출 버튼 */
+.submitBtn {
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 999px;
+  background-color: $mainColor1;
+  color: $whiteColor;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    height: 48px;
+    margin-top: 24px;
+    font-size: 15px;
+  }
+
+  &:hover {
+    background-color: $mainColor1Hover;
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}

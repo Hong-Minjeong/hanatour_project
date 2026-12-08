@@ -1,1 +1,275 @@
-/*# sourceMappingURL=MemberInfo.css.map */
+@charset "UTF-8";
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.memberInfoWrap {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: "Pretendard", sans-serif;
+  padding: 36px 24px 64px;
+  box-sizing: border-box;
+}
+@media screen and (max-width: 1024px) {
+  .memberInfoWrap {
+    padding: 32px 18px 50px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .memberInfoWrap {
+    padding: 28px 16px 44px;
+  }
+}
+.memberInfoWrap * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* 1. 상단 헤더 (← 회원정보 입력) */
+.memberHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto 32px;
+}
+@media screen and (max-width: 1024px) {
+  .memberHeader {
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .memberHeader {
+    max-width: 390px;
+    margin-bottom: 24px;
+  }
+}
+.memberHeader .backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  cursor: pointer;
+  line-height: 1;
+}
+.memberHeader .backBtn:hover {
+  opacity: 0.7;
+}
+.memberHeader .memberTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+@media screen and (max-width: 767px) {
+  .memberHeader .memberTitle {
+    font-size: 18px;
+  }
+}
+
+/* 2. 메인 폼 컨테이너 (PC -> 태블릿 -> 모바일 너비 축소) */
+.memberForm {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+@media screen and (max-width: 1024px) {
+  .memberForm {
+    max-width: 480px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .memberForm {
+    max-width: 390px;
+  }
+}
+
+/* 3. PC 좌우 나란히 배치 / 태블릿·모바일 전체 너비 세로 배치 (이름 + 닉네임) */
+.nameNicknameRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.nameNicknameRow > .fieldGroup {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+@media screen and (max-width: 1024px) {
+  .nameNicknameRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nameNicknameRow > .fieldGroup {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* 4. 개별 입력 필드 그룹 */
+.fieldGroup {
+  width: 100%;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+@media screen and (max-width: 767px) {
+  .fieldGroup {
+    margin-bottom: 18px;
+  }
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333333;
+}
+.fieldLabel .requiredBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #5E2BB8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* 5. 공통 인풋 및 셀렉트 박스 */
+.textInput,
+.domainSelect {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid rgb(157.5, 157.5, 157.5);
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 14px;
+  color: #333333;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+@media screen and (max-width: 767px) {
+  .textInput,
+  .domainSelect {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+.textInput::-moz-placeholder, .domainSelect::-moz-placeholder {
+  color: rgb(170.25, 170.25, 170.25);
+}
+.textInput::placeholder,
+.domainSelect::placeholder {
+  color: rgb(170.25, 170.25, 170.25);
+}
+.textInput:focus,
+.domainSelect:focus {
+  border-color: #5E2BB8;
+  box-shadow: 0 0 0 2px rgba(94, 43, 184, 0.12);
+}
+
+/* 6. 이메일 영역 (아이디 + 도메인 선택) */
+.emailRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media screen and (max-width: 767px) {
+  .emailRow {
+    gap: 8px;
+  }
+}
+.emailRow .textInput,
+.emailRow .domainSelect {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.emailRow .domainSelect {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding-right: 32px;
+  color: #848484;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23848484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+}
+
+.directDomainInput {
+  margin-top: 10px;
+}
+
+/* 7. 연락처 영역 (3단 분할 + 하이픈) */
+.phoneRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media screen and (max-width: 767px) {
+  .phoneRow {
+    gap: 5px;
+  }
+}
+.phoneRow .phoneInput {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  padding: 0 6px;
+}
+.phoneRow .dash {
+  flex-shrink: 0;
+  color: #848484;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 8. 하단 회원가입 제출 버튼 */
+.submitBtn {
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 999px;
+  background-color: #5E2BB8;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+@media screen and (max-width: 767px) {
+  .submitBtn {
+    height: 48px;
+    margin-top: 24px;
+    font-size: 15px;
+  }
+}
+.submitBtn:hover {
+  background-color: rgb(77.104845815, 35.2713656388, 150.9286343612);
+}
+.submitBtn:active {
+  transform: scale(0.99);
+}/*# sourceMappingURL=MemberInfo.css.map */

@@ -18,6 +18,7 @@ import International from './pages/International/International';
 import ProductList from './pages/ProductList'; 
 import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
+import BookingDone from './pages/BookingDone';
 
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
           <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
           <Route path="/memberinfo" element={<MemberInfo />} />
           <Route path="*" element={<Main />} />
+          <Route path="/bookingdone" element={<BookingDone />} />
         </Routes>
         <Footer />
       </BrowserRouter>

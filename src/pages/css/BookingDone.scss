@@ -1,0 +1,402 @@
+@charset "utf-8";
+@import "../../layout/css/App.scss";
+
+$softPurpleHover: darken($mainColor1, 8%);
+$softPurpleBorder: rgba($mainColor1, 0.25);
+
+.bookingDoneWrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  box-sizing: border-box;
+  color: $fontColor;
+  font-family: $baseFont, sans-serif;
+
+  * {
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .bookingHero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+
+    .checkIconCircle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: $subColor2;
+      border: 2.5px solid $mainColor1;
+      color: $mainColor1;
+      margin-bottom: 20px;
+
+      svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .bookingCompleteText {
+      margin: 0;
+      font-size: clamp(32px, 3.5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: $fontColor;
+    }
+  }
+
+  .bookingTicket {
+    border: 2px solid $mainColor1;
+    border-radius: 16px;
+    background-color: $whiteColor;
+    overflow: hidden;
+
+    .ticketBody {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 28px;
+      background-color: $whiteColor;
+
+      .ticketThumb {
+        flex: 0 0 272px;
+        height: 172px;
+        border-radius: 6px;
+        overflow: hidden;
+        background-color: $subColor2;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+
+      .ticketDetails {
+        flex: 1 1 0;
+        min-width: 0;
+
+        .ticketTitle {
+          margin: 0 0 14px;
+          font-size: 16px;
+          font-weight: 700;
+          line-height: 1.5;
+          color: $blackColor;
+          word-break: keep-all;
+
+          .ticketBadge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin-left: 6px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background-color: $mainColor1;
+            color: $whiteColor;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+          }
+        }
+
+        .ticketMetaList {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .ticketMetaItem {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          font-size: 14px;
+          color: $fontColor;
+
+          .metaIcon {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: $mainColor1;
+            margin-top: 2px;
+
+            svg {
+              width: 17px;
+              height: 17px;
+            }
+          }
+
+          .metaContent {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            line-height: 1.45;
+          }
+        }
+      }
+    }
+
+    .ticketCutLine {
+      width: 100%;
+      margin: 0;
+      border: none;
+      border-top: 2px dashed rgba($mainColor1, 0.55);
+    }
+
+    .ticketFooter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: $subColor2;
+
+      .footerCell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 32px;
+
+        &:first-child {
+          border-right: 1px solid $softPurpleBorder;
+        }
+
+        .footerLabel {
+          font-size: 15px;
+          font-weight: 700;
+          color: $fontColor;
+        }
+
+        .footerValue {
+          font-size: 24px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          color: $blackColor;
+        }
+      }
+    }
+  }
+
+  .bookingActions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 34px;
+
+    button {
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+
+      &:active {
+        transform: scale(0.98);
+        filter: brightness(0.92);
+      }
+    }
+
+    .btnHistory {
+      height: 46px;
+      padding: 0 34px;
+      border: 1px solid $grayColor;
+      background-color: $whiteColor;
+      color: $grayColor;
+
+      &:hover {
+        border-color: $mainColor1;
+        color: $mainColor1;
+        background-color: $subColor2;
+      }
+    }
+
+    .btnMain {
+      @include inputSubmitLayout2(0, 54px);
+      height: 46px;
+      margin-top: 0;
+      font-size: 15px;
+      font-weight: 600;
+
+      &:hover {
+        background-color: $softPurpleHover;
+        border-color: $softPurpleHover;
+      }
+    }
+  }
+
+  // 태블릿 구간 (1024px 이하)
+  @media screen and (max-width: 1024px) {
+    max-width: 440px;
+    padding: 32px 18px 50px;
+
+    .bookingHero {
+      margin-bottom: 24px;
+
+      .checkIconCircle {
+        width: 58px;
+        height: 58px;
+        border-width: 2.5px;
+        margin-bottom: 14px;
+
+        svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+
+      .bookingCompleteText {
+        font-size: 24px;
+        font-weight: 700;
+      }
+    }
+
+    .bookingTicket {
+      border-radius: 12px;
+
+      .ticketBody {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 18px 18px 22px;
+
+        .ticketThumb {
+          flex: none;
+          width: 100%;
+          height: 184px;
+        }
+
+        .ticketDetails {
+          .ticketTitle {
+            font-size: 14.5px;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+
+          .ticketMetaList {
+            gap: 8px;
+          }
+
+          .ticketMetaItem {
+            font-size: 13.5px;
+            gap: 8px;
+
+            .metaContent.dateMeta {
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 2px;
+            }
+          }
+        }
+      }
+
+      .ticketFooter {
+        grid-template-columns: 1fr;
+        background-color: $subColor1;
+        padding: 16px 20px;
+        gap: 8px;
+
+        .footerCell {
+          padding: 0;
+
+          &:first-child {
+            border-right: none;
+          }
+
+          .footerLabel {
+            font-size: 13.5px;
+            color: $fontColor;
+          }
+
+          .footerValue {
+            font-size: 17px;
+            color: $blackColor;
+          }
+        }
+      }
+    }
+
+    .bookingActions {
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+
+      button {
+        @include btn;
+        width: 100%;
+        height: 46px;
+        padding: 0 20px;
+        font-size: 15px;
+      }
+    }
+  }
+
+  // 모바일 구간 (767px 이하)
+  @media screen and (max-width: 767px) {
+    max-width: 340px;
+    padding: 28px 14px 44px;
+
+    .bookingHero {
+      margin-bottom: 20px;
+
+      .bookingCompleteText {
+        font-size: 22px;
+      }
+    }
+
+    .bookingTicket {
+      .ticketBody {
+        padding: 16px 14px 18px;
+
+        .ticketThumb {
+          height: 164px;
+        }
+
+        .ticketDetails {
+          .ticketTitle {
+            font-size: 14px;
+          }
+
+          .ticketMetaItem {
+            font-size: 13px;
+          }
+        }
+      }
+
+      .ticketFooter {
+        padding: 15px 16px;
+
+        .footerCell {
+          .footerLabel {
+            font-size: 13px;
+          }
+
+          .footerValue {
+            font-size: 16px;
+          }
+        }
+      }
+    }
+
+    .bookingActions {
+      button {
+        height: 46px;
+        font-size: 14.5px;
+      }
+    }
+  }
+}

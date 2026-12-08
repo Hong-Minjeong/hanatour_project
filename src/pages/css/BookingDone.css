@@ -1,0 +1,340 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.bookingDoneWrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  box-sizing: border-box;
+  color: #333333;
+  font-family: "Pretendard", sans-serif;
+}
+.bookingDoneWrap * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.bookingDoneWrap .bookingHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.bookingDoneWrap .bookingHero .checkIconCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #F9F7FC;
+  border: 2.5px solid #5E2BB8;
+  color: #5E2BB8;
+  margin-bottom: 20px;
+}
+.bookingDoneWrap .bookingHero .checkIconCircle svg {
+  width: 32px;
+  height: 32px;
+}
+.bookingDoneWrap .bookingHero .bookingCompleteText {
+  margin: 0;
+  font-size: clamp(32px, 3.5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #333333;
+}
+.bookingDoneWrap .bookingTicket {
+  border: 2px solid #5E2BB8;
+  border-radius: 16px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+.bookingDoneWrap .bookingTicket .ticketBody {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 28px;
+  background-color: #ffffff;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketThumb {
+  flex: 0 0 272px;
+  height: 172px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #F9F7FC;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketThumb img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketTitle {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #000000;
+  word-break: keep-all;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketTitle .ticketBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #5E2BB8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #333333;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem .metaIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5E2BB8;
+  margin-top: 2px;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem .metaIcon svg {
+  width: 17px;
+  height: 17px;
+}
+.bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem .metaContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  line-height: 1.45;
+}
+.bookingDoneWrap .bookingTicket .ticketCutLine {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 2px dashed rgba(94, 43, 184, 0.55);
+}
+.bookingDoneWrap .bookingTicket .ticketFooter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #F9F7FC;
+}
+.bookingDoneWrap .bookingTicket .ticketFooter .footerCell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 32px;
+}
+.bookingDoneWrap .bookingTicket .ticketFooter .footerCell:first-child {
+  border-right: 1px solid rgba(94, 43, 184, 0.25);
+}
+.bookingDoneWrap .bookingTicket .ticketFooter .footerCell .footerLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+}
+.bookingDoneWrap .bookingTicket .ticketFooter .footerCell .footerValue {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+.bookingDoneWrap .bookingActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 34px;
+}
+.bookingDoneWrap .bookingActions button {
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.bookingDoneWrap .bookingActions button:active {
+  transform: scale(0.98);
+  filter: brightness(0.92);
+}
+.bookingDoneWrap .bookingActions .btnHistory {
+  height: 46px;
+  padding: 0 34px;
+  border: 1px solid #848484;
+  background-color: #ffffff;
+  color: #848484;
+}
+.bookingDoneWrap .bookingActions .btnHistory:hover {
+  border-color: #5E2BB8;
+  color: #5E2BB8;
+  background-color: #F9F7FC;
+}
+.bookingDoneWrap .bookingActions .btnMain {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 0 54px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  height: 46px;
+  margin-top: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.bookingDoneWrap .bookingActions .btnMain:hover {
+  background-color: rgb(77.104845815, 35.2713656388, 150.9286343612);
+  border-color: rgb(77.104845815, 35.2713656388, 150.9286343612);
+}
+@media screen and (max-width: 1024px) {
+  .bookingDoneWrap {
+    max-width: 440px;
+    padding: 32px 18px 50px;
+  }
+  .bookingDoneWrap .bookingHero {
+    margin-bottom: 24px;
+  }
+  .bookingDoneWrap .bookingHero .checkIconCircle {
+    width: 58px;
+    height: 58px;
+    border-width: 2.5px;
+    margin-bottom: 14px;
+  }
+  .bookingDoneWrap .bookingHero .checkIconCircle svg {
+    width: 28px;
+    height: 28px;
+  }
+  .bookingDoneWrap .bookingHero .bookingCompleteText {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .bookingDoneWrap .bookingTicket {
+    border-radius: 12px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 18px 22px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketThumb {
+    flex: none;
+    width: 100%;
+    height: 184px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketTitle {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaList {
+    gap: 8px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem {
+    font-size: 13.5px;
+    gap: 8px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem .metaContent.dateMeta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter {
+    grid-template-columns: 1fr;
+    background-color: #E9E4F3;
+    padding: 16px 20px;
+    gap: 8px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter .footerCell {
+    padding: 0;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter .footerCell:first-child {
+    border-right: none;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter .footerCell .footerLabel {
+    font-size: 13.5px;
+    color: #333333;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter .footerCell .footerValue {
+    font-size: 17px;
+    color: #000000;
+  }
+  .bookingDoneWrap .bookingActions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .bookingDoneWrap .bookingActions button {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    padding: 12px 0px;
+    width: 100%;
+    height: 46px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .bookingDoneWrap {
+    max-width: 340px;
+    padding: 28px 14px 44px;
+  }
+  .bookingDoneWrap .bookingHero {
+    margin-bottom: 20px;
+  }
+  .bookingDoneWrap .bookingHero .bookingCompleteText {
+    font-size: 22px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody {
+    padding: 16px 14px 18px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketThumb {
+    height: 164px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketTitle {
+    font-size: 14px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketBody .ticketDetails .ticketMetaItem {
+    font-size: 13px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter {
+    padding: 15px 16px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter .footerCell .footerLabel {
+    font-size: 13px;
+  }
+  .bookingDoneWrap .bookingTicket .ticketFooter .footerCell .footerValue {
+    font-size: 16px;
+  }
+  .bookingDoneWrap .bookingActions button {
+    height: 46px;
+    font-size: 14.5px;
+  }
+}/*# sourceMappingURL=BookingDone.css.map */

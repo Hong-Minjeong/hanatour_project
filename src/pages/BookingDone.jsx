@@ -1,0 +1,137 @@
+import React from "react";
+import { useLocation, useNavigate } from "react-router";
+import "./css/BookingDone.scss";
+
+const DEFAULT_BOOKING = {
+  title:
+    "[출발확정] 오사카/교토/고베 3일 #일본야타이(포장마차)즐기기 #교토산책 #낭만항구고베 #오사카시내호텔숙박",
+  badge: "해외",
+  thumbnail:
+    "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80",
+  period: "2026.12.01(화) ~ 2026.12.03(목)",
+  duration: "2박 3일",
+  routeAndPeople: "인천 출발 오사카 도착 성인 1명",
+  reservationNumber: "000-0000-00000",
+  totalPrice: "799,900원",
+};
+
+export default function BookingDone() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const booking = {
+    ...DEFAULT_BOOKING,
+    ...(location.state || {}),
+  };
+
+  return (
+    <div className="bookingDoneWrap">
+      <main className="bookingInner">
+        <section className="bookingHero">
+          <div className="checkIconCircle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5.5 12.5L10.2 17.2L18.8 7.5"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <h1 className="bookingCompleteText">예약이 완료되었습니다!</h1>
+        </section>
+
+        <section className="bookingTicket" aria-label="예약 내역">
+          <div className="ticketBody">
+            <div className="ticketThumb">
+              <img src={booking.thumbnail} alt={booking.title} />
+            </div>
+
+            <div className="ticketDetails">
+              <p className="ticketTitle">
+                <span>{booking.title}</span>
+                {booking.badge && (
+                  <span className="ticketBadge">{booking.badge}</span>
+                )}
+              </p>
+
+              <ul className="ticketMetaList">
+                <li className="ticketMetaItem">
+                  <span className="metaIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect
+                        x="3.5"
+                        y="5.5"
+                        width="17"
+                        height="15"
+                        rx="2"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="M3.5 10H20.5M8 3.5V7M16 3.5V7"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <div className="metaContent dateMeta">
+                    <span className="dateRange">{booking.period}</span>
+                    <span className="stayDuration">{booking.duration}</span>
+                  </div>
+                </li>
+
+                <li className="ticketMetaItem">
+                  <span className="metaIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  <div className="metaContent">
+                    <span>{booking.routeAndPeople}</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <hr className="ticketCutLine" />
+
+          <div className="ticketFooter">
+            <div className="footerCell">
+              <span className="footerLabel">예약번호</span>
+              <strong className="footerValue">{booking.reservationNumber}</strong>
+            </div>
+
+            <div className="footerCell">
+              <span className="footerLabel">결제금액</span>
+              <strong className="footerValue">{booking.totalPrice}</strong>
+            </div>
+          </div>
+        </section>
+
+        <div className="bookingActions">
+          <button
+            type="button"
+            className="btnHistory"
+            onClick={() => navigate("/mypage/reservations")}
+          >
+            예약내역 확인하기
+          </button>
+          <button
+            type="button"
+            className="btnMain"
+            onClick={() => navigate("/")}
+          >
+            메인으로 이동
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+}
