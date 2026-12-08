@@ -1,5 +1,6 @@
 import React from 'react'
 import Carddesign2 from './Carddesign2'
+import MainData from '../data/main.json'
 
 function Abroad() {
   return (
@@ -9,15 +10,12 @@ function Abroad() {
           <h2 className="abroadTitle">해외여행?내맘대로!</h2>
           <img src={`${process.env.PUBLIC_URL}/images/main/abroadThemeImg.jpg`} alt="해외여행 테마이미지1" className="swiperSlide"/>
             <ul className="abroadContentList swiperSlide">
-              <li className="abroadContent">
-                <Carddesign2 />
-              </li>
-              <li className="abroadContent">
-                <Carddesign2 />
-              </li>
-              <li className="abroadContent">
-                <Carddesign2 />
-              </li>
+              {MainData.filter((item)=>item.category===2)
+              .map(item=>(
+                <li key={item.id} className="abroadContent">
+                  <Carddesign2 item={item}/>
+                </li>
+              ))}
             </ul>
           <div className="controlButton">
             <ul className="controlButtonList">

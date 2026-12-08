@@ -8,7 +8,8 @@
   "image":"/images/main/timedealImg1.jpg",
   "departureDate": "11.03 ~ 12.22",
   "tag1": "타임세일",
-  "tag2": "즉시출발"
+  "tag2": "즉시출발",
+  "category": 1
 },
 {
   "id": 202,
@@ -19,7 +20,8 @@
   "image":"/images/main/timedealImg2.jpg",
   "departureDate": "11.01 ~ 12.30",
   "tag1": "타임세일",
-  "tag2": "즉시출발"
+  "tag2": "즉시출발",
+  "category": 1
 },
 {
   "id": 203,
@@ -30,7 +32,8 @@
   "image":"/images/main/timedealImg3.jpg",
   "departureDate": "11.06 ~ 12.10",
   "tag1": "타임세일",
-  "tag2": "즉시출발"
+  "tag2": "즉시출발",
+  "category": 1
 },
 {
   "id": 204,
@@ -41,6 +44,211 @@
   "image":"/images/main/timedealImg4.jpg",
   "departureDate": "11.11 ~ 12.31",
   "tag1": "타임세일",
-  "tag2": "즉시출발"
+  "tag2": "즉시출발",
+  "category": 1
+},
+{
+  "id": 205,
+  "title": "대만/예류/우라이/지우펀 4일",
+  "txt": "",
+  "tCost": "849000",
+  "dRate": "0.18",
+  "image":"/images/main/timedealImg5.jpg",
+  "departureDate": "11.05 ~ 12.20",
+  "tag1": "타임세일",
+  "tag2": "즉시출발",
+  "category": 1.5
+},
+{
+  "id": 206,
+  "title": "규슈 3,4일",
+  "txt": "",
+  "tCost": "699900",
+  "dRate": "0.14",
+  "image":"/images/main/timedealImg6.jpg",
+  "departureDate": "11.15 ~ 12.31",
+  "tag1": "타임세일",
+  "tag2": "즉시출발",
+  "category": 1.5
+},
+{
+  "id": 207,
+  "title": "칭다오(청도) 3일",
+  "txt": "",
+  "tCost": "349000",
+  "dRate": "0.20",
+  "image":"/images/main/timedealImg7.jpg",
+  "departureDate": "11.07 ~ 12.12",
+  "tag1": "타임세일",
+  "tag2": "즉시출발",
+  "category": 1.5
+},
+{
+  "id": 208,
+  "title": "푸꾸옥 5일",
+  "txt": "",
+  "tCost": "799000",
+  "dRate": "0.16",
+  "image":"/images/main/timedealImg8.jpg",
+  "departureDate": "11.22 ~ 12.28",
+  "tag1": "타임세일",
+  "tag2": "즉시출발",
+  "category": 1.5
+},
+{
+  "id": 209,
+  "title": "괌 4,5일",
+  "txt": "#PIC #올인클루시브 골드패스",
+  "tCost": "639000",
+  "dRate": "",
+  "image":"/images/main/abroadImg1.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 2
+},
+{
+  "id": 210,
+  "title": "세부 자유여행 4,5일",
+  "txt": "#제이파크 아일랜드 #아쿠아웰컴BAG제공",
+  "tCost": "887000",
+  "dRate": "",
+  "image":"/images/main/abroadImg2.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 2
+},
+{
+  "id": 211,
+  "title": "시드니/골드코스트 6,7일",
+  "txt": "#두 도시를 한번에 #전일성 4성급호텔",
+  "tCost": "2549000",
+  "dRate": "",
+  "image":"/images/main/abroadImg3.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 2
+},
+{
+  "id": 218,
+  "title": "[스키/스노우월드] 하이원 리조트 2,3일 #힐콘도",
+  "txt": "🏂하이원 리조트 겨울 레저여행",
+  "tCost": "49000",
+  "dRate": "",
+  "image":"/images/main/localImg1.png",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 3
+},
+{
+  "id": 219,
+  "title": "남해안일주 3일 #남해/거제/통영/순천/여수/구례",
+  "txt": "👍내나라여행 베스트셀러",
+  "tCost": "780000",
+  "dRate": "",
+  "image":"/images/main/localImg2.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 3
+},
+{
+  "id": 220,
+  "title": "울릉도 3일 #독도포함 #크루즈1박 #육로일주관광A코스",
+  "txt": "🛳️포항영일만항 크루즈 탑승",
+  "tCost": "239000",
+  "dRate": "",
+  "image":"/images/main/localImg3.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 3
+},
+{
+  "id": 227,
+  "title": "서울 ↔ 상해 왕복 항공권",
+  "txt": "",
+  "tCost": "293400",
+  "dRate": "",
+  "image":"/images/main/anhImg1.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 4
+},
+{
+  "id": 228,
+  "title": "서울 ↔ 홍콩 왕복 항공권",
+  "txt": "",
+  "tCost": "315600",
+  "dRate": "",
+  "image":"/images/main/anhImg2.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 4
+},
+{
+  "id": 229,
+  "title": "서울 ↔ 마카오 왕복 항공권",
+  "txt": "",
+  "tCost": "329400",
+  "dRate": "",
+  "image":"/images/main/anhImg3.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 4
+},
+{
+  "id": 230,
+  "title": "서울 ↔ 후쿠오카 왕복 항공권",
+  "txt": "",
+  "tCost": "288100",
+  "dRate": "",
+  "image":"/images/main/anhImg4.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 4
+},
+{
+  "id": 239,
+  "title": "유니버설스튜디오 재팬 티켓",
+  "txt": "#즉시확정 #최대 1만 N포인트",
+  "tCost": "50700",
+  "dRate": "",
+  "image":"/images/main/tourTicketImg1.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 5
+},
+{
+  "id": 240,
+  "title": "[도쿄] 게이세이 스카이라이너 일본 나리타",
+  "txt": "#즉시확정",
+  "tCost": "8830",
+  "dRate": "",
+  "image":"/images/main/tourTicketImg2.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 5
+},
+{
+  "id": 241,
+  "title": "[후쿠오카] 다자이후 유후인 자유여행",
+  "txt": "#모찌증정&입장권포함",
+  "tCost": "52650",
+  "dRate": "",
+  "image":"/images/main/tourTicketImg3.jpg",
+  "departureDate": "",
+  "tag1": "",
+  "tag2": "",
+  "category": 5
 }
 ]

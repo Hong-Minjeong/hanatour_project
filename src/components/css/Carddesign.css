@@ -17,7 +17,13 @@
 }
 .carddesign1 > h3 {
   font-size: 18px;
+  line-height: 24px;
+  height: 48px;
   margin-top: 24px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 .carddesign1 > .tCost {
   font-size: 16px;
@@ -80,17 +86,25 @@
   border-radius: 10px 10px 0 0;
   -o-object-fit: cover;
      object-fit: cover;
+  aspect-ratio: 33/30;
 }
 .carddesign2 > .carddesign2Text {
   width: 90%;
-  margin: 0 auto 10px auto;
+  margin: 0 auto 16px auto;
 }
 .carddesign2 > .carddesign2Text > h3 {
   font-size: 18px;
+  line-height: 24px;
+  height: 48px;
   margin-top: 24px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 .carddesign2 > .carddesign2Text > .txt {
   font-size: 14px;
+  height: 28px;
   padding: 16px 0;
 }
 .carddesign2 > .carddesign2Text > .Cost {

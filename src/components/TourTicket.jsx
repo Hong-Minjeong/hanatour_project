@@ -2,6 +2,7 @@ import React from 'react'
 import Carddesign2 from './Carddesign2'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import MainData from '../data/main.json'
 
 function TourTicket() {
   return (
@@ -21,15 +22,12 @@ function TourTicket() {
             </ul>
           </div>
           <ul className="tourTicketContentList">
-            <li className="tourTicketContent">
-              <Carddesign2 />
-            </li>
-            <li className="tourTicketContent">
-              <Carddesign2 />
-            </li>
-            <li className="tourTicketContent">
-              <Carddesign2 />
-            </li>
+            {MainData.filter((item)=>item.category===5)
+            .map(item=>(
+              <li key={item.id} className="tourTicketContent">
+                <Carddesign2 item={item}/>
+              </li>
+            ))}
           </ul>
         </article>
       </section>

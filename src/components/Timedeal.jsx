@@ -9,7 +9,9 @@ function Timedeal() {
         <article className="timedealInner">
           <h2 className="timedealTitle">타임딜</h2>
           <ul className="timedealContentList swiper">
-            {MainData.map(item=>(
+            
+            {MainData.filter((item) => item.category === 1)
+            .map(item=>(
               <li key={item.id} className="timedealContent swiperSlide">
                 <Carddesign1 item={item}/>
               </li>

@@ -7,9 +7,9 @@ function Carddesign1({item}) {
       <div className="carddesign1">
         <img src={`${process.env.PUBLIC_URL}${item.image}`} alt="타임딜 상품이미지1"/>
         <h3>{item.title}</h3>
-        {/* 원가 */}
+        {/* tCost = 원가 */}
         <p className="tCost">{item.tCost}</p>
-        {/* 할인율 + 할인가 */}
+        {/* dRate = 할인율 , dCost = 할인가 */}
         <p className="dCost"><span className="dRate">{item.dRate*100}%</span>{item.tCost*(1-item.dRate)}<span className="won">원~</span></p>
         <p className="departureDate">{item.departureDate}</p>
         <div className="TagBox">

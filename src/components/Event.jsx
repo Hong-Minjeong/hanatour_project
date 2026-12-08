@@ -9,13 +9,13 @@ function Event() {
           <div className="eventLeftBox">&nbsp;</div>
           <ul className="eventCarddesignList">
             <li>
-              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign1.png`} />
+              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesignPC1.png`} />
             </li>
             <li>
-              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign2.png`} />
+              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesignPC2.png`} />
             </li>
             <li>
-              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign3.png`} />
+              <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesignPC3.png`} />
             </li>
           </ul>
         </article>

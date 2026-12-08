@@ -1,5 +1,6 @@
 import React from 'react'
 import Carddesign2 from './Carddesign2'
+import MainData from '../data/main.json'
 
 function AnH() {
   return (
@@ -13,18 +14,12 @@ function AnH() {
             <li>항공+호텔</li>
           </ul>
           <ul className="anhContentList">
-            <li className="anhContent">
-              <Carddesign2 />
-            </li>
-            <li className="anhContent">
-              <Carddesign2 />
-            </li>
-            <li className="anhContent">
-              <Carddesign2 />
-            </li>
-            <li className="anhContent">
-              <Carddesign2 />
-            </li>
+            {MainData.filter((item)=>item.category===4)
+            .map(item=>(
+              <li key={item.id} className="anhContent">
+                <Carddesign2 item={item}/>
+              </li>
+            ))}
           </ul>
         </article>
       </section>

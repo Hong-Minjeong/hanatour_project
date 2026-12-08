@@ -18,7 +18,6 @@ main{
   >.mainSlide{
     position:relative;
 
-
     //슬라이드 텍스트 서식
     >.mainSlideText{
       width:440px;
@@ -173,8 +172,8 @@ main{
         //페이지네이션 서식
         >.pagenation{
           position:absolute;
-          bottom:0; 
-          right:0;
+          bottom:4%; 
+          left:150%;
           display:block;
           width:116px; height:36px;
           line-height:36px;
@@ -193,54 +192,60 @@ main{
         aspect-ratio:inherit;
       }
     }
-  }
+    //해외/국내 여행정보 입력폼 서식
+    >.dtInputForm{
+      width:100%;
+      box-sizing:border-box;
+      >.dtInputFormInner{
+        width:96%;
+        padding:20px;
+        font-size:22px;
+        box-sizing:border-box;
+        color:c.$fontColor;
 
-  //해외/국내 여행정보 입력폼 서식
-  >.dtInputForm{
-    width:100%;
-    >.dtInputFormInner{
-      width:96%;
-      max-width:c.$baseWidth;
-      margin:0 auto;
-      padding:30px 1%;
-      font-size:22px;
-      color:c.$fontColor;
-      //해외/국내 탭메뉴 서식
-      >.selectDtMenu{
-        >input[type=radio]{
-          display:none;
+        //해외/국내 탭메뉴 서식
+        >.selectDtMenu{
+          >input[type=radio]{
+            display:none;
+          }
+          >label{
+            display:inline-block;
+            border:none;
+            border-bottom:1px solid c.$grayColor;
+            box-sizing:border-box;
+            background:none;
+            padding:4px 16px;
+            cursor:pointer;
+          }
+          >input[type=radio]:checked+label{
+            border-bottom:2px solid c.$mainColor1;
+          }
         }
-        >label{
-          display:inline-block;
-          border:none;
-          border-bottom:1px solid c.$grayColor;
-          box-sizing:border-box;
-          background:none;
-          padding:4px 16px;
-          cursor:pointer;
-        }
-        >input[type=radio]:checked+label{
-          border-bottom:2px solid c.$mainColor1;
-        }
-      }
-      //정보입력폼 + 검색버튼 서식
-      >.inputInfoList{
-        display:flex;
-        >.dt{
-          @include c.inputInfoLayout1;
-          width:26.6%;
-        }
-        >.start{
-          @include c.inputInfoLayout1;
-          width:19.2%;
-        }
-        >.date{
-          @include c.inputInfoLayout1;
-          width:30%;
-        }
-        >button{
-          @include c.inputSubmitLayout2;
-          width:20%;
+
+        //정보입력폼 + 검색버튼 서식
+        >.inputInfoList{
+          display:flex;
+          flex-direction:column;
+          gap:20px;
+          >.dt{
+            @include c.inputInfoLayout1;
+            box-sizing:border-box;
+            width:100%;
+          }
+          >.start{
+            @include c.inputInfoLayout1;
+            box-sizing:border-box;
+            width:100%;
+          }
+          >.date{
+            @include c.inputInfoLayout1;
+            box-sizing:border-box;
+            width:100%;
+          }
+          >button{
+            @include c.inputSubmitLayout2;
+            width:100%;
+          }
         }
       }
     }
@@ -275,7 +280,7 @@ main{
       justify-content:space-between;
       list-style:none;
       >.timedealContent{
-        width:100%;
+        width:25%;
       }
     }
   }
@@ -309,6 +314,12 @@ main{
       top:10%; right:0;
       display:flex;
       width:78%;
+      >li{
+        width:30%;
+        >img{
+          height:324px;
+        }
+      }
     }
     >.controlButton{//컨트롤 버튼 서식
       @include c.controlButton;
@@ -486,7 +497,7 @@ main{
       justify-content:space-between;
       list-style:none;
       >.anhContent{
-        width:100%;
+        width:24%;
       }
     }
   }
@@ -544,6 +555,9 @@ main{
     >.tourTicketContentList{
       display:flex;
       width:70%;
+      >.tourTicketContent{
+        width:32%;
+      }
     }
   }
 }
@@ -597,7 +611,7 @@ main{
   }
 }
 //Event 섹션 화면폭이 1150px이하가 되면 카드디자인 배치를 2개로 변경
-@media (max-width:1150px) {
+@media screen and (min-width:1025px) and (max-width:1150px) {
   .eventSection>.eventInner>.eventCarddesignList{
     width:76%;
     justify-content:space-around;
