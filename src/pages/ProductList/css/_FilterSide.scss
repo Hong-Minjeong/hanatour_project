@@ -1,0 +1,65 @@
+@use '../../../layout/css/App';
+
+@mixin btnBackGround {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.productFilter {
+  h3 {
+    font-size: 26px;
+    font-weight: bold;
+    padding: 0 0 20px;
+  }
+
+  >ul {
+    width: 240px;
+
+    >li {
+
+      // 출발 시간대.. 등 이름
+      .group_title {
+        @include btnBackGround;
+        width: 100%;
+        border-top: 1px solid #333;
+        padding: 20px 0;
+        font-size: 20px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      // group_title을 눌러 열렸을때
+      &.on {
+        .option_list {
+          width: 100%;
+          padding: 10px 0 10px 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+
+          >li {
+            button {
+              @include btnBackGround;
+              border: 1px solid #333;
+              border-radius: 3px;
+              padding: 9px 7px;
+              font-size: 13px;
+              white-space: nowrap;
+
+              &.active {
+                background-color: App.$mainColor1;
+                border: 1px solid App.$mainColor1;
+                color: App.$whiteColor;
+              }
+            }
+          }
+
+        }
+      }
+    }
+  }
+
+}

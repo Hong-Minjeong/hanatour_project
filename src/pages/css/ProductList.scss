@@ -4,3 +4,58 @@
 
 @use '../../layout/css/App.scss';
 @use '../ProductList/css/PackageItem';
+@use '../ProductList/css/FilterSide';
+@use '../ProductList/css/DeparturePage';
+
+.productList {
+  box-sizing: border-box;
+  max-width: App.$baseWidth;
+  margin: 0 auto;
+
+  .productList_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+  }
+
+  .productList_body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 24px;
+
+    >.productListMain {
+      >.entryRequire {
+        
+          background-color: #ECECEC;
+          width: 100%;
+          border-radius: 3px;
+          padding: 17px 0;
+          text-align: center;
+        >p {
+          span{
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .productList .productList_body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .productList .productList_body {
+    grid-template-columns: 1fr;
+  }
+
+}

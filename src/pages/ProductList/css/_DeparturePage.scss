@@ -1,0 +1,103 @@
+@use '../../../layout/css/App';
+
+@mixin btnBackGround {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+button{
+  @include btnBackGround;
+}
+
+
+// 달력
+.calenderArea {
+  .calenderTop {
+    
+    font-size: 38px;
+    button { font-size: 38px; }
+  }
+
+  .calenderBottom {
+    display: flex;
+    align-items: center;
+    padding: 16px 12px;
+    background: App.$whiteColor;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    >button {
+      flex: none;
+      padding: 0 8px;
+      font-size: 20px;
+    }
+
+    >ul {
+      flex: 1;
+      display: flex;
+
+      >li {
+        flex: 1;
+        text-align: center;
+        font-size: 16px;
+        word-break: keep-all;
+
+        .week { padding-bottom: 12px; }
+
+        // 연보라 띠 (날짜 줄에만)
+        .day {
+          display: flex;
+          justify-content: center;
+          padding: 3px 0;
+          background: #e9e0fb;
+
+          span {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+          }
+        }
+
+        .price {
+          margin-top: 6px;
+          font-size: 13px;
+        }
+
+        // 띠의 양 끝만 둥글게
+        &:first-child .day { border-radius: 50px 0 0 50px; }
+        &:last-child .day  { border-radius: 0 50px 50px 0; }
+
+        // 토/일은 요일과 날짜만 빨간색
+        &.weekend .week,
+        &.weekend .day { color: #e03131; }
+
+        // 선택된 날 (보라 원)
+        &.active .day span {
+          background: App.$mainColor1;
+          color: App.$whiteColor;
+        }
+
+        // 최저가 가격은 빨간색
+        &.lowest .price { color: #e03131; }
+      }
+    }
+  }
+}
+
+.depList{
+  display: flex;
+  justify-content: space-between;
+  ul{
+    display: flex;
+    align-items: center;
+    li:first-child{
+      padding-right: 10px;
+      border-right: 1px solid #333;
+      margin: 10px;
+    }
+  }
+}
