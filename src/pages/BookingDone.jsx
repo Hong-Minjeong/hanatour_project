@@ -12,16 +12,41 @@ const DEFAULT_BOOKING = {
   duration: "2박 3일",
   routeAndPeople: "인천 출발 오사카 도착 성인 1명",
   reservationNumber: "000-0000-00000",
-  totalPrice: "799,900원",
+  totalPrice: 799900,
 };
+
+function formatPrice(value) {
+  if (typeof value === "number" && !Number.isNaN(value)) {
+    return `${value.toLocaleString()}원`;
+  }
+  if (typeof value === "string") {
+    const numeric = Number(value.replace(/[^0-9]/g, ""));
+    if (!Number.isNaN(numeric) && value.trim() !== "") {
+      return `${numeric.toLocaleString()}원`;
+    }
+    return value;
+  }
+  return "0원";
+}
 
 export default function BookingDone() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const rawState = location.state?.booking || location.state || {};
+  const normalizedState = {
+    ...rawState,
+    totalPrice:
+      rawState.totalPrice !== undefined
+        ? rawState.totalPrice
+        : rawState.price !== undefined
+        ? rawState.price
+        : DEFAULT_BOOKING.totalPrice,
+  };
+
   const booking = {
     ...DEFAULT_BOOKING,
-    ...(location.state || {}),
+    ...normalizedState,
   };
 
   return (
@@ -110,7 +135,9 @@ export default function BookingDone() {
 
             <div className="footerCell">
               <span className="footerLabel">결제금액</span>
-              <strong className="footerValue">{booking.totalPrice}</strong>
+              <strong className="footerValue">
+                {formatPrice(booking.totalPrice)}
+              </strong>
             </div>
           </div>
         </section>
