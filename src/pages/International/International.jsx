@@ -11,10 +11,8 @@ import ClickForm from './ClickForm';
 import ProductCard from '../../components/ProductCard';
 import internationalData from '../../data/international.json'
 
-//추후 추가 : 인기 여행지 클릭 시 이후 상품 목록 페이지로 이동, 어디로 떠나세요~ 이 부분 클릭 시 모달
-//수정 : 정보 수정 및 이미지 추가
-//메인 슬라이드 움직이게 (텍스트, 서브텍스트, 이미지)
-//320px 때 연령대별 인기 여행지 버튼 크기 고정 (글씨를 줄이기)+ 미주/ 이쪽 여행지 수정
+//추후 추가 : 어디로 떠나세요~ 이 부분 클릭 시 모달, 슬라이드 움직이게 (텍스트, 서브텍스트, 이미지)
+//320px 때 연령대별 인기 여행지 버튼 크기 고정 (글씨를 줄이기)+ 미주/ 이쪽 여행지 버튼 
 
 function International() {
 
@@ -28,47 +26,47 @@ function International() {
     { id: '4', label: '50대' },
     { id: '5', label: '60대 이상' },
   ];
-  // 1: 20대. 1부터 5까지 인기랭킹, 상품 목록 페이지 개발되면 그쪽 링크 추가
+  // 1: 20대. 1부터 5까지 인기랭킹
   const ageTour = [
     {
       id: '1', list: [
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
       ]
     }, {
       id: '2', list: [
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
-        { region: '괌', img: '/images/international/LGuam.jpg', path: '/' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
+        { region: '괌', img: '/images/international/LGuam.jpg', path: '/products/osaka' },
       ]
     }, {
       id: '3', list: [
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
       ]
     }, {
       id: '4', list: [
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
+        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
       ]
     }, {
       id: '5', list: [
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/' },
-        { region: '나트랑', img: '/images/international/LNhaTrang.jpg', path: '/' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
+        { region: '나트랑', img: '/images/international/LNhaTrang.jpg', path: '/products/osaka' },
       ]
     },
 

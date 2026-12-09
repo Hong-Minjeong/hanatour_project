@@ -1,4 +1,6 @@
 @use '../../../layout/css/App';
+// filterSlide
+
 
 @mixin btnBackGround {
   background-color: transparent;
@@ -62,4 +64,10 @@
     }
   }
 
+}
+
+@media screen and (max-width: 1024px) {
+  .productFilter{
+    display: none;
+  }
 }

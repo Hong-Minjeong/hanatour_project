@@ -12,7 +12,7 @@
   max-width: App.$baseWidth;
   margin: 0 auto;
 
-  .productList_top {
+  .productListTop {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -20,7 +20,7 @@
     border-bottom: 1px solid #333;
   }
 
-  .productList_body {
+  .productListBody {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 24px;
@@ -28,16 +28,53 @@
     padding-top: 24px;
 
     >.productListMain {
+
+      // 일본 입국~
       >.entryRequire {
-        
-          background-color: #ECECEC;
-          width: 100%;
-          border-radius: 3px;
-          padding: 17px 0;
-          text-align: center;
+        background-color: #ECECEC;
+        width: 100%;
+        border-radius: 3px;
+        padding: 17px 0;
+        text-align: center;
+
         >p {
-          span{
+          span {
             font-weight: bold;
+          }
+        }
+      }
+
+      .sortBar {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 0 15px;
+        border-bottom: 2px solid App.$grayColor;
+
+        span {
+          font-weight: bold;
+
+          strong {
+            margin-left: 5px;
+            color: App.$mainColor1;
+          }
+        }
+
+        .sort {
+          font-size: 15px;
+          display: flex;
+          gap: 10px;
+
+          li {
+            cursor: pointer;
+
+            button {
+              font-weight: 500;
+              font-size: 15px;
+
+              &.active {
+                color: App.$mainColor1;
+              }
+            }
           }
         }
       }
@@ -45,17 +82,21 @@
   }
 }
 
-
+@media screen and (max-width: 1024px){
+  .productList .productListBody {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {
-  .productList .productList_body {
+  .productList .productListBody {
     grid-template-columns: 1fr;
   }
 }
 
 @media screen and (max-width: 767px) {
-  .productList .productList_body {
+  .productList .productListBody {
     grid-template-columns: 1fr;
   }
-
 }

@@ -265,7 +265,7 @@ $interSectionPadding: 2% 0 5%;
       border: none;
       border-radius: 50px;
       color: App.$whiteColor;
-      background: rgba(0, 0, 0, 0.3); // 이미지가 비치는 반투명
+      background: App.$grayColor;
       font-size: 18px;
       padding: 8px 16px;
       cursor: pointer;
