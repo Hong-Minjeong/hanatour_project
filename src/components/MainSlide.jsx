@@ -1,22 +1,76 @@
 import React from 'react';
+import { Link } from 'react-router';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Pagination, Navigation, Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import '../pages/css/Main.css';
-// import {Swiper, SwiperSlide} from 'swiper/react';
-// import {pagination, Navigation, Autoplay} from 'swiper/modules';
+import SlideData from '../data/slideData.json';
+
 
 function MainSlide() {
   return (
     <>
       <section className="mainSlideSection">
-        <article className="mainSlide swiper">
-          <div className="mainSlideText swiperSlide">
-            <div className="mainSlideTextInner">
-              <h2>계절의 끝 겨울 여행</h2>
-              <p>상반기 추천 여행과 <br/>설 여행 응원선물 이벤트</p>
+        <article className="mainSlide">
+          <Swiper 
+          modules={[Navigation, Pagination, Autoplay]}
+          spaceBetween={0} //슬라이드 이미지 간격
+          slidesPerView={1} //한 페이지에 보여질 슬라이드 수
+          navigation={{
+            prevEl: '.paginationButtonBox .swiper-button-prev',
+            nextEl: '.paginationButtonBox .swiper-button-next',
+          }}
+          autoplay={{delay:4000}}//자동 슬라이드 시간
+          loop={true}
+          pagination={{
+            el: '.paginationButtonBox .pagination',
+            type: 'fraction',
+          }}
+          className="imgSlide">
+            {SlideData.map((slide)=>(
+              <SwiperSlide key={slide.id} className="imgSwiperSlide">
+                <Link to={slide.path}>
+                  <img src={`${process.env.PUBLIC_URL}${slide.image}`} alt={`${slide.alt}`}/>
+                </Link>
+            </SwiperSlide>
+            ))}
+          </Swiper>
+          <Swiper
+          modules={[Navigation, Pagination, Autoplay]}
+          spaceBetween={0} //슬라이드 이미지 간격
+          slidesPerView={1} //한 페이지에 보여질 슬라이드 수
+          navigation={{
+            prevEl: '.paginationButtonBox .swiper-button-prev',
+            nextEl: '.paginationButtonBox .swiper-button-next',
+          }}
+          pagination={{
+            el: '.paginationButtonBox .pagination',
+            type: 'fraction',
+          }}
+          autoplay={{delay:4000}}//자동 슬라이드 시간
+          loop={true}
+          className="mainSlideText">
+            {SlideData.map((slide)=>(
+              <SwiperSlide className="mainSlideTextInner">
+              <h2>
+                <Link to={slide.path}>
+                  {slide.title1}<br/>{slide.title2}
+                </Link>
+              </h2>
+              <p><Link to={slide.path}>{slide.txt1}</Link></p>
+              <p><Link to={slide.path}>{slide.txt2}</Link></p>
+            </SwiperSlide>
+            ))}
+            <div className="paginationButtonBox">
+              <div className="swiper-button-prev"></div>
+              <p className="pagination"></p>
+              <div className="swiper-button-next"></div>
             </div>
-            <p className="pagenation">n/8</p>
-          </div>
-          <img src={`${process.env.PUBLIC_URL}/images/main/slideImg1.png`} alt=""/>
+          </Swiper>
         </article>
+
         <article className="dtInputForm">
           <div className="dtInputFormInner">
             <div className="selectDtMenu">

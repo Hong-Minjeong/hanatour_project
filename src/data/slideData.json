@@ -1,0 +1,82 @@
+[
+  {
+    "id":1,
+    "image":"/images/main/slideImg1.jpg",
+    "alt":"겨울 여행 이미지 배너",
+    "title1":"계절의 끝",
+    "title2":"겨울 여행",
+    "txt1":"상반기 추천 여행과",
+    "txt2":"설 여행 응원선물 이벤트",
+    "path":"/international"
+  },
+  {
+    "id":2,
+    "image":"/images/main/slideImg2.jpg",
+    "alt":"베트남 여행 이미지 배너",
+    "title1":"취향저격",
+    "title2":"베트남 특가",
+    "txt1":"항공, 리조트, 출발확정, NO쇼핑 등",
+    "txt2":"내 취향에 딱 맞는 베트남 여행 큐레이션!",
+    "path":"/international"
+  },
+  {
+    "id":3,
+    "image":"/images/main/slideImg3.jpg",
+    "alt":"호주 & 뉴질랜드 여행 이미지 배너",
+    "title1":"내가 손꼽아 기다린 여행",
+    "title2":"호주 & 뉴질랜드",
+    "txt1":"지금이 여행가기 가장 좋을 때!",
+    "txt2":"부담없는 시차와 부담적은 환율!",
+    "path":"/international"
+  },
+  {
+    "id":4,
+    "image":"/images/main/slideImg4.jpg",
+    "alt":"중국 여행 이미지 배너",
+    "title1":"설경, 온천, 미식여행",
+    "title2":"겨울에 떠나는 중국",
+    "txt1":"겨울 풍경구경부터",
+    "txt2":"도시, 온천 여행까지",
+    "path":"/international"
+  },
+  {
+    "id":5,
+    "image":"/images/main/slideImg5.jpg",
+    "alt":"홍콩 여행 이미지 배너",
+    "title1":"또 가고 싶은",
+    "title2":"매력적인 홍콩",
+    "txt1":"동양과 서양이 공존하는",
+    "txt2":"역동적인 매력의 도시",
+    "path":"/international"
+  },
+  {
+    "id":6,
+    "image":"/images/main/slideImg6.jpg",
+    "alt":"싱가포르 여행 이미지 배너",
+    "title1":"즐길 타이밍은 바로 지금!",
+    "title2":"지금 싱가포르로",
+    "txt1":"도심 속 자연, 미식, 액티비티까지",
+    "txt2":"모두 담은 완벽한 여행",
+    "path":"/international"
+  },
+  {
+    "id":7,
+    "image":"/images/main/slideImg7.jpg",
+    "alt":"마나도 여행 이미지 배너",
+    "title1":"자연이 준 선물,",
+    "title2":"마나도",
+    "txt1":"바다부터 고원까지,",
+    "txt2":"다채로운 풍경이 펼쳐지는 곳",
+    "path":"/international"
+  },
+  {
+    "id":8,
+    "image":"/images/main/slideImg8.jpg",
+    "alt":"사이판 여행 이미지 배너",
+    "title1":"투명한 바다와 푸른 하늘",
+    "title2":"사이판",
+    "txt1":"짧은 비행으로 만나는",
+    "txt2":"물고기 가득한 에메랄드빛 바다",
+    "path":"/international"
+  }
+]

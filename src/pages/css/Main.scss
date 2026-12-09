@@ -7,71 +7,110 @@
 
 //@mixin
 
-//main 공통 서식
-main{
-  font-family:c.$baseFont, Arial, sans-serif;
-  color:c.$fontColor;
-}
 //MainSlide 섹션 서식
 .mainSlideSection{
+  position:relative;
   //메인슬라이드 서식
+  a{color:c.$whiteColor;}
   >.mainSlide{
     position:relative;
 
+    //이미지 슬라이드 영역 서식
+    .imgSlide{  
+      z-index:1;
+      .imgSwiperSlide{  
+        //슬라이드 이미지 서식
+        a{
+          display:block;
+          width:100%;
+          height:100%;
+          img{
+            display:block;
+            width:100%;
+            height:100%;
+            max-height:700px;
+            object-fit:cover;
+            object-position:center;
+          }
+        }
+      }
+    }
+
     //슬라이드 텍스트 서식
     >.mainSlideText{
+      position:absolute;
       width:440px;
       height:100%;
       background:rgba(0,0,0,.5);
       color:c.$whiteColor;
-      position:absolute;
+      top:0;
       left:16%;
+      z-index:10;
 
       //제목+서브텍스트 박스 서식
-      >.mainSlideTextInner{
+      .mainSlideTextInner{
         position:relative;
-        top:34%;
-        left:10%;
-        transform:translate(0, -50%);
-
+        top:80px;
+        left:5%;
+        width:90%;
         //슬라이드 제목 서식
         >h2{
-          display:inline-block;
-          width:180px;
-          line-height:120%;
-          font-size:40px;
-          margin-bottom:20px;
+          >a{
+            display:block;
+            line-height:120%;
+            font-size:40px;
+            margin-bottom:20px;
+            cursor:pointer;
+          }
         }
-
+        
         //서브 텍스트 서식
         >p{
-          line-height:120%;
-          font-size:20px;
+          >a{
+            display:block;
+            line-height:120%;
+            font-size:20px;
+            cursor:pointer;
+          }
         }
       }
 
-      //페이지네이션 서식
-      >.pagenation{
-        display:block;
-        width:116px; height:36px;
-        line-height:36px;
-        font-size:16px;
-        background:#7f837f;
-        text-align:center;
+      //페이지네이션+버튼 서식
+      .paginationButtonBox{
         position:absolute;
-        bottom:20px;
-        left:10%
+        bottom:6%;
+        left:10%;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        width:116px; height:36px;
+        padding:0 10px;
+        box-sizing:border-box;
+        border:1px solid c.$whiteColor;
+        border-radius:50px;
+        color:c.$whiteColor;
+        z-index:11;
+        >.pagination{
+          position:static;
+          width:auto;
+          line-height:36px;
+          font-size:16px;
+          text-align:center;
+          color:c.$whiteColor;
+        }
+        >.swiper-button-prev,
+        >.swiper-button-next{
+          position:static;
+          width:20px;
+          height:20px;
+          margin-top:0;
+          color:c.$whiteColor;
+          &::after{
+            font-size:12px;
+            font-weight:normal;
+          }
+        }
       }
-    }
-
-    //슬라이드 이미지 서식
-    >img{
-      display:block;
-      width:100%;
-      height:100%;
-      max-height:700px;
-      object-fit:cover;
-      object-position:center bottom;
     }
   }
 
@@ -170,7 +209,7 @@ main{
         }
 
         //페이지네이션 서식
-        >.pagenation{
+        >.pagination{
           position:absolute;
           bottom:4%; 
           left:150%;

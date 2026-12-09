@@ -24,7 +24,7 @@ function HeroSlide({ className = '' }) {
             </button>
           </div>
         </div>
-        <img src={`${process.env.PUBLIC_URL}/images/main/slideImg1.png`} alt="" />
+        <img src={`${process.env.PUBLIC_URL}/images/main/slideImg1.jpg`} alt="" />
       </article>
     </>
   )
