@@ -19,6 +19,7 @@ import ProductList from './pages/ProductList';
 import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
 import BookingDone from './pages/BookingDone';
+import BookingList from './pages/BookingList';
 
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
           <Route path="/memberinfo" element={<MemberInfo />} />
           <Route path="*" element={<Main />} />
           <Route path="/bookingdone" element={<BookingDone />} />
+          <Route path="/bookinglist" element={<BookingList />} />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -1,0 +1,518 @@
+@charset "utf-8";
+@import "../../layout/css/App.scss";
+
+$purple-dark: #451b8f;
+$border-light: #e6e6ec;
+
+.bookingListPage {
+  width: 100%;
+  min-height: 100vh;
+  background-color: $whiteColor;
+  color: $fontColor;
+  font-family: $baseFont, sans-serif;
+  font-size: $baseFontSize;
+  padding: 40px 24px 80px;
+  box-sizing: border-box;
+}
+
+.bookingListInner {
+  max-width: $baseWidth;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 44px;
+}
+
+/* ---------------- PC 왼쪽 마이페이지 사이드바 ---------------- */
+.mypageSidebar {
+  width: 170px;
+  flex-shrink: 0;
+}
+
+.mypageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: $fontColor;
+  margin: 0 0 18px;
+}
+
+.mypageMenuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid $border-light;
+}
+
+.mypageMenuItem {
+  border-bottom: 1px solid #f1f1f5;
+
+  a {
+    display: block;
+    padding: 11px 4px;
+    font-size: $smallFontSize;
+    color: $fontColor;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $mainColor1;
+    }
+  }
+
+  &.is-active a {
+    color: $mainColor1;
+    font-weight: 700;
+  }
+}
+
+.safetyBannerBox {
+  margin-top: 22px;
+  width: 100%;
+  height: 132px;
+  background-color: #d3eff6;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.safetyBannerText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  color: #1f6e7d;
+
+  strong {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+/* ---------------- 오른쪽 예약내역 메인 ---------------- */
+.bookingMainArea {
+  flex: 1;
+  min-width: 0;
+}
+
+.bookingCountText {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: $fontColor;
+
+  strong {
+    color: $mainColor1;
+    font-weight: 700;
+  }
+}
+
+.bookingHeaderLine {
+  width: 100%;
+  height: 1.5px;
+  background-color: $fontColor;
+  margin-bottom: 22px;
+}
+
+.bookingCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------------- 예약 카드 ---------------- */
+.bookingCard {
+  background: $whiteColor;
+  border: 1px solid $subColor1;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: $cardShadow;
+}
+
+.bookingCardTop {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.bookingThumbWrap {
+  width: 210px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: $subColor2;
+}
+
+.bookingThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bookingInfoCol {
+  flex: 1;
+  min-width: 0;
+}
+
+.bookingTitleRow {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bookingTitle {
+  font-size: $baseFontSize;
+  font-weight: 700;
+  line-height: 1.45;
+  color: $fontColor;
+  margin: 0;
+}
+
+.bookingBadge {
+  @include Tag2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.bookingMetaLine {
+  margin: 0 0 6px;
+  font-size: $smallFontSize;
+  color: $fontColor;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  .metaIcon {
+    color: #55555e;
+    flex-shrink: 0;
+  }
+}
+
+.bookingBottomRow {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bookingNumWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: $smallFontSize;
+
+  .bookingNumLabel {
+    color: $grayColor;
+  }
+
+  .bookingNumValue {
+    color: $fontColor;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+.canceledTag {
+  background: $subColor1;
+  color: $mainColor1;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.detailToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: $smallFontSize;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &.is-filled {
+    background-color: $mainColor1;
+    border: 1px solid $mainColor1;
+    color: $whiteColor;
+
+    &:hover {
+      background-color: $purple-dark;
+    }
+  }
+
+  &.is-outline {
+    @include Tag1;
+    border-radius: 999px;
+    padding: 8px 16px;
+
+    &:hover {
+      background-color: $subColor2;
+    }
+  }
+}
+
+/* ---------------- 상세 내역 (PC 2컬럼) ---------------- */
+.bookingCardDetail {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid $border-light;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+}
+
+.detailSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.detailSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .sectionPurpleIcon {
+    color: $mainColor1;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: $fontColor;
+  }
+}
+
+.productDetailBtn {
+  @include Tag2;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 50px;
+  text-decoration: none;
+
+  &:hover {
+    background-color: $purple-dark;
+  }
+}
+
+/* 여행일정 타임라인 */
+.timelineList {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background-color: $subColor1;
+  }
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  font-size: $smallFontSize;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -19px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: $mainColor1;
+  }
+
+  .timelineDay {
+    font-weight: 700;
+    color: $fontColor;
+    min-width: 42px;
+  }
+
+  .timelineDate {
+    color: $grayColor;
+    min-width: 106px;
+  }
+
+  .timelineDesc {
+    color: $fontColor;
+  }
+}
+
+/* 결제 정보 */
+.paymentRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paymentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: $smallFontSize;
+
+  .label {
+    color: $grayColor;
+  }
+
+  .value {
+    color: $fontColor;
+    font-weight: 500;
+  }
+
+  &.is-total {
+    margin-top: 2px;
+
+    .totalLabel {
+      font-size: 14px;
+      font-weight: 700;
+      color: $fontColor;
+    }
+
+    .totalValue {
+      font-size: 22px;
+      font-weight: 800;
+      color: $fontColor;
+    }
+  }
+
+  &.is-sub {
+    font-size: 12px;
+  }
+}
+
+.paymentDivider {
+  height: 1px;
+  background-color: $border-light;
+  margin: 4px 0;
+}
+
+.mileageCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: $grayColor;
+  color: $whiteColor;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cancelBtnWrap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cancelBookingBtn {
+  background-color: #d2d2d6;
+  color: $fontColor;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: $subColor2;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+}
+
+/* ---------------- 태블릿 & 모바일 반응형 (1024px 이하) ---------------- */
+@media (max-width: 1024px) {
+  .mypageSidebar {
+    display: none;
+  }
+
+  .bookingListInner {
+    gap: 0;
+  }
+
+  .bookingCardDetail {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* 모바일 세로 스택 (640px 이하) */
+@media (max-width: 640px) {
+  .bookingListPage {
+    padding: 24px 16px 60px;
+  }
+
+  .bookingCard {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .bookingCardTop {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bookingThumbWrap {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .bookingTitle {
+    font-size: 15px;
+  }
+
+  .bookingBottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timelineItem {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+
+    .timelineDate {
+      min-width: auto;
+    }
+  }
+}
