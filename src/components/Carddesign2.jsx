@@ -9,7 +9,7 @@ function Carddesign2({item}) {
         <div className="carddesign2Text">
           <h3>{item.title}</h3>
           <p className="txt">{item.txt}</p>
-          <p className="Cost">{item.tCost}<span className="won">원~</span></p>
+          <p className="Cost">{item.tCost.toLocaleString()}<span className="won">원~</span></p>
         </div>
       </div>
     </>

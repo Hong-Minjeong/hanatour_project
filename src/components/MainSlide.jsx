@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { Link } from 'react-router';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation, Autoplay } from 'swiper/modules';
+import { Pagination, Navigation, Autoplay , Controller} from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -10,12 +10,19 @@ import SlideData from '../data/slideData.json';
 
 
 function MainSlide() {
+
+  //컨트롤 모듈 기능 구현을 위한 상태변수
+  const [imgSwiper, setImgSwiper] = useState(null);
+  const [textSwiper, setTextSwiper] = useState(null);
+
   return (
     <>
       <section className="mainSlideSection">
         <article className="mainSlide">
           <Swiper 
-          modules={[Navigation, Pagination, Autoplay]}
+          modules={[Navigation, Pagination, Autoplay, Controller]}
+          onSwiper={setImgSwiper}
+          controller={{ control: textSwiper }} //textSwiper의 기능을 imgSwiper로 넘김
           spaceBetween={0} //슬라이드 이미지 간격
           slidesPerView={1} //한 페이지에 보여질 슬라이드 수
           navigation={{
@@ -38,18 +45,11 @@ function MainSlide() {
             ))}
           </Swiper>
           <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
+          modules={[Controller]}
+          onSwiper={setTextSwiper}
+          controller={{control : imgSwiper}} //imgSwiper의 기능을 textSwiper로 넘김
           spaceBetween={0} //슬라이드 이미지 간격
           slidesPerView={1} //한 페이지에 보여질 슬라이드 수
-          navigation={{
-            prevEl: '.paginationButtonBox .swiper-button-prev',
-            nextEl: '.paginationButtonBox .swiper-button-next',
-          }}
-          pagination={{
-            el: '.paginationButtonBox .pagination',
-            type: 'fraction',
-          }}
-          autoplay={{delay:4000}}//자동 슬라이드 시간
           loop={true}
           className="mainSlideText">
             {SlideData.map((slide)=>(

@@ -4,7 +4,24 @@
 
 
 //@mixin
-
+@mixin swiperButton($a:0, $b:-50%){
+      align-items:center;
+      width:12px;
+      height:24px;
+      color:c.$whiteColor;
+      transform:translateX($a);
+      >.buttonBackground{
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate($b, -50%);
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:rgba(0, 0, 0, 0.5);
+        z-index:-1;
+      }
+    }
 //@mixin
 
 //MainSlide 섹션 서식
@@ -59,11 +76,11 @@
             display:block;
             line-height:120%;
             font-size:40px;
-            margin-bottom:20px;
+            font-weight:bold;
+            margin-bottom:40px;
             cursor:pointer;
           }
         }
-        
         //서브 텍스트 서식
         >p{
           >a{
@@ -120,7 +137,7 @@
     background:c.$whiteColor;
     >.dtInputFormInner{
       width:96%;
-      max-width:c.$baseWidth;
+      max-width:calc(c.$baseWidth - 100px);
       margin:0 auto;
       padding:30px 1%;
       font-size:22px;
@@ -170,7 +187,7 @@
 }
 
 //tablet MainSlide 섹션 서식
-@media (max-width:1024px) {
+@media screen and (min-width:768px) and (max-width:1024px) {
   .mainSlideSection{
     //메인슬라이드 서식
     >.mainSlide{
@@ -304,23 +321,67 @@
 
   //슬라이트 텍스트 영역 서식
   >.timedealInner{
-    width:96%;
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    width:100%;
     max-width:c.$baseWidth;
+    padding:0 1%;
+    box-sizing:border-box;
     margin:0 auto;
-
-    //슬라이드 
-    >.timedealTitle{
-      color:c.$fontColor;
-      margin-bottom:20px;
-      font-weight:bold;
-    }
-    >.timedealContentList{
-      display:flex;
-      justify-content:space-between;
-      list-style:none;
-      >.timedealContent{
-        width:25%;
+    
+    >.timedealInnerBox{
+      order:2;
+      flex:1;
+      min-width:0;
+      >.timedealTitle{
+        text-indent:10px;
+        color:c.$fontColor;
+        margin-bottom:20px;
+        font-weight:bold;
       }
+      //슬라이드 
+      >.timedealContentList{
+        display:flex;
+        justify-content:space-between;
+        list-style:none;
+        .timedealContent{
+          width:25%;
+        }
+      }
+    }
+    >.swiper-button-prev,
+    >.swiper-button-next{
+      position:relative;
+      top:auto;
+      left:auto;
+      right:auto;
+      margin-top:0;
+      transform:none;
+      flex-shrink:0;
+      width:52px;
+      height:52px;
+      padding:14px 20px;
+      box-sizing:border-box;
+      color:c.$whiteColor;
+      >.buttonBackground{
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        width:52px;
+        height:52px;
+        border-radius:50%;
+        background:rgba(0, 0, 0, 0.5);
+        z-index:-1;
+      }
+    }
+    >.swiper-button-prev{
+      order:1;
+    }
+    >.swiper-button-next{
+      order:3;
     }
   }
 }
@@ -329,7 +390,7 @@
 .abroadSection{
   padding:60px 0;
   position:relative;
-  >.abroadInner{
+  .abroadInner{
     width:96%;
     max-width:c.$baseWidth;
     margin:0 auto;
@@ -393,7 +454,14 @@
       position:absolute;
       top:10%; right:0;
       display:flex;
-      width:78%;
+      justify-content:center;
+      width:80%;
+      >li{
+        width:30%;
+        >img{
+          height:324px;
+        }
+      }
     }
     >.controlButton{
       @include c.controlButton;

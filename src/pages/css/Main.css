@@ -46,7 +46,8 @@
   display: block;
   line-height: 120%;
   font-size: 40px;
-  margin-bottom: 20px;
+  font-weight: bold;
+  margin-bottom: 40px;
   cursor: pointer;
 }
 .mainSlideSection > .mainSlide > .mainSlideText .mainSlideTextInner > p > a {
@@ -98,7 +99,7 @@
 }
 .mainSlideSection > .dtInputForm > .dtInputFormInner {
   width: 96%;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 30px 1%;
   font-size: 22px;
@@ -159,7 +160,7 @@
   width: 20%;
 }
 
-@media (max-width: 1024px) {
+@media screen and (min-width: 768px) and (max-width: 1024px) {
   .mainSlideSection > .mainSlide {
     position: relative;
   }
@@ -284,35 +285,80 @@
   background: #FFFADF;
 }
 .timedealSection > .timedealInner {
-  width: 96%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
   max-width: 1200px;
+  padding: 0 1%;
+  box-sizing: border-box;
   margin: 0 auto;
 }
-.timedealSection > .timedealInner > .timedealTitle {
+.timedealSection > .timedealInner > .timedealInnerBox {
+  order: 2;
+  flex: 1;
+  min-width: 0;
+}
+.timedealSection > .timedealInner > .timedealInnerBox > .timedealTitle {
+  text-indent: 10px;
   color: #333333;
   margin-bottom: 20px;
   font-weight: bold;
 }
-.timedealSection > .timedealInner > .timedealContentList {
+.timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList {
   display: flex;
   justify-content: space-between;
   list-style: none;
 }
-.timedealSection > .timedealInner > .timedealContentList > .timedealContent {
+.timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
   width: 25%;
+}
+.timedealSection > .timedealInner > .swiper-button-prev,
+.timedealSection > .timedealInner > .swiper-button-next {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin-top: 0;
+  transform: none;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  padding: 14px 20px;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+.timedealSection > .timedealInner > .swiper-button-prev > .buttonBackground,
+.timedealSection > .timedealInner > .swiper-button-next > .buttonBackground {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+.timedealSection > .timedealInner > .swiper-button-prev {
+  order: 1;
+}
+.timedealSection > .timedealInner > .swiper-button-next {
+  order: 3;
 }
 
 .abroadSection {
   padding: 60px 0;
   position: relative;
 }
-.abroadSection > .abroadInner {
+.abroadSection .abroadInner {
   width: 96%;
   max-width: 1200px;
   margin: 0 auto;
   position: relative;
 }
-.abroadSection > .abroadInner > h2 {
+.abroadSection .abroadInner > h2 {
   position: absolute;
   top: 17%;
   left: 4%;
@@ -321,38 +367,38 @@
   font-size: 34px;
   color: #ffffff;
 }
-.abroadSection > .abroadInner > img {
+.abroadSection .abroadInner > img {
   display: block;
   width: 33%;
   min-width: 350px;
   border-radius: 10px;
 }
-.abroadSection > .abroadInner > .abroadContentList {
+.abroadSection .abroadInner > .abroadContentList {
   position: absolute;
   top: 10%;
   right: 0;
   display: flex;
   width: 78%;
 }
-.abroadSection > .abroadInner > .abroadContentList > li {
+.abroadSection .abroadInner > .abroadContentList > li {
   width: 30%;
 }
-.abroadSection > .abroadInner > .abroadContentList > li > img {
+.abroadSection .abroadInner > .abroadContentList > li > img {
   height: 324px;
 }
-.abroadSection > .abroadInner > .controlButton .controlButton > .controlButtonList {
+.abroadSection .abroadInner > .controlButton .controlButton > .controlButtonList {
   display: flex;
   gap: 1%;
   justify-content: center;
   margin: 20px 0 0 0;
 }
-.abroadSection > .abroadInner > .controlButton .controlButton > .controlButtonList > .controlButtonBullet {
+.abroadSection .abroadInner > .controlButton .controlButton > .controlButtonList > .controlButtonBullet {
   width: 10px;
   height: 10px;
   background: #848484;
   border-radius: 50px;
 }
-.abroadSection > .abroadInner > .controlButton .controlButton > .controlButtonList > .checkedBullet {
+.abroadSection .abroadInner > .controlButton .controlButton > .controlButtonList > .checkedBullet {
   width: 26px;
   background: #5E2BB8;
 }
@@ -387,7 +433,14 @@
   top: 10%;
   right: 0;
   display: flex;
-  width: 78%;
+  justify-content: center;
+  width: 80%;
+}
+.localSection > .localInner > .localContentList > li {
+  width: 30%;
+}
+.localSection > .localInner > .localContentList > li > img {
+  height: 324px;
 }
 .localSection > .localInner > .controlButton .controlButton > .controlButtonList {
   display: flex;

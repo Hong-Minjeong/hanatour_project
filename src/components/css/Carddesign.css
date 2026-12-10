@@ -2,12 +2,13 @@
 .carddesign1 {
   width: 93%;
   color: #333333;
+  margin: 0 auto;
   position: relative;
   display: flex;
   flex-direction: column;
   border-radius: 10px;
 }
-.carddesign1 > img {
+.carddesign1 > a > img {
   display: block;
   width: 100%;
   border-radius: 10px;
@@ -15,7 +16,7 @@
      object-fit: cover;
   aspect-ratio: 3/4;
 }
-.carddesign1 > h3 {
+.carddesign1 > a > h3 {
   font-size: 18px;
   line-height: 24px;
   height: 48px;
@@ -25,29 +26,29 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
-.carddesign1 > .tCost {
+.carddesign1 > a > .tCost {
   font-size: 16px;
   color: #848484;
   text-decoration: line-through;
   margin: 8px 0 6px 0;
 }
-.carddesign1 > .dCost {
+.carddesign1 > a > .dCost {
   font-size: 24px;
   font-weight: bold;
 }
-.carddesign1 > .dCost > .dRate {
+.carddesign1 > a > .dCost > .dRate {
   color: #f00;
   margin-right: 6px;
 }
-.carddesign1 > .dCost > .won {
+.carddesign1 > a > .dCost > .won {
   font-size: 20px;
   font-weight: normal;
 }
-.carddesign1 > .departureDate {
+.carddesign1 > a > .departureDate {
   font-size: 16px;
   margin-top: 6px;
 }
-.carddesign1 > .TagBox {
+.carddesign1 > a > .TagBox {
   position: absolute;
   top: 10px;
   left: 4%;
@@ -55,14 +56,14 @@
   display: flex;
   gap: 6px;
 }
-.carddesign1 > .TagBox > .Tag1 {
+.carddesign1 > a > .TagBox > .Tag1 {
   border: 1px solid #5E2BB8;
   border-radius: 5px;
   padding: 4px 14px;
   background: #ffffff;
   color: #5E2BB8;
 }
-.carddesign1 > .TagBox > .Tag2 {
+.carddesign1 > a > .TagBox > .Tag2 {
   border: 1px solid #5E2BB8;
   border-radius: 5px;
   padding: 4px 14px;
