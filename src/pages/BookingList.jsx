@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 import "./css/BookingList.scss";
 
 const SIDEBAR_MENUS = [
@@ -74,7 +74,7 @@ function CalendarIcon({ className = "" }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -101,28 +101,6 @@ function RoutePinIcon({ className = "" }) {
     >
       <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
       <circle cx="12" cy="10" r="2.2" />
-    </svg>
-  );
-}
-
-function PaymentCoinHandIcon({ className = "" }) {
-  return (
-    <svg
-      className={className}
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="9.5" cy="6" r="2.3" />
-      <circle cx="15.8" cy="6" r="2.3" />
-      <path d="M4.5 16.5l4.2 3.7c.6.5 1.5.5 2.1 0l8.4-6.4c.9-.7 1.1-2 .4-2.9-.7-.9-2-1.1-2.9-.4l-5.7 4.3" />
-      <path d="M4.5 16.5c-.8-.7-.9-2-.2-2.8.7-.8 1.9-.9 2.7-.2l3.7 3.1" />
     </svg>
   );
 }
@@ -218,7 +196,6 @@ function normalizeUserBooking(raw) {
 
 export default function BookingList() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const initialBookings = useMemo(() => {
     const stateBooking = normalizeUserBooking(location.state);
@@ -262,7 +239,6 @@ export default function BookingList() {
   }, [location.state]);
 
   const [bookings, setBookings] = useState(initialBookings);
-  const [canceledIds, setCanceledIds] = useState([]);
 
   const toggleDetail = (id) => {
     setBookings((prev) =>
@@ -273,8 +249,7 @@ export default function BookingList() {
   };
 
   const handleCancelBooking = (id) => {
-    if (canceledIds.includes(id)) return;
-    setCanceledIds((prev) => [...prev, id]);
+    setBookings((prev) => prev.filter((item) => item.id !== id));
   };
 
   return (
@@ -314,8 +289,6 @@ export default function BookingList() {
 
           <div className="bookingCardList">
             {bookings.map((item) => {
-              const isCanceled = canceledIds.includes(item.id);
-
               return (
                 <article
                   key={item.id}
@@ -353,9 +326,6 @@ export default function BookingList() {
                           <strong className="bookingNumValue">
                             {item.bookingNumber}
                           </strong>
-                          {isCanceled && (
-                            <span className="canceledTag">취소완료</span>
-                          )}
                         </div>
 
                         <button
@@ -399,7 +369,13 @@ export default function BookingList() {
                       <section className="detailPaymentBox">
                         <div className="detailSectionHeader">
                           <div className="detailSectionTitle">
-                            <PaymentCoinHandIcon className="sectionPurpleIcon" />
+                            <img
+                              src={`${process.env.PUBLIC_URL}/images/hand-coins-line-regular.png`}
+                              alt="결제 정보 아이콘"
+                              className="sectionPurpleIcon"
+                              width="20"
+                              height="20"
+                            />
                             <h3>결제 정보</h3>
                           </div>
                         </div>
@@ -445,10 +421,9 @@ export default function BookingList() {
                           <button
                             type="button"
                             className="cancelBookingBtn"
-                            disabled={isCanceled}
                             onClick={() => handleCancelBooking(item.id)}
                           >
-                            {isCanceled ? "예약취소 완료" : "예약취소"}
+                            예약취소
                           </button>
                         </div>
                       </section>

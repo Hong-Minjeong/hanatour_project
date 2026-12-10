@@ -16,10 +16,11 @@ import TermsAgreement from './pages/TermsAgreement';
 import Login from './pages/Login';
 import International from './pages/International/International';
 import ProductList from './pages/ProductList'; 
+import BookingList from './pages/BookingList';
 import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
 import BookingDone from './pages/BookingDone';
-import BookingList from './pages/BookingList';
+
 
 
 function App() {
@@ -31,14 +32,18 @@ function App() {
           <Route path="/" element={<Main />} />
           <Route path="/international" element={<International />} />
           <Route path="/products/:city" element={<ProductList />} />
-          <Route path="/mypage" element={<Mypage />} />
+          <Route path="/mypage" element={<BookingList />}>
+            <Route path='bookinglist' element={<BookingList />}/>
+            {/* <Route path='찜페이지넣기' element={<BookingList />}/> */}
+          </Route>
+          <Route path="/bookinglist" element={<BookingList/>} />
+          <Route path="/bookingdone" element={<BookingDone/>} />
           <Route path="/login" element={<Login />} />
           <Route path="/join" element={<Join />} />
           <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
           <Route path="/memberinfo" element={<MemberInfo />} />
           <Route path="*" element={<Main />} />
           <Route path="/bookingdone" element={<BookingDone />} />
-          <Route path="/bookinglist" element={<BookingList />} />
         </Routes>
         <Footer />
       </BrowserRouter>

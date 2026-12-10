@@ -146,7 +146,7 @@ export default function BookingDone() {
           <button
             type="button"
             className="btnHistory"
-            onClick={() => navigate("/mypage/reservations")}
+            onClick={() => navigate("/bookinglist")}
           >
             예약내역 확인하기
           </button>

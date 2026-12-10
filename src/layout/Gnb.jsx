@@ -63,7 +63,7 @@ function Gnb() {
                         <p className="drop_title">000님, 반갑습니다.</p>
                         <div className="drop_body">
                           <ul>
-                            <li><Link to="/mypage">예약내역</Link></li>
+                            <li><Link to="/bookinglist">예약내역</Link></li>
                             <li><Link to="/mypage">찜</Link></li>
                           </ul>
                           <ul>
@@ -73,7 +73,7 @@ function Gnb() {
                             <li><Link to="/mypage">마일리지 0</Link></li>
                           </ul>
                           <ul>
-                            <li><Link to="/mypage">마이페이지</Link></li>
+                            <li><Link to="/bookinglist">마이페이지</Link></li>
                             <li><Link to="/mypage">참여내역</Link></li>
                             <li><Link to="/mypage">1:1문의하기</Link></li>
                             <li><Link to="/mypage">개인정보수정</Link></li>
@@ -88,6 +88,9 @@ function Gnb() {
                           <Link to="/login" className="btn_login">로그인</Link>
                           <Link to="/join" className="btn_join">회원가입</Link>
                         </div>
+                        <ul className="drop_body">
+                          <li><Link to="/bookinglist">예약내역</Link></li>
+                        </ul>
                       </>
                     )}
                   </div>
