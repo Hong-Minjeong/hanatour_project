@@ -104,6 +104,14 @@ export const packageList = [
   }
 ];
 
+// 파라미터로 받아온 도시 이름 한글 변환용
+const cityNames = {
+  osaka: '오사카',
+  tokyo: '도쿄',
+  fukuoka: '후쿠오카',
+  bangkok: '방콕',
+};
+
 // LIST -> ITEM -> DEPARTURE_PAGE -> DEPARTURE_ITEM, DEPARTURE_CALENDER 순으로 들어갑니다. 최상위 페이지가 현재 LIST.jsx 파일입니다.
 
 // 추가해야할거 : 찜버튼 눌렀을때 찜 모달... 필터(태블릿, 모바일)
@@ -111,6 +119,7 @@ export const packageList = [
 // 상품 목록 페이지
 function ProductList() {
   const { city } = useParams();
+  const cityName = cityNames[city] || city; // '오사카'
 
   const sortOptions = ['추천순', '예약순', '평점순', '높은가격순', '낮은가격순'];
   const [activeSort, setActiveSort] = useState('추천순'); //기본 추천순
@@ -119,8 +128,9 @@ function ProductList() {
     <>
       <section className="productList">
         <div className="productListTop">
-          <h2>{city}</h2>
+          <h2>{cityName}</h2>
           {/* 출발지, 여행기간 선택 */}
+          
         </div>
 
         {/* 왼쪽 필터 (출발시간대, 요일, 기간, 예산, 평점) */}

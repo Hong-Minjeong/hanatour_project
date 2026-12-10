@@ -123,7 +123,7 @@ function International() {
             <li key={item.region}>
               <Link to={item.path}>
                 {index < 3 && (
-                  <img src={`${process.env.PUBLIC_URL}/images/international/L${index + 1}.png`} alt={`${item.index + 1}`} className='rank' />
+                  <img src={`${process.env.PUBLIC_URL}/images/international/L${index + 1}.png`} alt={`${index + 1}위`} className='rank' />
                 )}
                 <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={item.region} className='region' />
                 <p>{item.region}</p>

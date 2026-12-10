@@ -561,6 +561,10 @@ button {
   padding: 20px 0;
   border-bottom: 1px solid #333;
 }
+.productList .productListTop > h2 {
+  font-weight: bold;
+  font-size: 30px;
+}
 .productList .productListBody {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
