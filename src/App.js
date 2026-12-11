@@ -20,6 +20,7 @@ import BookingList from './pages/BookingList';
 import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
 import BookingDone from './pages/BookingDone';
+import WishList from './pages/WishList';
 
 
 
@@ -34,7 +35,7 @@ function App() {
           <Route path="/products/:city" element={<ProductList />} />
           <Route path="/mypage" element={<BookingList />}>
             <Route path='bookinglist' element={<BookingList />}/>
-            {/* <Route path='찜페이지넣기' element={<BookingList />}/> */}
+            <Route path='wishlist' element={<WishList />} />
           </Route>
           <Route path="/bookinglist" element={<BookingList/>} />
           <Route path="/bookingdone" element={<BookingDone/>} />
@@ -44,6 +45,9 @@ function App() {
           <Route path="/memberinfo" element={<MemberInfo />} />
           <Route path="*" element={<Main />} />
           <Route path="/bookingdone" element={<BookingDone />} />
+          <Route path="/wishlist" element={<WishList />} />
+            {/* 추후 비교하기 페이지 완성 시 연결 */}
+            {/* <Route path="/compare" element={<ComparePage />} /> */}
         </Routes>
         <Footer />
       </BrowserRouter>

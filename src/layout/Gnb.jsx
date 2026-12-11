@@ -49,7 +49,7 @@ function Gnb() {
           <ul className="icon_menu">
             {iconMenuPC.map((menu) => (
               <li key={menu.id} className={menu.id === 1 ? 'my_menu' : ''}>
-                <Link to={menu.path}>
+                <Link to={menu.title === "찜" ? "/wishlist" : menu.path}>
                   <FontAwesomeIcon icon={menu.icon} />
                   <span>{menu.title}</span>
                 </Link>
@@ -64,7 +64,7 @@ function Gnb() {
                         <div className="drop_body">
                           <ul>
                             <li><Link to="/bookinglist">예약내역</Link></li>
-                            <li><Link to="/mypage">찜</Link></li>
+                            <li><Link to="/wishlist">찜</Link></li>
                           </ul>
                           <ul>
                             <li><Link to="/mypage">쿠폰(0)</Link></li>

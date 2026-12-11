@@ -4,7 +4,7 @@ import "./css/BookingList.scss";
 
 const SIDEBAR_MENUS = [
   { key: "bookings", label: "예약내역", active: true },
-  { key: "cart", label: "찜" },
+  { key: "cart", label: "찜", path :"/wishlist" },
   { key: "mileage", label: "마일리지" },
   { key: "voucher", label: "상품권" },
   { key: "giftcard", label: "기프트카드" },
@@ -262,11 +262,14 @@ export default function BookingList() {
             {SIDEBAR_MENUS.map((menu) => (
               <li
                 key={menu.key}
-                className={`mypageMenuItem ${menu.active ? "is-active" : ""}`}
-              >
-                <a href={`#${menu.key}`} onClick={(e) => e.preventDefault()}>
-                  {menu.label}
-                </a>
+                className={`mypageMenuItem ${menu.active ? "is-active" : ""}`}>
+                {menu.path ? (
+                <Link to={menu.path}>{menu.label}</Link>
+                ) : (
+                  <a href={`#${menu.key}`} onClick={(e) => e.preventDefault()}>
+                    {menu.label}
+                  </a>
+)}
               </li>
             ))}
           </ul>
@@ -282,6 +285,7 @@ export default function BookingList() {
 
         {/* 오른쪽 예약내역 메인 영역 */}
         <main className="bookingMainArea">
+          <h1 className="bookingMainTitle">예약내역</h1>
           <p className="bookingCountText">
             총 <strong>{bookings.length}</strong>건
           </p>

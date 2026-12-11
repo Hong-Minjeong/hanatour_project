@@ -89,6 +89,13 @@
 }
 
 /* ---------------- 오른쪽 예약내역 메인 ---------------- */
+.bookingMainTitle {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333333;
+}
+
 .bookingMainArea {
   flex: 1;
   min-width: 0;
