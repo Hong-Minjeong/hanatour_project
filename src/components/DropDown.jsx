@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import './css/Dropdown.css'
 
 // 출발 지역, 어디로 떠나세요, 여행시작일 공통 열고 닫기 서식
-function DropDown({ label, icon, isOpen, setIsOpen, type = 'float', className = '', children }) {
+function DropDown({ label, icon, title, isOpen, setIsOpen, type = 'float', className = '', children }) {
   const ref = useRef(null);
 
-  // 바깥 클릭하면 닫기
   useEffect(() => {
     const handleClick = (e) => {
       if (ref.current && !ref.current.contains(e.target)) setIsOpen(false);
@@ -23,9 +24,25 @@ function DropDown({ label, icon, isOpen, setIsOpen, type = 'float', className = 
         onClick={() => setIsOpen(!isOpen)}
       >
         {icon}
-        {label}
+        <span className="dropdownLabel">{label}</span>
       </button>
-      {isOpen && <div className="dropdownPopup">{children}</div>}
+
+      {isOpen && (
+        <>
+          <div className="dropdownDim" onClick={() => setIsOpen(false)} />
+          <div className="dropdownPopup">
+            {title && (
+              <div className="popupHead">
+                <h3>{title}</h3>
+                <button type="button" className="closeBtn" aria-label="닫기" onClick={() => setIsOpen(false)}>
+                  <FontAwesomeIcon icon={faXmark} />
+                </button>
+              </div>
+            )}
+            <div className="popupBody">{children}</div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

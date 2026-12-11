@@ -6,6 +6,19 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 
+
+  &.float .dropdownPopup {
+    top: calc(100% + 8px);
+    left: 0;
+    width: 660px; // 버튼보다 넓게 고정
+    padding: 24px;
+    box-sizing: border-box;
+    border: 1px solid App.$mainColor1;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    cursor: default;
+  }
+
   .dropdownBtn {
     display: flex;
     align-items: center;
@@ -22,6 +35,16 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    .dropdownLabel {
+      white-space: nowrap;
+
+      @media screen and (max-width: 1024px) {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
   }
 
   .dropdownPopup {
@@ -59,9 +82,120 @@
   }
 }
 
+.popupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  // PC에서는 숨김
+  .closeBtn {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+
+// PC: 출발지·달력은 제목도 숨김
+.dropdown.float .popupHead,
+.dropdown.attached .popupHead,
+.dropdown.date .popupHead {
+  display: none;
+}
+
+.dropdownDim {
+  display: none;
+}
+
+// 어디로 가실건가요?
+.cityArea {
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .cityBox {
+    display: flex;
+    height: 450px;
+    border: 1px solid App.$mainColor1;
+  }
+
+  button {
+    font-size: 16px;
+  }
+
+  // 왼쪽 지역 탭
+  .regionTab {
+    width: 220px;
+    word-break: keep-all;
+    flex-shrink: 0;
+    background: #f0f0f0;
+    border-right: 1px solid App.$mainColor1;
+
+    li {
+      border-bottom: 1px solid App.$mainColor1;
+
+      button {
+        width: 100%;
+        padding: 16px;
+        text-align: left;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+      }
+
+      &.active button {
+        background: #fff;
+        color: App.$mainColor1;
+        font-weight: 700;
+      }
+    }
+  }
+
+  // 오른쪽 도시 목록
+  .cityList {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start; // 항목이 적어도 위로 붙게
+    row-gap: 8px;
+    padding: 16px 24px;
+    overflow-y: auto; // 많으면 스크롤
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+
+      &:hover {
+        color: App.$mainColor1;
+      }
+    }
+
+    .hot {
+      font-size: 11px;
+      padding: 1px 6px;
+      color: App.$mainColor1;
+      border: 1px solid App.$mainColor1;
+      border-radius: 4px;
+    }
+  }
+}
+
 // 출발지 목록
 .startArea {
-
   li {
     border-radius: 6px;
 
@@ -118,6 +252,333 @@
     background: #5c2bb8;
     color: #fff;
     cursor: pointer;
+  }
+
+}
+
+// 버튼 아래 떨어져서 뜨는 팝업 (공통)
+.dropdown.float .dropdownPopup {
+  top: calc(100% + 8px);
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid App.$mainColor1;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+  cursor: default;
+}
+
+// 달력은 폼 오른쪽에 있으니 오른쪽 끝에 맞춰서 열기
+.dropdown.float.date .dropdownPopup {
+  left: auto;
+  right: 0;
+  width: 720px;
+  overflow: hidden;
+}
+
+.dateArea {
+  .calendarWrap {
+    display: flex;
+    gap: 40px;
+    padding: 30px 30px 20px;
+  }
+
+  .calendarMonth {
+    flex: 1;
+  }
+
+  // 2026년 12월 [월전체]
+  .monthHead {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .monthAll {
+      padding: 3px 8px;
+      font-size: 12px;
+      background: #fff;
+      border: 1px solid App.$mainColor1;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      color: #333;
+
+      &.prev {
+        left: 0;
+      }
+
+      &.next {
+        right: 0;
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  th {
+    padding-bottom: 12px;
+    font-weight: 400;
+  }
+
+  td {
+    padding: 4px 0;
+
+    button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    // 시작~종료 사이
+    &.inRange {
+      background: #f3f0fb;
+    }
+
+    // 시작일, 종료일
+    &.selected button {
+      background: App.$mainColor1;
+      color: #fff;
+    }
+  }
+
+  // 주말: 첫 칸(일), 마지막 칸(토)은 빨간색
+  th:first-child,
+  th:last-child,
+  td:first-child button,
+  td:last-child button {
+    color: #e53935;
+  }
+
+  // 선택된 주말은 흰 글씨 유지
+  td.selected:first-child button,
+  td.selected:last-child button {
+    color: #fff;
+  }
+
+  // 아래 회색 영역
+  .calendarFoot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: #f5f5f5;
+
+    dt {
+      font-size: 13px;
+      color: #666;
+    }
+
+    dd {
+      margin: 6px 0 0;
+      font-weight: 600;
+    }
+
+    .confirmBtn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 4px;
+      background: App.$mainColor1;
+      color: #fff;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: .4;
+        cursor: default;
+      }
+    }
+  }
+}
+
+// 이 영역은 각 모달별 미디어 쿼리
+@media screen and (max-width: 1024px) {
+  .dropdown {
+    .dropdownDim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      z-index: 100;
+    }
+
+    // 세 종류 모두 아래에서 올라오는 모달
+    &.attached .dropdownPopup,
+    &.float .dropdownPopup,
+    &.float.date .dropdownPopup {
+      position: fixed;
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: none;
+      border-radius: 16px 16px 0 0;
+      box-shadow: none;
+      z-index: 101;
+    }
+
+    // 달력은 거의 화면 전체 높이
+    &.float.date .dropdownPopup {
+      height: 90vh;
+      max-height: 90vh;
+    }
+
+    // 모바일에서는 세 개 모두 제목 + X 보이기
+    &.attached .popupHead,
+    &.date .popupHead {
+      display: flex;
+    }
+
+    .popupHead .closeBtn {
+      display: block;
+    }
+
+    // 제목 아래 내용만 스크롤
+    .popupBody {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+  }
+
+  // 출발 도시
+  .startArea {
+    padding: 0;
+
+    label {
+      padding: 16px 24px;
+    }
+
+    li.selected {
+      background: #f3f5f8;
+      border-radius: 0;
+    }
+
+    .confirmBtn {
+      position: sticky; // 스크롤해도 아래에 붙어 있게
+      bottom: 12px;
+      display: block;
+      width: 60%;
+      margin: 12px auto;
+      border-radius: 50px;
+    }
+  }
+
+  // 날짜 선택
+  .dateArea {
+    .calendarWrap {
+      flex-direction: column;
+      gap: 30px;
+      padding: 0 20px 20px;
+    }
+
+    .monthHead {
+
+      // 화살표, 월전체 숨김
+      .arrow,
+      .monthAll {
+        display: none;
+      }
+
+      h3 {
+        font-size: 16px;
+      }
+    }
+
+    td button {
+      width: 32px;
+      height: 32px;
+      font-size: 13px;
+    }
+
+    .calendarFoot {
+      position: sticky;
+      // 날짜와 선택완료는 항상 아래에
+      bottom: 0;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px;
+
+      // '여행 시작일' 글자 숨김
+      dt {
+        display: none;
+      }
+
+      dd {
+        margin: 0;
+      }
+
+      .confirmBtn {
+        width: 100%;
+        border-radius: 50px;
+      }
+    }
+  }
+
+  // 도착 도시
+  .cityArea {
+    padding: 0;
+
+    .cityBox {
+      height: 60vh;
+      border: none;
+      border-top: 1px solid App.$mainColor1;
+    }
+
+    .regionTab {
+      width: 35%;
+
+      button {
+        padding: 12px 10px;
+        font-size: 13px;
+      }
+    }
+
+    .cityList {
+      column-gap: 12px;
+      padding: 12px;
+
+      button {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width:440px) {
+  .cityArea {
+    .cityList {
+      li:first-child button {
+        flex-direction: column;
+      }
+    }
   }
 
 }

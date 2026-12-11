@@ -11,9 +11,6 @@ import ClickForm from './ClickForm';
 import ProductCard from '../../components/ProductCard';
 import internationalData from '../../data/international.json'
 
-//추후 추가 : 어디로 떠나세요~ 이 부분 클릭 시 모달, 슬라이드 움직이게 (텍스트, 서브텍스트, 이미지)
-//320px 때 연령대별 인기 여행지 버튼 크기 고정 (글씨를 줄이기)+ 미주/ 이쪽 여행지 버튼 
-
 function International() {
 
   const [ageId, setAgeId] = useState('1');   // 기본: 20대
@@ -169,8 +166,13 @@ function International() {
 
       {/* 광고 배너 2개 */}
       <section className='adBanner'>
-        <img src={`${process.env.PUBLIC_URL}/images/international/ad1.png`} alt="" className='iBanner iBannerLeft' />
-        <img src={`${process.env.PUBLIC_URL}/images/international/ad2.png`} alt="" className='iBanner iBannerRight' />
+        <Link to='/products/osaka'>
+          <img src={`${process.env.PUBLIC_URL}/images/international/ad1.png`} alt="" className='iBanner iBannerLeft' />
+        </Link>
+        
+        <Link to='/products/osaka'>
+          <img src={`${process.env.PUBLIC_URL}/images/international/ad2.png`} alt="" className='iBanner iBannerRight' />
+        </Link>
       </section>
 
       {/* 동남아~ 부터 괌사이판까지. 개별 카드 형식은 ProductCard.js에 디자인은 ProductsCardDesign.scss에 */}

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { faChevronDown, faSliders } from '@fortawesome/free-solid-svg-icons';
 
 // 필터 내용
 const filterList = [
@@ -40,6 +40,12 @@ function FilterSide() {
       {/* 필터 목록 */}
       <section className='productFilter'>
         <h3>필터</h3>
+
+        {/* 태블릿·모바일 전용 필터 버튼 */}
+        <button type="button" className="filterChip">
+          <FontAwesomeIcon icon={faSliders} />
+          필터
+        </button>
         <ul>
           {filterList.map((group) => {
             const isOpen = openIds.includes(group.id); // 지금 이 그룹의 id가 열린 openIds 목록에 있는지 확인
@@ -54,18 +60,18 @@ function FilterSide() {
                 {isOpen && (
                   <ul className="option_list">
                     {group.options.map((option) => {
-                      
-                    const isActive = (selected[group.id] || []).includes(option);
-                    return(
-                    <li key={option}>
-                      <button
-                        type="button"
-                        className={isActive ? 'active' : ''}
-                        onClick={() => selectOption(group.id, option)}>
-                        {option}
-                      </button>
-                    </li>
-                    );
+
+                      const isActive = (selected[group.id] || []).includes(option);
+                      return (
+                        <li key={option}>
+                          <button
+                            type="button"
+                            className={isActive ? 'active' : ''}
+                            onClick={() => selectOption(group.id, option)}>
+                            {option}
+                          </button>
+                        </li>
+                      );
                     })}
                   </ul>
                 )}

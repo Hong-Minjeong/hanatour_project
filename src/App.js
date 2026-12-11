@@ -5,6 +5,8 @@ import './layout/css/Reset.css'; //초기화
 import './layout/css/App.css'; //공통
 import './layout/css/common.css';
 
+import ScrollToTop from './layout/ScrollToTop'; //링크 이동시 최상단으로 이동
+
 //헤더, 푸터 콤포넌트
 import Header from './layout/Header';
 import Footer from './layout/Footer';
@@ -28,6 +30,7 @@ function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop />
         <Header />
         <Routes>
           <Route path="/" element={<Main />} />

@@ -12,15 +12,87 @@
   max-width: App.$baseWidth;
   margin: 0 auto;
 
+  //  제목 부분
   .productListTop {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
-    border-bottom: 1px solid #333;
-    >h2{
+    border-bottom: 1px solid App.$mainColor1;
+
+    >h2 {
       font-weight: bold;
       font-size: 30px;
+    }
+
+    .moText {
+      display: none;
+    }
+
+    .listSelect {
+      display: flex;
+      gap: 8px;
+    }
+
+    .listInfo {
+      border: 1px solid App.$mainColor1;
+      border-radius: 4px;
+      padding: 10px 14px;
+
+      .dropdownBtn {
+        font-size: 18px;
+      }
+
+      @media screen and (max-width: 1024px) {
+        padding: 5px 6px;
+
+        .dropdownBtn {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .listInfo.start {
+      width: 200px;
+
+      @media screen and (min-width: 1025px) {
+        &.open {
+          border-color: App.$mainColor1;
+          border-bottom-color: transparent;
+          border-bottom-left-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1024px) {
+      .pcText {
+        display: none;
+      }
+
+      .moText {
+        display: inline;
+      }
+
+      .listSelect {
+        width: 100%;
+      }
+
+      .listInfo {
+        min-width: 0;
+      }
+
+      .listInfo.start {
+        width: auto;
+      }
+
+      flex-direction: column;
+      justify-content: left;
+      align-items: start;
+      gap: 20px;
+
+      border-bottom: none; // 오사카 아래 선 제거
+      padding-bottom: 12px;
     }
   }
 
@@ -49,6 +121,10 @@
       }
 
       .sortBar {
+        .sortMo {
+          display: none;
+        }
+
         display: flex;
         justify-content: space-between;
         padding: 20px 0 15px;
@@ -81,26 +157,50 @@
             }
           }
         }
+
+        @media screen and (max-width: 1024px) {
+          align-items: center;
+
+          .sort {
+            display: none;
+          }
+
+          .sortMo {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+          }
+        }
       }
     }
   }
 }
 
-@media screen and (max-width: 1024px){
-  .productList .productListBody {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
-}
+@media screen and (max-width: 1024px) {
+  .productList {
+    padding: 0 5%;
 
-@media screen and (min-width: 768px) and (max-width: 1024px) {
-  .productList .productListBody {
-    grid-template-columns: 1fr;
-  }
-}
+    .productListBody {
+      display: flex;
+      flex-direction: column; // 필터 위, 목록 아래
+      align-items: stretch;
+      padding-top: 0px;
+    }
 
-@media screen and (max-width: 767px) {
-  .productList .productListBody {
-    grid-template-columns: 1fr;
+    .productFilter {
+      padding-bottom: 20px;
+      border-bottom: 10px solid #ddd;
+      margin-bottom: 20px;
+      margin-left: -5%;
+      margin-right: -5%;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
   }
 }

@@ -7,6 +7,17 @@
           user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+.dropdown.float .dropdownPopup {
+  top: calc(100% + 8px);
+  left: 0;
+  width: 660px;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #5E2BB8;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: default;
+}
 .dropdown .dropdownBtn {
   display: flex;
   align-items: center;
@@ -23,6 +34,16 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.dropdown .dropdownBtn .dropdownLabel {
+  white-space: nowrap;
+}
+@media screen and (max-width: 1024px) {
+  .dropdown .dropdownBtn .dropdownLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 .dropdown .dropdownPopup {
   width: 100%;
@@ -50,6 +71,99 @@
   border-bottom: none;
   border-radius: 8px 8px 0 0;
   background: transparent;
+}
+
+.popupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+}
+.popupHead h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.popupHead .closeBtn {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.dropdown.float .popupHead,
+.dropdown.attached .popupHead,
+.dropdown.date .popupHead {
+  display: none;
+}
+
+.dropdownDim {
+  display: none;
+}
+
+.cityArea h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.cityArea .cityBox {
+  display: flex;
+  height: 450px;
+  border: 1px solid #5E2BB8;
+}
+.cityArea button {
+  font-size: 16px;
+}
+.cityArea .regionTab {
+  width: 220px;
+  word-break: keep-all;
+  flex-shrink: 0;
+  background: #f0f0f0;
+  border-right: 1px solid #5E2BB8;
+}
+.cityArea .regionTab li {
+  border-bottom: 1px solid #5E2BB8;
+}
+.cityArea .regionTab li button {
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.cityArea .regionTab li.active button {
+  background: #fff;
+  color: #5E2BB8;
+  font-weight: 700;
+}
+.cityArea .cityList {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-content: start;
+  row-gap: 8px;
+  padding: 16px 24px;
+  overflow-y: auto;
+}
+.cityArea .cityList button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.cityArea .cityList button:hover {
+  color: #5E2BB8;
+}
+.cityArea .cityList .hot {
+  font-size: 11px;
+  padding: 1px 6px;
+  color: #5E2BB8;
+  border: 1px solid #5E2BB8;
+  border-radius: 4px;
 }
 
 .startArea li {
@@ -98,4 +212,254 @@
   background: #5c2bb8;
   color: #fff;
   cursor: pointer;
+}
+
+.dropdown.float .dropdownPopup {
+  top: calc(100% + 8px);
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid #5E2BB8;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: default;
+}
+
+.dropdown.float.date .dropdownPopup {
+  left: auto;
+  right: 0;
+  width: 720px;
+  overflow: hidden;
+}
+
+.dateArea .calendarWrap {
+  display: flex;
+  gap: 40px;
+  padding: 30px 30px 20px;
+}
+.dateArea .calendarMonth {
+  flex: 1;
+}
+.dateArea .monthHead {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dateArea .monthHead h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.dateArea .monthHead .monthAll {
+  padding: 3px 8px;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #5E2BB8;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.dateArea .monthHead .arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #333;
+}
+.dateArea .monthHead .arrow.prev {
+  left: 0;
+}
+.dateArea .monthHead .arrow.next {
+  right: 0;
+}
+.dateArea table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.dateArea th {
+  padding-bottom: 12px;
+  font-weight: 400;
+}
+.dateArea td {
+  padding: 4px 0;
+}
+.dateArea td button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.dateArea td.inRange {
+  background: #f3f0fb;
+}
+.dateArea td.selected button {
+  background: #5E2BB8;
+  color: #fff;
+}
+.dateArea th:first-child,
+.dateArea th:last-child,
+.dateArea td:first-child button,
+.dateArea td:last-child button {
+  color: #e53935;
+}
+.dateArea td.selected:first-child button,
+.dateArea td.selected:last-child button {
+  color: #fff;
+}
+.dateArea .calendarFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: #f5f5f5;
+}
+.dateArea .calendarFoot dt {
+  font-size: 13px;
+  color: #666;
+}
+.dateArea .calendarFoot dd {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+.dateArea .calendarFoot .confirmBtn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 4px;
+  background: #5E2BB8;
+  color: #fff;
+  cursor: pointer;
+}
+.dateArea .calendarFoot .confirmBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media screen and (max-width: 1024px) {
+  .dropdown .dropdownDim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+  }
+  .dropdown.attached .dropdownPopup, .dropdown.float .dropdownPopup, .dropdown.float.date .dropdownPopup {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: none;
+    border-radius: 16px 16px 0 0;
+    box-shadow: none;
+    z-index: 101;
+  }
+  .dropdown.float.date .dropdownPopup {
+    height: 90vh;
+    max-height: 90vh;
+  }
+  .dropdown.attached .popupHead, .dropdown.date .popupHead {
+    display: flex;
+  }
+  .dropdown .popupHead .closeBtn {
+    display: block;
+  }
+  .dropdown .popupBody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .startArea {
+    padding: 0;
+  }
+  .startArea label {
+    padding: 16px 24px;
+  }
+  .startArea li.selected {
+    background: #f3f5f8;
+    border-radius: 0;
+  }
+  .startArea .confirmBtn {
+    position: sticky;
+    bottom: 12px;
+    display: block;
+    width: 60%;
+    margin: 12px auto;
+    border-radius: 50px;
+  }
+  .dateArea .calendarWrap {
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 20px 20px;
+  }
+  .dateArea .monthHead .arrow,
+  .dateArea .monthHead .monthAll {
+    display: none;
+  }
+  .dateArea .monthHead h3 {
+    font-size: 16px;
+  }
+  .dateArea td button {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .dateArea .calendarFoot {
+    position: sticky;
+    bottom: 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .dateArea .calendarFoot dt {
+    display: none;
+  }
+  .dateArea .calendarFoot dd {
+    margin: 0;
+  }
+  .dateArea .calendarFoot .confirmBtn {
+    width: 100%;
+    border-radius: 50px;
+  }
+  .cityArea {
+    padding: 0;
+  }
+  .cityArea .cityBox {
+    height: 60vh;
+    border: none;
+    border-top: 1px solid #5E2BB8;
+  }
+  .cityArea .regionTab {
+    width: 35%;
+  }
+  .cityArea .regionTab button {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+  .cityArea .cityList {
+    -moz-column-gap: 12px;
+         column-gap: 12px;
+    padding: 12px;
+  }
+  .cityArea .cityList button {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 440px) {
+  .cityArea .cityList li:first-child button {
+    flex-direction: column;
+  }
 }/*# sourceMappingURL=Dropdown.css.map */

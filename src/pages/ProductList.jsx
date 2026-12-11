@@ -1,9 +1,17 @@
 import React, { useState } from 'react'
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import FilterSide from '../pages/ProductList/FilterSide'
 
 import PackageItem from './ProductList/PackageItem'
 import '../pages/css/ProductList.css'
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { faCalendarCheck } from '@fortawesome/free-regular-svg-icons';
+
+import DropDown from '../components/DropDown';
+import DropdownStartArea from '../components/DropdownStartArea';
+import DropdownCalander from '../components/DropdownCalander';
 
 // 해당 페이지 정보
 export const packageList = [
@@ -118,27 +126,78 @@ const cityNames = {
 
 // 상품 목록 페이지
 function ProductList() {
+
+  // 출발지·날짜 (이 페이지 전용 state)
+  const [startArea, setStartArea] = useState('전체');
+  const [isStartOpen, setIsStartOpen] = useState(false);
+
+  const [dateText, setDateText] = useState('');
+  const [isDateOpen, setIsDateOpen] = useState(false);
+  const shortDate = dateText.replace(/20(\d{2})\./g, '$1.');
+
   const { city } = useParams();
   const cityName = cityNames[city] || city; // '오사카'
 
   const sortOptions = ['추천순', '예약순', '평점순', '높은가격순', '낮은가격순'];
   const [activeSort, setActiveSort] = useState('추천순'); //기본 추천순
 
+
   return (
     <>
       <section className="productList">
         <div className="productListTop">
           <h2>{cityName}</h2>
-          {/* 출발지, 여행기간 선택 */}
-          
+
+          <div className="listSelect">
+            <DropDown
+              title="출발 도시"
+              label={startArea === '전체' ? '출발지 전체' : `${startArea} 출발`}
+              icon={<FontAwesomeIcon icon={faLocationDot} />}
+              isOpen={isStartOpen}
+              setIsOpen={setIsStartOpen}
+              type="attached"
+              className="listInfo start"
+            >
+              <DropdownStartArea
+                value={startArea}
+                onConfirm={(area) => {
+                  setStartArea(area);
+                  setIsStartOpen(false);
+                }}
+              />
+            </DropDown>
+
+            <DropDown
+              title="날짜 선택"
+              label={dateText ? (
+                <>
+                  <span className="pcText">{dateText}</span>
+                  <span className="moText">{shortDate}</span>
+                </>
+              ) : '여행시작일 선택'
+              }
+              icon={<FontAwesomeIcon icon={faCalendarCheck} />}
+              isOpen={isDateOpen}
+              setIsOpen={setIsDateOpen}
+              type="float"
+              className="listInfo date"
+            >
+              <DropdownCalander
+                onConfirm={(text) => {
+                  setDateText(text);
+                  setIsDateOpen(false);
+                }}
+              />
+            </DropDown>
+          </div>
         </div>
 
         {/* 왼쪽 필터 (출발시간대, 요일, 기간, 예산, 평점) */}
         <div className="productListBody">
-        <FilterSide />
-        
+          <FilterSide />
+
           {/* 오른쪽 칸: 안에 있는 걸 전부 묶음 */}
-          <div className="productListMain"> 
+          <div className="productListMain">
             <article className='entryRequire'>
               <p><span>일본</span> : 여행 전 입국 규정을 확인해 주세요</p>
             </article>
@@ -146,9 +205,7 @@ function ProductList() {
             {/* 패키지 개수 + 추천순/예약순/평점순/높은가격순/낮은가격순 */}
             <article>
               <div className='sortBar'>
-                <span>패키지 
-                  <strong>{packageList.length}</strong>
-                  개</span>
+                <span>패키지<strong>{packageList.length}</strong>개</span>
                 <ul className='sort'>
                   {sortOptions.map((option) => (
                     <li key={option}>
@@ -161,13 +218,19 @@ function ProductList() {
                     </li>
                   ))}
                 </ul>
+
+                {/* 모바일용 정렬 버튼 (모양만) */}
+                <button type="button" className="sortMo">
+                  {activeSort}
+                  <span aria-hidden="true">↓↑</span>
+                </button>
               </div>
               <ul className="packageList">
                 {packageList.map((item) => (
                   <PackageItem key={item.id} item={item} />
                 ))}
               </ul>
-              
+
             </article>
           </div>
         </div>

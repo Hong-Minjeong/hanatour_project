@@ -29,6 +29,12 @@ $interSectionPadding: 2% 0 5%;
       width: 100%;
       height: 100%;
 
+      .heroSlideLink {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
       img {
         width: 100%;
         height: 100%;
@@ -71,6 +77,9 @@ $interSectionPadding: 2% 0 5%;
       .heroSlideTextInner {
         width: 100%;
         padding: 40px 20px 0;
+        display: block; // Link도 박스처럼
+        color: inherit; // 링크 파란 글씨 방지
+        text-decoration: none; 
 
         >h2 {
           font-size: 30px;
@@ -138,7 +147,7 @@ $interSectionPadding: 2% 0 5%;
       >.start,
       >.date {
         // 내용물 길이와 상관없이 비율대로
-        min-width: 0; 
+        min-width: 0;
       }
 
       >.where {
@@ -375,10 +384,15 @@ $interSectionPadding: 2% 0 5%;
   margin: 0 auto;
   box-sizing: border-box;
 
-  >img {
+  a {
     flex: 1;
     min-width: 0;
     height: auto;
+
+  }
+
+  img {
+    width: 100%;
   }
 
 }
@@ -872,7 +886,8 @@ $interSectionPadding: 2% 0 5%;
 
         // 버튼 클릭시
         &.active>button {
-          font-size: 0.8rem;
+          @include App.inputSubmit(7px, 7px, App.$whiteColor, App.$mainColor1);
+          font-size: 0.875rem;
         }
       }
     }
