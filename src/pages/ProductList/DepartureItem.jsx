@@ -40,15 +40,17 @@ function DepartureItem({ departures, pkg }) {
   };
 
   // 태블릿/모바일에서 카드를 누르면 상세 페이지로
-  const handleCardClick = () => {
-    if (window.matchMedia('(max-width: 1024px)').matches) navigate('/package');
+  const handleCardClick = (item) => {
+    if (window.matchMedia('(max-width: 1024px)').matches) {
+      navigate(`/product/${item.id}`);
+    }
   };
 
   return (
     <article className='depPackageList'>
       <ul>
         {departures.map((item) => (
-          <li key={item.id} className='depItem' onClick={handleCardClick}>
+          <li key={item.id} className='depItem' onClick={() => handleCardClick(item)}>
             <div className='depHead'>
               <h4>{item.title}</h4>
               <p className='price'>{item.price.toLocaleString()} <span>원</span></p>
@@ -75,7 +77,7 @@ function DepartureItem({ departures, pkg }) {
                   <span className='wishTag'>찜하기</span>
                   <FontAwesomeIcon icon={faHeart} />
                 </button>
-                <Link to='/package' className='btn_detail'>상세일정보기</Link>
+                <Link to={`/product/${item.id}`} className='btn_detail' onClick={(e) => e.stopPropagation()} >상세일정보기</Link>
               </div>
             </div>
 

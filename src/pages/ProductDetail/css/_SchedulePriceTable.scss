@@ -1,0 +1,192 @@
+// PC에서는 숨김
+.schedulePrice .flightCard { display: none; }
+
+.schedulePrice {
+  flex: 1;
+  min-width: 0;
+  padding-right: 35px;
+  border-right: 1px solid #aaa;
+
+  h3 { font-size: 26px; 
+    font-weight: 600;}
+
+  .tripSchedule {
+    padding: 22px 12px 50px;
+    border-bottom: 2px solid #333;
+
+    dl {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      row-gap: 18px;
+      margin-top: 28px;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    dt { font-weight: 700; }
+    .flight { margin: 0 8px 0 12px; color: #00c4d4; }
+  }
+
+  .priceSection {
+    padding-top: 26px;
+
+    h3 { padding-left: 12px; }
+
+    table {
+      width: 100%;
+      margin-top: 24px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: center;
+    }
+    th, td {
+      padding: 14px 4px;
+      border: 1px solid #ccc;
+    }
+    th:first-child { width: 16%; border-left: 0; }
+    th:last-child, td:last-child { border-right: 0; }
+
+    thead th {
+      background: #d1c0e8;
+      border-top: 2px solid #9b8ab5;
+      border-bottom: 2px solid #9b8ab5;
+
+      span { display: block; font-weight: 400; font-size: 14px; color: #555; }
+    }
+
+    tbody {
+      th, td { border-bottom: 2px solid #aaa; }
+      strong { font-size: 22px; }
+      span { font-size: 12px; color: #888; word-break: keep-all; }
+    }
+  }
+
+  .priceNotice {
+    padding: 22px 12px 30px;
+    border-bottom: 2px solid #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #888;
+
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+
+      &::before { content: '- '; }
+    }
+  }
+
+  .checkLinks {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 2px solid #aaa;
+
+    div {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 6px;
+      background: #d1c0e8;
+    }
+    button {
+      margin-left: 10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #333;
+      text-decoration: underline;
+    }
+  }
+}
+
+// 태블릿
+@media (max-width: 1024px) {
+  .schedulePrice {
+    display: contents;
+
+    .tripSchedule {
+      order: 1;
+      width: 100%;
+      padding: 14px 25px 22px;
+      border-bottom: 1px solid #aaa;
+
+      h3, .period { display: none; }
+      dl { grid-template-columns: 90px 1fr; row-gap: 6px; margin-top: 18px; }
+      .city { order: 1; } // 예약현황 다음에 여행도시
+    }
+
+    // 항공 일정 카드
+    .flightCard {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      margin-top: 12px;
+      padding: 28px 30px;
+      border-radius: 14px;
+      background: #e9e5f5;
+
+      &::before { // 위쪽 꼭지
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        border: solid transparent;
+        border-width: 0 10px 12px;
+        border-bottom-color: #e9e5f5;
+      }
+
+      strong { display: block; margin: 8px 0; font-size: 18px; }
+      span { display: block; font-size: 14px; line-height: 1.9; }
+      .arrive { text-align: right; }
+      .nights {
+        padding: 2px 16px;
+        border: 1px solid #5e2bb8;
+        border-radius: 20px;
+        background: #fff;
+        color: #5e2bb8;
+      }
+    }
+
+    .priceSection {
+      display: contents;
+
+      h3, table { display: none; }
+    }
+
+    .priceNotice {
+      order: 6;
+      width: 100%;
+      padding: 18px 25px 22px;
+    }
+
+    .checkLinks {
+      order: 8;
+      width: 60%;
+      gap: 16px;
+      padding: 22px 25px 0 0;
+      border: 0;
+
+      div { padding: 14px 12px; }
+      button { display: block; margin: 8px 0 0; }
+    }
+  }
+}
+
+// 모바일
+@media (max-width: 600px) {
+  .schedulePrice {
+    .tripSchedule dl { grid-template-columns: 80px 1fr; font-size: 14px; }
+
+    .flightCard {
+      padding: 22px 18px;
+
+      strong { font-size: 15px; }
+      span { font-size: 12px; }
+      .nights { padding: 1px 10px; font-size: 13px; }
+    }
+
+    .checkLinks { width: 100%; padding: 18px 25px 0; }
+  }
+}

@@ -1,0 +1,178 @@
+
+@use '../../../layout/css/App';
+
+// PC에서는 숨김
+.reservationBox .bottomTotal { display: none; }
+
+.reservationBox {
+  width: 468px;
+  max-width: 35%;
+  flex-shrink: 0;
+  align-self: flex-start; // sticky가 동작하려면 필요
+  position: sticky;
+  top: 0;
+  padding: 36px 42px 36px 56px;
+
+  h3 { font-size: 26px; margin-bottom: 30px; font-weight: 600;}
+
+  .peopleList {
+    border-bottom: 2px solid #aaa;
+    padding-bottom: 10px;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    li:last-child { margin-bottom: 18px; }
+    strong { display: block; font-size: 20px; }
+  }
+
+  .counter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    button {
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: #f3f4f8;
+      font-size: 22px;
+    }
+    span { min-width: 16px; text-align: center; font-size: 22px; }
+  }
+
+  .totalPrice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-weight: 700;
+
+    p { font-size: 24px; font-weight: 400; }
+    strong { font-size: 36px; }
+  }
+
+  .mileage { text-align: right; font-size: 14px; color: #888; padding-top: 10px;}
+
+  .reserveActions {
+    display: flex;
+    gap: 22px;
+    margin-top: 30px;
+
+    .btn_wish {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border: 1px solid App.$mainColor1;
+      border-radius: 50%;
+      background: #fff;
+      font-size: 30px;
+
+      // 평소에는 테두리만 있는 하트
+      svg { color: transparent; stroke: App.$mainColor1; stroke-width: 36; overflow: visible; }
+      &.active svg { color: App.$mainColor1; }
+    }
+
+    .btn_reserve {
+      flex: 1;
+      border: 0;
+      border-radius: 40px;
+      background: App.$mainColor1;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+    }
+  }
+
+  .benefit {
+    margin-top: 40px;
+
+    h4 { color: App.$mainColor1; margin-bottom: 8px; }
+    button {
+      display: block;
+      margin-left: 30px;
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      color: #888;
+    }
+  }
+}
+
+// 태블릿
+@media (max-width: 1024px) {
+  .reservationBox {
+    display: contents;
+
+    > h3 { order: 2; width: 100%; margin: 0; padding: 26px 25px; }
+    .peopleList {
+      order: 3;
+      width: 100%;
+      padding: 0 25px;
+      border: 0;
+
+      li { margin-bottom: 30px; }
+    }
+    .totalPrice {
+      order: 4;
+      width: 100%;
+      margin: 0;
+      padding: 0 25px;
+
+      strong { font-size: 26px; color: App.$mainColor1; }
+    }
+    .mileage { order: 5; width: 100%; padding: 4px 25px 0; }
+    .benefit { order: 7; width: 40%; margin: 0; padding: 22px 0 0 25px; }
+
+    .bottomTotal {
+      order: 9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 28px 25px 0;
+      font-weight: 700;
+
+      p { font-size: 22px; font-weight: 400; }
+      strong { font-size: 26px; color: App.$mainColor1; }
+    }
+    .reserveActions {
+      order: 10;
+      width: 100%;
+      margin-top: 16px;
+      padding: 0 25px;
+
+      .btn_wish { width: 56px; height: 56px; font-size: 26px; }
+    }
+  }
+}
+
+// 태블릿·모바일: 총 금액 + 예약 버튼 하단 고정
+@media (max-width: 1024px) {
+  .reservationBox .bottomBar {
+    order: 9;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    padding-bottom: 14px;
+
+    .bottomTotal { padding-top: 12px; }
+    .reserveActions { margin-top: 10px; }
+  }
+
+  // 고정 바에 화면 맨 아래 내용(푸터)이 가려지지 않게
+  body:has(.productDetail) { padding-bottom: 140px; }
+}
+
+// 모바일
+@media (max-width: 600px) {
+  .reservationBox .benefit { width: 100%; }
+}

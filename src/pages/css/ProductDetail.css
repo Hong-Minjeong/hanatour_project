@@ -1,0 +1,705 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.productSummary {
+  display: flex;
+  gap: 23px;
+  margin-bottom: 56px;
+}
+.productSummary .summaryPhoto {
+  width: 816px;
+  max-width: 58%;
+  flex-shrink: 0;
+}
+.productSummary .slideBox {
+  position: relative;
+}
+.productSummary .slideBox img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 816/555;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.productSummary .slideBox .btn_prev,
+.productSummary .slideBox .btn_next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 22px;
+}
+.productSummary .slideBox .btn_prev {
+  left: 29px;
+}
+.productSummary .slideBox .btn_next {
+  right: 29px;
+}
+.productSummary .slideBox .slideCount {
+  position: absolute;
+  right: 30px;
+  bottom: 19px;
+  padding: 6px 30px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+.productSummary .productCode {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #777;
+}
+.productSummary .productCode span {
+  margin-right: 14px;
+}
+.productSummary .summaryInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+.productSummary .summaryInfo h2 {
+  padding-bottom: 30px;
+  border-bottom: 3px solid #aaa;
+  font-size: 24px;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.productSummary .infoIcons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 24px 6px 36px;
+}
+.productSummary .infoIcons li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 120px;
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  word-break: keep-all;
+}
+.productSummary .infoIcons li svg {
+  font-size: 24px;
+  color: #333;
+}
+.productSummary .statusList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+  padding-left: 7px;
+}
+.productSummary .statusList li {
+  min-width: 97px;
+  padding: 3px 12px;
+  border: 1px solid #5E2BB8;
+  border-radius: 4px;
+  color: #5E2BB8;
+  text-align: center;
+}
+.productSummary .statusList li.active {
+  background: #5E2BB8;
+  color: #fff;
+}
+.productSummary .summaryPrice {
+  margin-top: auto;
+  padding-bottom: 28px;
+  text-align: right;
+  color: #777;
+}
+.productSummary .summaryPrice .price {
+  margin-bottom: 8px;
+  color: #333;
+}
+.productSummary .summaryPrice .price strong {
+  font-size: 36px;
+  color: #5E2BB8;
+}
+.productSummary .summaryPrice .monthly {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+@media (max-width: 1024px) {
+  .productSummary {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+  .productSummary .summaryPhoto {
+    width: 100%;
+    max-width: 100%;
+  }
+  .productSummary .slideBox .btn_prev, .productSummary .slideBox .btn_next {
+    width: 60px;
+    height: 60px;
+  }
+  .productSummary .slideBox .btn_prev {
+    left: 25px;
+  }
+  .productSummary .slideBox .btn_next {
+    right: 25px;
+  }
+  .productSummary .productCode {
+    margin-top: 10px;
+    padding: 0 25px;
+  }
+  .productSummary .summaryInfo {
+    padding: 8px 25px 24px;
+  }
+  .productSummary .summaryInfo h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 22px;
+  }
+  .productSummary .infoIcons {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 24px 0;
+  }
+  .productSummary .infoIcons .extra {
+    display: none;
+  }
+  .productSummary .statusList {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+  }
+  .productSummary .statusList li {
+    min-width: 70px;
+  }
+  .productSummary .summaryPrice {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .productSummary .slideBox .btn_prev,
+  .productSummary .slideBox .btn_next {
+    width: 48px;
+    height: 48px;
+  }
+  .productSummary .summaryInfo h2 {
+    font-size: 19px;
+  }
+  .productSummary .infoIcons li {
+    font-size: 11px;
+  }
+  .productSummary .statusList li {
+    min-width: 0;
+    padding: 2px 10px;
+    font-size: 14px;
+  }
+}
+.schedulePrice .flightCard {
+  display: none;
+}
+
+.schedulePrice {
+  flex: 1;
+  min-width: 0;
+  padding-right: 35px;
+  border-right: 1px solid #aaa;
+}
+.schedulePrice h3 {
+  font-size: 26px;
+  font-weight: 600;
+}
+.schedulePrice .tripSchedule {
+  padding: 22px 12px 50px;
+  border-bottom: 2px solid #333;
+}
+.schedulePrice .tripSchedule dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  row-gap: 18px;
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.schedulePrice .tripSchedule dt {
+  font-weight: 700;
+}
+.schedulePrice .tripSchedule .flight {
+  margin: 0 8px 0 12px;
+  color: #00c4d4;
+}
+.schedulePrice .priceSection {
+  padding-top: 26px;
+}
+.schedulePrice .priceSection h3 {
+  padding-left: 12px;
+}
+.schedulePrice .priceSection table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+.schedulePrice .priceSection th, .schedulePrice .priceSection td {
+  padding: 14px 4px;
+  border: 1px solid #ccc;
+}
+.schedulePrice .priceSection th:first-child {
+  width: 16%;
+  border-left: 0;
+}
+.schedulePrice .priceSection th:last-child, .schedulePrice .priceSection td:last-child {
+  border-right: 0;
+}
+.schedulePrice .priceSection thead th {
+  background: #d1c0e8;
+  border-top: 2px solid #9b8ab5;
+  border-bottom: 2px solid #9b8ab5;
+}
+.schedulePrice .priceSection thead th span {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: #555;
+}
+.schedulePrice .priceSection tbody th, .schedulePrice .priceSection tbody td {
+  border-bottom: 2px solid #aaa;
+}
+.schedulePrice .priceSection tbody strong {
+  font-size: 22px;
+}
+.schedulePrice .priceSection tbody span {
+  font-size: 12px;
+  color: #888;
+  word-break: keep-all;
+}
+.schedulePrice .priceNotice {
+  padding: 22px 12px 30px;
+  border-bottom: 2px solid #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #888;
+}
+.schedulePrice .priceNotice li {
+  padding-left: 10px;
+  text-indent: -10px;
+}
+.schedulePrice .priceNotice li::before {
+  content: "- ";
+}
+.schedulePrice .checkLinks {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 2px solid #aaa;
+}
+.schedulePrice .checkLinks div {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 6px;
+  background: #d1c0e8;
+}
+.schedulePrice .checkLinks button {
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #333;
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .schedulePrice {
+    display: contents;
+  }
+  .schedulePrice .tripSchedule {
+    order: 1;
+    width: 100%;
+    padding: 14px 25px 22px;
+    border-bottom: 1px solid #aaa;
+  }
+  .schedulePrice .tripSchedule h3, .schedulePrice .tripSchedule .period {
+    display: none;
+  }
+  .schedulePrice .tripSchedule dl {
+    grid-template-columns: 90px 1fr;
+    row-gap: 6px;
+    margin-top: 18px;
+  }
+  .schedulePrice .tripSchedule .city {
+    order: 1;
+  }
+  .schedulePrice .flightCard {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    margin-top: 12px;
+    padding: 28px 30px;
+    border-radius: 14px;
+    background: #e9e5f5;
+  }
+  .schedulePrice .flightCard::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    border: solid transparent;
+    border-width: 0 10px 12px;
+    border-bottom-color: #e9e5f5;
+  }
+  .schedulePrice .flightCard strong {
+    display: block;
+    margin: 8px 0;
+    font-size: 18px;
+  }
+  .schedulePrice .flightCard span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .schedulePrice .flightCard .arrive {
+    text-align: right;
+  }
+  .schedulePrice .flightCard .nights {
+    padding: 2px 16px;
+    border: 1px solid #5e2bb8;
+    border-radius: 20px;
+    background: #fff;
+    color: #5e2bb8;
+  }
+  .schedulePrice .priceSection {
+    display: contents;
+  }
+  .schedulePrice .priceSection h3, .schedulePrice .priceSection table {
+    display: none;
+  }
+  .schedulePrice .priceNotice {
+    order: 6;
+    width: 100%;
+    padding: 18px 25px 22px;
+  }
+  .schedulePrice .checkLinks {
+    order: 8;
+    width: 60%;
+    gap: 16px;
+    padding: 22px 25px 0 0;
+    border: 0;
+  }
+  .schedulePrice .checkLinks div {
+    padding: 14px 12px;
+  }
+  .schedulePrice .checkLinks button {
+    display: block;
+    margin: 8px 0 0;
+  }
+}
+@media (max-width: 600px) {
+  .schedulePrice .tripSchedule dl {
+    grid-template-columns: 80px 1fr;
+    font-size: 14px;
+  }
+  .schedulePrice .flightCard {
+    padding: 22px 18px;
+  }
+  .schedulePrice .flightCard strong {
+    font-size: 15px;
+  }
+  .schedulePrice .flightCard span {
+    font-size: 12px;
+  }
+  .schedulePrice .flightCard .nights {
+    padding: 1px 10px;
+    font-size: 13px;
+  }
+  .schedulePrice .checkLinks {
+    width: 100%;
+    padding: 18px 25px 0;
+  }
+}
+.reservationBox .bottomTotal {
+  display: none;
+}
+
+.reservationBox {
+  width: 468px;
+  max-width: 35%;
+  flex-shrink: 0;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  padding: 36px 42px 36px 56px;
+}
+.reservationBox h3 {
+  font-size: 26px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+.reservationBox .peopleList {
+  border-bottom: 2px solid #aaa;
+  padding-bottom: 10px;
+}
+.reservationBox .peopleList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.reservationBox .peopleList li:last-child {
+  margin-bottom: 18px;
+}
+.reservationBox .peopleList strong {
+  display: block;
+  font-size: 20px;
+}
+.reservationBox .counter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.reservationBox .counter button {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f4f8;
+  font-size: 22px;
+}
+.reservationBox .counter span {
+  min-width: 16px;
+  text-align: center;
+  font-size: 22px;
+}
+.reservationBox .totalPrice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-weight: 700;
+}
+.reservationBox .totalPrice p {
+  font-size: 24px;
+  font-weight: 400;
+}
+.reservationBox .totalPrice strong {
+  font-size: 36px;
+}
+.reservationBox .mileage {
+  text-align: right;
+  font-size: 14px;
+  color: #888;
+  padding-top: 10px;
+}
+.reservationBox .reserveActions {
+  display: flex;
+  gap: 22px;
+  margin-top: 30px;
+}
+.reservationBox .reserveActions .btn_wish {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border: 1px solid #5E2BB8;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 30px;
+}
+.reservationBox .reserveActions .btn_wish svg {
+  color: transparent;
+  stroke: #5E2BB8;
+  stroke-width: 36;
+  overflow: visible;
+}
+.reservationBox .reserveActions .btn_wish.active svg {
+  color: #5E2BB8;
+}
+.reservationBox .reserveActions .btn_reserve {
+  flex: 1;
+  border: 0;
+  border-radius: 40px;
+  background: #5E2BB8;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+.reservationBox .benefit {
+  margin-top: 40px;
+}
+.reservationBox .benefit h4 {
+  color: #5E2BB8;
+  margin-bottom: 8px;
+}
+.reservationBox .benefit button {
+  display: block;
+  margin-left: 30px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #888;
+}
+
+@media (max-width: 1024px) {
+  .reservationBox {
+    display: contents;
+  }
+  .reservationBox > h3 {
+    order: 2;
+    width: 100%;
+    margin: 0;
+    padding: 26px 25px;
+  }
+  .reservationBox .peopleList {
+    order: 3;
+    width: 100%;
+    padding: 0 25px;
+    border: 0;
+  }
+  .reservationBox .peopleList li {
+    margin-bottom: 30px;
+  }
+  .reservationBox .totalPrice {
+    order: 4;
+    width: 100%;
+    margin: 0;
+    padding: 0 25px;
+  }
+  .reservationBox .totalPrice strong {
+    font-size: 26px;
+    color: #5E2BB8;
+  }
+  .reservationBox .mileage {
+    order: 5;
+    width: 100%;
+    padding: 4px 25px 0;
+  }
+  .reservationBox .benefit {
+    order: 7;
+    width: 40%;
+    margin: 0;
+    padding: 22px 0 0 25px;
+  }
+  .reservationBox .bottomTotal {
+    order: 9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 28px 25px 0;
+    font-weight: 700;
+  }
+  .reservationBox .bottomTotal p {
+    font-size: 22px;
+    font-weight: 400;
+  }
+  .reservationBox .bottomTotal strong {
+    font-size: 26px;
+    color: #5E2BB8;
+  }
+  .reservationBox .reserveActions {
+    order: 10;
+    width: 100%;
+    margin-top: 16px;
+    padding: 0 25px;
+  }
+  .reservationBox .reserveActions .btn_wish {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+  }
+}
+@media (max-width: 1024px) {
+  .reservationBox .bottomBar {
+    order: 9;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    padding-bottom: 14px;
+  }
+  .reservationBox .bottomBar .bottomTotal {
+    padding-top: 12px;
+  }
+  .reservationBox .bottomBar .reserveActions {
+    margin-top: 10px;
+  }
+  body:has(.productDetail) {
+    padding-bottom: 140px;
+  }
+}
+@media (max-width: 600px) {
+  .reservationBox .benefit {
+    width: 100%;
+  }
+}
+:where(.productDetail) :where(h2, h3, h4, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.productDetail {
+  max-width: 1416px;
+  margin: 0 auto;
+  padding: 56px 0 80px;
+  color: #333;
+}
+.productDetail *,
+.productDetail *::before,
+.productDetail *::after {
+  box-sizing: border-box;
+}
+.productDetail ul {
+  list-style: none;
+}
+.productDetail button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.productDetail button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.productDetail .campaign {
+  display: flex;
+  gap: 18px;
+  padding-bottom: 22px;
+}
+.productDetail .campaign img {
+  width: 337px;
+  max-width: 100%;
+}
+.productDetail .detailBody {
+  display: flex;
+  border-top: 3px solid #333;
+}
+
+@media (max-width: 1440px) {
+  .productDetail {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+@media (max-width: 1024px) {
+  .productDetail {
+    padding: 0 0 40px;
+  }
+  .productDetail .campaign {
+    display: none;
+  }
+  .productDetail .detailBody {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    border-top: 0;
+  }
+}/*# sourceMappingURL=ProductDetail.css.map */

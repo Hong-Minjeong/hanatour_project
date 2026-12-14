@@ -1,0 +1,61 @@
+// 상품목록 페이지
+// _*.scss를 쓰는 이유로는 ProductList.scss 참고
+//use 사용시 겹치는 서식 있으면 아래에 적힌 파일로 덮이게됨 (주의)
+
+@use '../../layout/css/App.scss';
+@use '../ProductDetail/css/ProductSummary';
+@use '../ProductDetail/css/SchedulePriceTable';
+@use '../ProductDetail/css/ReservationBox';
+
+// 기본 여백 초기화 (우선순위를 0으로 해서 각 파일의 여백을 덮어쓰지 않음)
+:where(.productDetail) :where(h2, h3, h4, p, ul, dl, dd) { margin: 0; padding: 0; }
+
+.productDetail {
+  max-width: 1416px;
+  margin: 0 auto;
+  padding: 56px 0 80px;
+  color: #333;
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  ul { list-style: none; }
+  button { font-family: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.4; }
+
+  // 캠페인 배너 (이미지를 <div className="campaign"> 안에 넣을 때)
+  .campaign {
+    display: flex;
+    gap: 18px;
+    padding-bottom: 22px;
+
+    img { width: 337px; max-width: 100%; }
+  }
+
+  .detailBody {
+    display: flex;
+    border-top: 3px solid #333;
+  }
+}
+
+@media (max-width: 1440px) {
+  .productDetail { padding-left: 20px; padding-right: 20px; }
+}
+
+// 태블릿
+@media (max-width: 1024px) {
+  .productDetail {
+    padding: 0 0 40px;
+
+    .campaign { display: none; }
+
+    // 왼쪽·오른쪽 상자의 내용을 order 순서대로 배치
+    .detailBody {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      border-top: 0;
+    }
+  }
+}

@@ -12,7 +12,7 @@ const DEFAULT_BOOKING = {
   duration: "2박 3일",
   routeAndPeople: "인천 출발 오사카 도착 성인 1명",
   reservationNumber: "000-0000-00000",
-  totalPrice: 799900,
+  totalPrice: 699900,
 };
 
 function formatPrice(value) {
