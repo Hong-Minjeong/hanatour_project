@@ -19,13 +19,11 @@ import Login from './pages/Login';
 import International from './pages/International';
 import ProductList from './pages/ProductList';
 import BookingList from './pages/BookingList';
-import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
 import BookingDone from './pages/BookingDone';
 import WishList from './pages/WishList';
 import ProductDetail from './pages/ProductDetail';
-
-
+import ProductCompare from './pages/ProductCompare';
 
 function App() {
   return (
@@ -48,11 +46,11 @@ function App() {
           <Route path="/join" element={<Join />} />
           <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
           <Route path="/memberinfo" element={<MemberInfo />} />
-          <Route path="*" element={<Main />} />
-          <Route path="/bookingdone" element={<BookingDone />} />
           <Route path="/wishlist" element={<WishList />} />
+          <Route path="/productcompare" element={<ProductCompare />} />
           {/* 추후 비교하기 페이지 완성 시 연결 */}
           {/* <Route path="/compare" element={<ComparePage />} /> */}
+          <Route path="*" element={<Main />} />
         </Routes>
         <Footer />
       </BrowserRouter>
