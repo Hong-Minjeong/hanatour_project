@@ -1,80 +1,171 @@
-@import "../../layout/css/App.scss";
 
-.memberInfoWrap {
-  min-height: 100vh;
-  min-height: 100dvh;
+@charset "utf-8";
+@use "../../layout/css/App.scss";
+
+
+// Login 전용 변수 / 믹스인
+$lineColor: #d9d9d9;
+
+// 버튼 누름 효과
+@mixin press($scale: 0.98, $bright: 0.92) {
+  transition: transform 0.12s ease, filter 0.12s ease;
+
+  &:active {
+    transform: scale($scale);
+    filter: brightness($bright);
+  }
+}
+
+.loginWrap {
+  color: App.$fontColor;
   width: 100%;
-  overflow-x: hidden; // 가로 넘침으로 인한 화면 밀림 방지
-  background-color: $bg-white;
-  color: $text-dark;
-  padding: 16px 16px 48px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
   box-sizing: border-box;
 
-  @media (min-width: 480px) {
-    padding: 20px 20px 48px;
-  }
-
-  @media (min-width: $breakpoint-tablet) {
-    padding: 32px 40px 64px;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-}
-
-// 아주 좁은 화면(360px 이하)에서는 이메일 입력칸과 도메인 선택을 세로로 쌓아 가독성 확보
-.emailRow {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  @media (min-width: 361px) {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-  }
-
-  @media (min-width: $breakpoint-tablet) {
-    gap: 14px;
-  }
-
-  .textInput,
-  .domainSelect {
-    flex: 1;
-    min-width: 0;
-  }
-}
-
-// 연락처도 좁은 화면에서 여백과 패딩을 줄여 공간 확보
-.phoneRow {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-
-  @media (min-width: 361px) {
-    gap: 6px;
-  }
-
-  @media (min-width: $breakpoint-tablet) {
-    gap: 8px;
-  }
-
-  .phoneInput {
-    flex: 1;
-    min-width: 0;
+  .loginLogo {
+    display: block;
     text-align: center;
-    padding: 0 4px;
+    margin-bottom: 32px;
 
-    @media (min-width: 361px) {
-      padding: 0 8px;
+    img {
+      width: auto;
+      height: 30px;
     }
   }
 
-  .dash {
-    flex-shrink: 0;
-    color: $text-gray;
-    font-size: 13px;
-    font-weight: 500;
+  .inputBox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 0 16px;
+      border: 1px solid App.$grayColor;
+      border-radius: 10px;
+      font-size: App.$baseFontSize;
+      box-sizing: border-box;
+      outline: none;
+    }
+  }
+
+  .loginBtn {
+    @include App.inputSubmitLayout2;
+    @include App.btn;
+    cursor: pointer;
+    font-size: App.$baseFontSize;
+    margin-top: 20px;
+    @include press;
+  }
+
+  .loginSubMenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0px;
+    font-size: App.$smallFontSize;
+
+    a {
+      font-size: App.$smallFontSize;
+    }
+
+    .saveId {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+
+      span {
+        margin-left: 2px;
+      }
+    }
+
+    .findAccount > a {
+      text-decoration: underline App.$fontColor;
+    }
+  }
+
+  .snsTitle {
+    border-top: 1px solid $lineColor;
+    padding-top: 30px;
+    text-align: center;
+    font-size: App.$baseFontSize;
+  }
+
+  .snsList {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0px 25px 0px;
+    gap: 30px;
+    border-bottom: 1px solid $lineColor;
+
+    img {
+      width: 48px;
+      height: auto;
+      cursor: pointer;
+      @include press(0.94, 0.85);
+    }
+  }
+
+  .joinGuide {
+    font-size: App.$baseFontSize;
+    text-align: center;
+    padding: 30px 0px 10px 0px;
+
+    b {
+      font-weight: bold;
+    }
+  }
+
+  .joinBtn {
+    display: block;
+    @include App.inputSubmitLayout2;
+    @include App.btn;
+    font-size: App.$baseFontSize;
+    @include press;
+  }
+
+  // 태블릿
+  @media screen and (max-width: 1024px) {
+    max-width: 480px;
+    padding: 32px 18px 50px;
+  }
+
+  // 모바일
+  @media screen and (max-width: 767px) {
+    max-width: 390px;
+    padding: 28px 16px 44px;
+
+    .loginLogo img {
+      height: 26px;
+    }
+
+    .loginSubMenu {
+      padding: 22px 0;
+      gap: 8px;
+      font-size: 12px;
+
+      a,
+      .bar {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+    }
+
+    .snsList {
+      gap: 20px;
+
+      img {
+        width: 48px;
+      }
+    }
+
+    .joinGuide {
+      font-size: 13px;
+      padding: 24px 0px 0px 0px;
+    }
   }
 }

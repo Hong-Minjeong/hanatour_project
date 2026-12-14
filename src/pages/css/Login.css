@@ -147,7 +147,8 @@
     gap: 8px;
     font-size: 12px;
   }
-  .loginWrap .loginSubMenu a, .loginWrap .loginSubMenu .bar {
+  .loginWrap .loginSubMenu a,
+  .loginWrap .loginSubMenu .bar {
     font-size: 12px;
     white-space: nowrap;
   }
