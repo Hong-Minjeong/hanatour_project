@@ -2,6 +2,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { Link, useNavigate } from 'react-router';
 
 // 찜 버튼 클릭했을때 뜨는 팝업
 
@@ -15,8 +16,7 @@ function WishPopup({ onClose }) {
       <button type="button" className="closeBtn" aria-label="닫기" onClick={onClose}>
         <FontAwesomeIcon icon={faXmark} />
       </button>
-      {/* 찜 페이지 완성되면 Link로 교체 */}
-      <button type="button" className="goBtn">바로가기</button>
+      <Link to='/wishlist' className="goBtn">바로가기</Link>
     </div>,
     document.body
   );

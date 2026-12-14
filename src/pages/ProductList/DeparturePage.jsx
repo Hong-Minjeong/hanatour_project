@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import React from 'react'
 
-function DeparturePage({ departures }) {
+function DeparturePage({ departures,pkg  }) {
   return (
     <>
       <article className="departureArea">
@@ -36,7 +36,7 @@ function DeparturePage({ departures }) {
             </li>
           </ul>
         </div>  
-        <DepartureItem departures={departures} />
+        <DepartureItem departures={departures} pkg={pkg} />
       </article>
     </>
   )

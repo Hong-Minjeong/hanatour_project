@@ -4,12 +4,12 @@ import { Link } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
-import '../css/InternationalP.css';
-import RegionList from './RegionList';
-import HeroSlide from './HeroSlide';
-import ClickForm from './ClickForm';
-import ProductCard from '../../components/ProductCard';
-import internationalData from '../../data/international.json'
+import '../pages/css/InternationalP.css';
+import RegionList from './International/RegionList';
+import HeroSlide from './International/HeroSlide';
+import ClickForm from './International/ClickForm';
+import ProductCard from '../components/ProductCard';
+import internationalData from '../data/international.json'
 
 function International() {
 

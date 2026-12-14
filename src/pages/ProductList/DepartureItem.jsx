@@ -4,17 +4,39 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlane, faCalendarDays, faFileLines, faHeart } from '@fortawesome/free-solid-svg-icons';
 import WishPopup from '../../components/WishPopup';
 
-function DepartureItem({ departures }) {
+function DepartureItem({ departures, pkg }) {
   const navigate = useNavigate();
 
-  // 찜을 위한 변수들
-  const [isWished, setIsWished] = useState(false);
+  const [wishList, setWishList] = useState(
+    () => JSON.parse(localStorage.getItem('wishlist')) || []
+  );
   const [showPopup, setShowPopup] = useState(false);
 
-  const handleWish = () => {
-    const next = !isWished;
-    setIsWished(next);
-    setShowPopup(next);   // 찜하면 알림 띄우고, 취소하면 알림도 닫기
+  // 패키지 id + 출발상품 id (예: "2-1")
+  const getWishId = (item) => `${pkg.id}-${item.id}`;
+  const isWished = (item) => wishList.some((v) => v.id === getWishId(item));
+
+  const handleWish = (item) => {
+    // 다른 패키지에서 찜한 것이 덮어써지지 않게, 누를 때 새로 읽기
+    const saved = JSON.parse(localStorage.getItem('wishlist')) || [];
+    const id = getWishId(item);
+    const wished = saved.some((v) => v.id === id);
+
+    const next = wished
+      ? saved.filter((v) => v.id !== id)
+      : [...saved, {
+        id,
+        title: item.title,
+        price: item.price,
+        image: `${process.env.PUBLIC_URL}/images/productlist/${item.img || pkg.img}`, // PackageItem의 이미지 경로와 똑같이
+        travelDate: item.schedule.split(' → ')[0],
+        category: 'PACKAGE',
+        badge: '해외',
+      }];
+
+    localStorage.setItem('wishlist', JSON.stringify(next));
+    setWishList(next);
+    setShowPopup(!wished);
   };
 
   // 태블릿/모바일에서 카드를 누르면 상세 페이지로
@@ -42,12 +64,12 @@ function DepartureItem({ departures }) {
               <div className='depActions'>
                 <button
                   type="button"
-                  className={`btn_wish ${isWished ? 'active' : ''}`}
-                  aria-pressed={isWished} //눌린상태인지 아닌지 전달
+                  className={`btn_wish ${isWished(item) ? 'active' : ''}`}
+                  aria-pressed={isWished(item)} //눌린상태인지 아닌지 전달
                   onClick={(e) => {
                     e.preventDefault();    // 링크의 기본 동작(페이지 이동) 막기
                     e.stopPropagation();   // 클릭이 부모(링크, 카드)로 전달되는 것 막기
-                    handleWish();
+                    handleWish(item);
                   }}
                 >
                   <span className='wishTag'>찜하기</span>
@@ -59,10 +81,10 @@ function DepartureItem({ departures }) {
 
             <p className='price_bar'>1인 <strong>{item.price.toLocaleString()}</strong> 원~</p>
 
-            {showPopup && <WishPopup onClose={() => setShowPopup(false)} />}
           </li>
         ))}
       </ul>
+      {showPopup && <WishPopup onClose={() => setShowPopup(false)} />}
     </article>
   );
 

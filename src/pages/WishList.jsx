@@ -142,64 +142,72 @@ export default function Wishlist() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const initialWishlist = useMemo(() => {
-    const collected = [];
-
-    const stateSource = location.state?.wishlist || location.state?.wishItems || location.state;
-    if (Array.isArray(stateSource)) {
-      stateSource.forEach((entry, idx) => {
-        const norm = normalizeWishItem(entry, idx);
-        if (norm) collected.push(norm);
-      });
-    } else if (stateSource && typeof stateSource === "object") {
-      const norm = normalizeWishItem(stateSource, 0);
-      if (norm) collected.push(norm);
-    }
-
-    try {
-      const storageKeys = [
-        "wishlist",
-        "wishList",
-        "myWishlist",
-        "likedProducts",
-        "favorites",
-        "jjimList",
-      ];
-
-      for (const key of storageKeys) {
-        const rawStr = localStorage.getItem(key);
-        if (!rawStr) continue;
-        const parsed = JSON.parse(rawStr);
-
-        if (Array.isArray(parsed)) {
-          parsed.forEach((entry, idx) => {
-            const norm = normalizeWishItem(entry, idx);
-            if (norm) collected.push(norm);
-          });
-        } else if (parsed && typeof parsed === "object") {
-          const norm = normalizeWishItem(parsed, 0);
-          if (norm) collected.push(norm);
-        }
-      }
-    } catch (err) {
-      // localStorage 파싱 실패 시 무시
-    }
-
-    const deduped = [];
-    collected.forEach((item) => {
-      if (!deduped.some((existing) => existing.id === item.id && existing.title === item.title)) {
-        deduped.push(item);
-      }
-    });
-
-    return deduped.length > 0 ? deduped : DEFAULT_WISHLIST;
-  }, [location.state]);
-
-  const [wishlist, setWishlist] = useState(initialWishlist);
+    const [wishlist, setWishlist] = useState(
+    () => JSON.parse(localStorage.getItem("wishlist")) || []
+  );
   const [selectedCategory, setSelectedCategory] = useState("ALL");
   const [compareIds, setCompareIds] = useState(() =>
-    initialWishlist.slice(0, 2).map((item) => item.id)
+    wishlist.slice(0, 2).map((item) => item.id)
   );
+
+  // const initialWishlist = useMemo(() => {
+  //   const collected = [];
+
+  //   const stateSource = location.state?.wishlist || location.state?.wishItems || location.state;
+  //   if (Array.isArray(stateSource)) {
+  //     stateSource.forEach((entry, idx) => {
+  //       const norm = normalizeWishItem(entry, idx);
+  //       if (norm) collected.push(norm);
+  //     });
+  //   } else if (stateSource && typeof stateSource === "object") {
+  //     const norm = normalizeWishItem(stateSource, 0);
+  //     if (norm) collected.push(norm);
+  //   }
+
+  //   try {
+  //     const storageKeys = [
+  //       "wishlist",
+  //       "wishList",
+  //       "myWishlist",
+  //       "likedProducts",
+  //       "favorites",
+  //       "jjimList",
+  //     ];
+
+  //     for (const key of storageKeys) {
+  //       const rawStr = localStorage.getItem(key);
+  //       if (!rawStr) continue;
+  //       const parsed = JSON.parse(rawStr);
+
+  //       if (Array.isArray(parsed)) {
+  //         parsed.forEach((entry, idx) => {
+  //           const norm = normalizeWishItem(entry, idx);
+  //           if (norm) collected.push(norm);
+  //         });
+  //       } else if (parsed && typeof parsed === "object") {
+  //         const norm = normalizeWishItem(parsed, 0);
+  //         if (norm) collected.push(norm);
+  //       }
+  //     }
+  //   } catch (err) {
+  //     // localStorage 파싱 실패 시 무시
+  //   }
+
+  //   const deduped = [];
+  //   collected.forEach((item) => {
+  //     if (!deduped.some((existing) => existing.id === item.id && existing.title === item.title)) {
+  //       deduped.push(item);
+  //     }
+  //   });
+
+  //   return deduped.length > 0 ? deduped : DEFAULT_WISHLIST;
+  // }, [location.state]);
+
+  // const [wishlist, setWishlist] = useState(initialWishlist);
+  // const [selectedCategory, setSelectedCategory] = useState("ALL");
+  // const [compareIds, setCompareIds] = useState(() =>
+  //   initialWishlist.slice(0, 2).map((item) => item.id)
+  // );
 
   const syncStorage = (nextList) => {
     try {

@@ -59,7 +59,7 @@ function PackageItem({ item }) {
               <FontAwesomeIcon icon={faXmark} />
             </button>
           </div>
-          <DeparturePage departures={item.departures} />
+          <DeparturePage departures={item.departures} pkg={item} />
         </div>
       )}
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter , Routes, Route } from 'react-router';
+import { BrowserRouter, Routes, Route } from 'react-router';
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import './layout/css/Reset.css'; //초기화
 import './layout/css/App.css'; //공통
@@ -16,13 +16,14 @@ import Main from './pages/Main';
 import Join from './pages/Join';
 import TermsAgreement from './pages/TermsAgreement';
 import Login from './pages/Login';
-import International from './pages/International/International';
-import ProductList from './pages/ProductList'; 
+import International from './pages/International';
+import ProductList from './pages/ProductList';
 import BookingList from './pages/BookingList';
 import Mypage from './pages/Mypage';
 import MemberInfo from './pages/MemberInfo';
 import BookingDone from './pages/BookingDone';
 import WishList from './pages/WishList';
+import ProductDetail from './pages/ProductDetail';
 
 
 
@@ -36,12 +37,13 @@ function App() {
           <Route path="/" element={<Main />} />
           <Route path="/international" element={<International />} />
           <Route path="/products/:city" element={<ProductList />} />
+          <Route path="/product/:productId" element={<ProductDetail />} />
           <Route path="/mypage" element={<BookingList />}>
-            <Route path='bookinglist' element={<BookingList />}/>
+            <Route path='bookinglist' element={<BookingList />} />
             <Route path='wishlist' element={<WishList />} />
           </Route>
-          <Route path="/bookinglist" element={<BookingList/>} />
-          <Route path="/bookingdone" element={<BookingDone/>} />
+          <Route path="/bookinglist" element={<BookingList />} />
+          <Route path="/bookingdone" element={<BookingDone />} />
           <Route path="/login" element={<Login />} />
           <Route path="/join" element={<Join />} />
           <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
@@ -49,8 +51,8 @@ function App() {
           <Route path="*" element={<Main />} />
           <Route path="/bookingdone" element={<BookingDone />} />
           <Route path="/wishlist" element={<WishList />} />
-            {/* 추후 비교하기 페이지 완성 시 연결 */}
-            {/* <Route path="/compare" element={<ComparePage />} /> */}
+          {/* 추후 비교하기 페이지 완성 시 연결 */}
+          {/* <Route path="/compare" element={<ComparePage />} /> */}
         </Routes>
         <Footer />
       </BrowserRouter>
