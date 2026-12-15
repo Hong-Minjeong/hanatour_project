@@ -11,6 +11,8 @@
 # production
 /build
 *.map
+node_modules/
+.env
 
 # misc
 .DS_Store
