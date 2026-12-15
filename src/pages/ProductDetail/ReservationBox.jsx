@@ -1,12 +1,10 @@
-import React from 'react'
-
-// 오른쪽: 인원선택, 총 금액, 찜, 예약하기, 혜택
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import WishPopup from '../../components/WishPopup';
 
+// 오른쪽: 인원선택, 총 금액, 찜, 예약하기, 혜택
 function ReservationBox({ product, pkg }) {
   const navigate = useNavigate();
 
@@ -24,7 +22,8 @@ function ReservationBox({ product, pkg }) {
 
   // 총 금액 = (가격 × 인원)을 모두 더하기
   const total = peopleList.reduce(
-    (sum, p) => sum + (p.price || 0) * count[p.key], 0
+    (sum, p) => sum + (p.price || 0) * count[p.key],
+    0
   );
 
   const changeCount = (key, step) => {
@@ -41,19 +40,66 @@ function ReservationBox({ product, pkg }) {
 
     const next = wished
       ? saved.filter((v) => v.id !== wishId)
-      : [...saved, {
-        id: wishId,
-        title: product.title,
-        price: product.price,
-        image: `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`,
-        travelDate: product.schedule.split(' → ')[0],
-        category: 'PACKAGE',
-        badge: '해외',
-      }];
+      : [
+          ...saved,
+          {
+            id: wishId,
+            title: product.title,
+            price: product.price,
+            image: `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`,
+            travelDate: product.schedule.split(' → ')[0],
+            category: 'PACKAGE',
+            badge: '해외',
+          },
+        ];
 
     localStorage.setItem('wishlist', JSON.stringify(next));
     setWishList(next);
     setShowPopup(!wished);
+  };
+
+  const handleReserve = () => {
+    const peopleParts = [
+      count.adult > 0 ? `성인 ${count.adult}명` : null,
+      count.child > 0 ? `아동 ${count.child}명` : null,
+      count.infant > 0 ? `유아 ${count.infant}명` : null,
+    ].filter(Boolean);
+
+    const thumbSrc = `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`;
+    const bookingId = `BK-${Date.now()}`;
+    const reservationNum = `${String(Date.now()).slice(-11)}`;
+
+    const newBooking = {
+      id: bookingId,
+      productId: product.id || pkg.id || '1001',
+      title: product.title || pkg.title,
+      badge: product.badge || pkg.badge || '해외',
+      image: thumbSrc,
+      thumbnail: thumbSrc,
+      period: product.schedule || pkg.period || '',
+      duration: product.duration || pkg.duration || '',
+      route: peopleParts.length > 0 ? peopleParts.join(' · ') : '성인 1명',
+      routeAndPeople: peopleParts.length > 0 ? peopleParts.join(' ') : '성인 1명',
+      bookingNumber: reservationNum,
+      reservationNumber: reservationNum,
+      isOpen: true,
+      itinerary: Array.isArray(pkg?.itinerary) ? pkg.itinerary : undefined,
+      productPrice: total,
+      discountPrice: 0,
+      totalPrice: total,
+      paymentMethod: '신용카드',
+      mileage: '0',
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('bookings')) || [];
+      const nextList = Array.isArray(saved) ? [newBooking, ...saved] : [newBooking];
+      localStorage.setItem('bookings', JSON.stringify(nextList));
+    } catch (e) {
+      // 저장소 접근 실패 시 무시
+    }
+
+    navigate('/bookingdone', { state: { booking: newBooking } });
   };
 
   return (
@@ -112,13 +158,11 @@ function ReservationBox({ product, pkg }) {
           >
             <FontAwesomeIcon icon={faHeart} />
           </button>
-          <button type="button" className="btn_reserve" onClick={() => navigate('/bookingdone')}>
+          <button type="button" className="btn_reserve" onClick={handleReserve}>
             예약하기
           </button>
         </div>
-
       </div>
-
 
       <div className="benefit">
         <h4><FontAwesomeIcon icon={faCircleCheck} /> 혜택</h4>

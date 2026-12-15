@@ -4,7 +4,7 @@ import "./css/BookingList.scss";
 
 const SIDEBAR_MENUS = [
   { key: "bookings", label: "예약내역", active: true },
-  { key: "cart", label: "찜", path :"/wishlist" },
+  { key: "cart", label: "찜", path: "/wishlist" },
   { key: "mileage", label: "마일리지" },
   { key: "voucher", label: "상품권" },
   { key: "giftcard", label: "기프트카드" },
@@ -18,52 +18,22 @@ const SIDEBAR_MENUS = [
   { key: "profile", label: "개인정보" },
 ];
 
-const DEFAULT_BOOKINGS = [
-  {
-    id: "BK-20261201-01",
-    title:
-      "[출발확정] 오사카/교토/고베 3일 #일본야타이(포장마차)즐기기 #교토산책 #낭만항구고베 #오사카시내호텔숙박",
-    badge: "해외",
-    image:
-      "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=600&q=80",
-    period: "2026.12.01(화) ~ 2026.12.03(목) · 2박 3일",
-    route: "인천 출발 · 오사카 도착 · 성인 1명",
-    bookingNumber: "000-0000-00000",
-    isOpen: true,
-    itinerary: [
-      { day: "1일차", date: "2026.12.01(화)", desc: "인천 → 오사카" },
-      { day: "2일차", date: "2026.12.02(수)", desc: "오사카 여행" },
-      { day: "3일차", date: "2026.12.03(목)", desc: "오사카 → 인천" },
-    ],
-    productPrice: 799900,
-    discountPrice: 0,
-    totalPrice: 799900,
-    paymentMethod: "신용카드",
-    mileage: "500",
-  },
-  {
-    id: "BK-20261201-02",
-    title:
-      "[출발확정] 오사카/교토/고베 3일 #일본야타이(포장마차)즐기기 #교토산책 #낭만항구고베 #오사카시내호텔숙박",
-    badge: "해외",
-    image:
-      "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=600&q=80",
-    period: "2026.12.01(화) ~ 2026.12.03(목) · 2박 3일",
-    route: "인천 출발 · 오사카 도착 · 성인 1명",
-    bookingNumber: "000-0000-00000",
-    isOpen: false,
-    itinerary: [
-      { day: "1일차", date: "2026.12.01(화)", desc: "인천 → 오사카" },
-      { day: "2일차", date: "2026.12.02(수)", desc: "오사카 여행" },
-      { day: "3일차", date: "2026.12.03(목)", desc: "오사카 → 인천" },
-    ],
-    productPrice: 799900,
-    discountPrice: 0,
-    totalPrice: 799900,
-    paymentMethod: "신용카드",
-    mileage: "500",
-  },
+const STORAGE_KEYS = [
+  "bookings",
+  "myBookings",
+  "bookingList",
+  "latestBooking",
+  "bookingDoneData",
 ];
+
+function resolvePublicImage(src) {
+  const fallback = `${process.env.PUBLIC_URL}/images/productlist/osaka.jpg`;
+  if (!src) return fallback;
+  if (/^https?:\/\//i.test(src)) return src;
+  if (src.startsWith(process.env.PUBLIC_URL)) return src;
+  const cleaned = src.replace(/^\/+/, "");
+  return `${process.env.PUBLIC_URL}/${cleaned}`;
+}
 
 function CalendarIcon({ className = "" }) {
   return (
@@ -149,49 +119,66 @@ function normalizeUserBooking(raw) {
   if (!raw || typeof raw !== "object") return null;
 
   const item = raw.booking || raw.product || raw.selectedProduct || raw;
-  const title =
-    item.title ||
-    item.productName ||
-    item.name ||
-    "[출발확정] 선택한 여행 상품 예약내역";
+  const title = item.title || item.productName || item.name;
+  if (!title) return null;
 
   const price = toNumber(
     item.totalPrice ?? item.price ?? item.productPrice ?? item.amount,
-    799900
+    0
   );
   const discount = toNumber(item.discountPrice ?? item.discount, 0);
   const finalPrice = Math.max(price - discount, 0);
+  const bookingId = item.id || item.bookingNumber || `BK-${title}`;
 
   return {
-    id: item.bookingNumber || item.id || `BK-${Date.now()}`,
+    id: bookingId,
+    productId: item.productId || item.goodsId || item.itemId || "1001",
     title,
     badge: item.badge || item.category || "해외",
-    image:
-      item.image ||
-      item.img ||
-      item.thumbnail ||
-      "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=600&q=80",
-    period:
-      item.period ||
-      item.dateRange ||
-      "2026.12.01(화) ~ 2026.12.03(목) · 2박 3일",
-    route: item.route || item.people || "인천 출발 · 성인 1명",
-    bookingNumber: item.bookingNumber || "2026-1209-0001",
+    image: resolvePublicImage(item.image || item.img || item.thumbnail),
+    period: item.period || item.dateRange || "",
+    route: item.route || item.routeAndPeople || item.people || "성인 1명",
+    bookingNumber: item.bookingNumber || item.reservationNumber || "000-0000-00000",
     isOpen: true,
     itinerary:
       Array.isArray(item.itinerary) && item.itinerary.length > 0
         ? item.itinerary
         : [
-            { day: "1일차", date: "2026.12.01(화)", desc: "출발지 → 도착지 이동" },
-            { day: "2일차", date: "2026.12.02(수)", desc: "현지 자유 및 핵심 투어" },
-            { day: "3일차", date: "2026.12.03(목)", desc: "도착지 → 출발지 귀국" },
+            { day: "1일차", date: item.period || "", desc: "출발 및 이동" },
+            { day: "2일차", date: "", desc: "현지 일정" },
+            { day: "3일차", date: "", desc: "귀국 이동" },
           ],
     productPrice: price,
     discountPrice: discount,
     totalPrice: finalPrice,
     paymentMethod: item.paymentMethod || "신용카드",
-    mileage: item.mileage || "500",
+    mileage: item.mileage || "0",
   };
+}
+
+function removeBookingFromStorage(targetId) {
+  try {
+    for (const key of STORAGE_KEYS) {
+      const rawStr = localStorage.getItem(key);
+      if (!rawStr) continue;
+      const parsed = JSON.parse(rawStr);
+
+      if (Array.isArray(parsed)) {
+        const filtered = parsed.filter((entry) => {
+          const norm = normalizeUserBooking(entry);
+          return norm ? norm.id !== targetId : true;
+        });
+        localStorage.setItem(key, JSON.stringify(filtered));
+      } else if (parsed && typeof parsed === "object") {
+        const norm = normalizeUserBooking(parsed);
+        if (norm && norm.id === targetId) {
+          localStorage.removeItem(key);
+        }
+      }
+    }
+  } catch (e) {
+    // 무시
+  }
 }
 
 export default function BookingList() {
@@ -202,14 +189,7 @@ export default function BookingList() {
     const savedList = [];
 
     try {
-      const keys = [
-        "bookings",
-        "myBookings",
-        "bookingList",
-        "latestBooking",
-        "bookingDoneData",
-      ];
-      for (const key of keys) {
+      for (const key of STORAGE_KEYS) {
         const rawStr = localStorage.getItem(key);
         if (!rawStr) continue;
         const parsed = JSON.parse(rawStr);
@@ -224,18 +204,18 @@ export default function BookingList() {
         }
       }
     } catch (e) {
-      // 저장소 데이터 파싱 실패 시 무시
+      // 무시
     }
 
     const merged = [];
     if (stateBooking) merged.push(stateBooking);
     savedList.forEach((item) => {
-      if (!merged.some((m) => m.id === item.id && m.title === item.title)) {
+      if (!merged.some((m) => m.id === item.id)) {
         merged.push(item);
       }
     });
 
-    return merged.length > 0 ? [...merged, ...DEFAULT_BOOKINGS] : DEFAULT_BOOKINGS;
+    return merged;
   }, [location.state]);
 
   const [bookings, setBookings] = useState(initialBookings);
@@ -250,26 +230,27 @@ export default function BookingList() {
 
   const handleCancelBooking = (id) => {
     setBookings((prev) => prev.filter((item) => item.id !== id));
+    removeBookingFromStorage(id);
   };
 
   return (
     <div className="bookingListPage">
       <div className="bookingListInner">
-        {/* PC 왼쪽 마이페이지 사이드바 (모바일/태블릿 숨김) */}
         <aside className="mypageSidebar" aria-label="마이페이지 메뉴">
           <h2 className="mypageTitle">마이페이지</h2>
           <ul className="mypageMenuList">
             {SIDEBAR_MENUS.map((menu) => (
               <li
                 key={menu.key}
-                className={`mypageMenuItem ${menu.active ? "is-active" : ""}`}>
+                className={`mypageMenuItem ${menu.active ? "is-active" : ""}`}
+              >
                 {menu.path ? (
-                <Link to={menu.path}>{menu.label}</Link>
+                  <Link to={menu.path}>{menu.label}</Link>
                 ) : (
                   <a href={`#${menu.key}`} onClick={(e) => e.preventDefault()}>
                     {menu.label}
                   </a>
-)}
+                )}
               </li>
             ))}
           </ul>
@@ -283,7 +264,6 @@ export default function BookingList() {
           </div>
         </aside>
 
-        {/* 오른쪽 예약내역 메인 영역 */}
         <main className="bookingMainArea">
           <h1 className="bookingMainTitle">예약내역</h1>
           <p className="bookingCountText">
@@ -291,9 +271,13 @@ export default function BookingList() {
           </p>
           <div className="bookingHeaderLine" />
 
-          <div className="bookingCardList">
-            {bookings.map((item) => {
-              return (
+          {bookings.length === 0 ? (
+            <div className="bookingEmptyBox">
+              <p>예약한 여행 상품 내역이 없습니다.</p>
+            </div>
+          ) : (
+            <div className="bookingCardList">
+              {bookings.map((item) => (
                 <article
                   key={item.id}
                   className={`bookingCard ${item.isOpen ? "is-open" : "is-collapsed"}`}
@@ -315,10 +299,12 @@ export default function BookingList() {
                         )}
                       </div>
 
-                      <p className="bookingMetaLine">
-                        <CalendarIcon className="metaIcon" />
-                        <span>{item.period}</span>
-                      </p>
+                      {item.period && (
+                        <p className="bookingMetaLine">
+                          <CalendarIcon className="metaIcon" />
+                          <span>{item.period}</span>
+                        </p>
+                      )}
                       <p className="bookingMetaLine">
                         <RoutePinIcon className="metaIcon" />
                         <span>{item.route}</span>
@@ -354,7 +340,10 @@ export default function BookingList() {
                             <CalendarIcon className="sectionPurpleIcon" />
                             <h3>여행일정</h3>
                           </div>
-                          <Link to="/detail" className="productDetailBtn">
+                          <Link
+                            to={`/product/${item.productId || "1001"}`}
+                            className="productDetailBtn"
+                          >
                             상품 상세 보기
                           </Link>
                         </div>
@@ -434,9 +423,9 @@ export default function BookingList() {
                     </div>
                   )}
                 </article>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </main>
       </div>
     </div>

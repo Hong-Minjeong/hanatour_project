@@ -6,14 +6,21 @@ const DEFAULT_BOOKING = {
   title:
     "[출발확정] 오사카/교토/고베 3일 #일본야타이(포장마차)즐기기 #교토산책 #낭만항구고베 #오사카시내호텔숙박",
   badge: "해외",
-  thumbnail:
-    "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80",
+  thumbnail: `${process.env.PUBLIC_URL}/images/productlist/osaka.jpg`,
   period: "2026.12.01(화) ~ 2026.12.03(목)",
   duration: "2박 3일",
   routeAndPeople: "인천 출발 오사카 도착 성인 1명",
   reservationNumber: "000-0000-00000",
   totalPrice: 699900,
 };
+
+function resolvePublicImage(src, fallback) {
+  if (!src) return fallback;
+  if (/^https?:\/\//i.test(src)) return src;
+  if (src.startsWith(process.env.PUBLIC_URL)) return src;
+  const cleaned = src.replace(/^\/+/, "");
+  return `${process.env.PUBLIC_URL}/${cleaned}`;
+}
 
 function formatPrice(value) {
   if (typeof value === "number" && !Number.isNaN(value)) {
@@ -29,24 +36,50 @@ function formatPrice(value) {
   return "0원";
 }
 
+function getLatestStoredBooking() {
+  try {
+    const raw = localStorage.getItem("bookings");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed[0];
+    if (parsed && typeof parsed === "object") return parsed;
+  } catch (e) {
+    // 무시
+  }
+  return null;
+}
+
 export default function BookingDone() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const stored = getLatestStoredBooking() || {};
   const rawState = location.state?.booking || location.state || {};
-  const normalizedState = {
-    ...rawState,
-    totalPrice:
-      rawState.totalPrice !== undefined
-        ? rawState.totalPrice
-        : rawState.price !== undefined
-        ? rawState.price
-        : DEFAULT_BOOKING.totalPrice,
-  };
+  const source = Object.keys(rawState).length > 0 ? rawState : stored;
 
   const booking = {
     ...DEFAULT_BOOKING,
-    ...normalizedState,
+    ...source,
+    title: source.title || DEFAULT_BOOKING.title,
+    badge: source.badge ?? DEFAULT_BOOKING.badge,
+    thumbnail: resolvePublicImage(
+      source.thumbnail || source.image,
+      DEFAULT_BOOKING.thumbnail
+    ),
+    period: source.period || DEFAULT_BOOKING.period,
+    duration: source.duration || DEFAULT_BOOKING.duration,
+    routeAndPeople:
+      source.routeAndPeople || source.route || DEFAULT_BOOKING.routeAndPeople,
+    reservationNumber:
+      source.reservationNumber ||
+      source.bookingNumber ||
+      DEFAULT_BOOKING.reservationNumber,
+    totalPrice:
+      source.totalPrice !== undefined
+        ? source.totalPrice
+        : source.price !== undefined
+        ? source.price
+        : DEFAULT_BOOKING.totalPrice,
   };
 
   return (
@@ -104,7 +137,9 @@ export default function BookingDone() {
                   </span>
                   <div className="metaContent dateMeta">
                     <span className="dateRange">{booking.period}</span>
-                    <span className="stayDuration">{booking.duration}</span>
+                    {booking.duration && (
+                      <span className="stayDuration">{booking.duration}</span>
+                    )}
                   </div>
                 </li>
 

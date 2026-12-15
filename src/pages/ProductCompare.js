@@ -23,6 +23,7 @@ const FILTER_CATEGORIES = [
 const DEFAULT_COMPARE_PRODUCTS = [
   {
     id: "CMP-01",
+    productId: "1001",
     title:
       "[출발확정] 오사카/교토/고베 3일 #일본야타이(포장마차)즐기기 #교토산책 #낭만항구고베 #오사카시내호텔숙박",
     code: "JOP1312612017C9",
@@ -59,6 +60,7 @@ const DEFAULT_COMPARE_PRODUCTS = [
   },
   {
     id: "CMP-02",
+    productId: "1001",
     title:
       "[출발확정] 오사카/교토/나라 3일 #단풍특선 #쇼핑천국 오사카 #역사와문화 교토 #사슴동네 나라 #시내숙박",
     code: "JOP1312612017CL",
@@ -104,6 +106,7 @@ function normalizeCompareItem(raw, idx) {
     ...base,
     ...raw,
     id: raw.id || `CMP-${idx + 1}`,
+    productId: raw.productId || base.productId || "1001",
     title: raw.title || raw.name || base.title,
     code: raw.code || raw.productCode || base.code,
     price: Number.isNaN(rawPrice) ? base.price : rawPrice,
@@ -229,7 +232,10 @@ export default function ProductCompare() {
                     {item.price.toLocaleString()}원
                   </strong>
                 </div>
-                <Link to="/detail" className="compareDetailBtn">
+                <Link
+                  to={`/product/${item.productId || "1001"}`}
+                  className="compareDetailBtn"
+                >
                   상세일정보기
                 </Link>
               </article>
