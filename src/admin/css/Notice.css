@@ -1,0 +1,305 @@
+@charset "UTF-8";
+.adminPageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+.iconActionBtn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #222;
+  cursor: pointer;
+  padding: 4px;
+}
+.iconActionBtn:hover {
+  opacity: 0.65;
+}
+
+/* ==========================================
+   1. 공지사항 목록 (NoticeList)
+   ========================================== */
+.adminNoticeList {
+  background: #fff;
+  color: #222;
+}
+.adminNoticeList .adminBoardTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.adminNoticeList .adminBoardTable th,
+.adminNoticeList .adminBoardTable td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #d9d9d9;
+  vertical-align: middle;
+}
+.adminNoticeList .adminBoardTable th {
+  font-weight: 500;
+  color: #444;
+  border-top: 1px solid #e5e5e5;
+}
+.adminNoticeList .adminBoardTable tr.is-selected td {
+  background: #f8f9fa;
+}
+.adminNoticeList .adminBoardTable .colCheck {
+  width: 44px;
+  text-align: center;
+}
+.adminNoticeList .adminBoardTable .colCheck input[type=checkbox] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.adminNoticeList .adminBoardTable .colNo {
+  width: 64px;
+  text-align: center;
+  color: #333;
+}
+.adminNoticeList .adminBoardTable .colTitle {
+  text-align: left;
+  padding-left: 16px;
+}
+.adminNoticeList .adminBoardTable .noticeTitleLink {
+  color: #111;
+  text-decoration: none;
+}
+.adminNoticeList .adminBoardTable .noticeTitleLink:hover {
+  text-decoration: underline;
+}
+.adminNoticeList .adminBoardTable .colAuthor {
+  width: 110px;
+  text-align: center;
+  color: #333;
+}
+.adminNoticeList .adminBoardTable .colViews {
+  width: 70px;
+  text-align: center;
+  color: #333;
+}
+.adminNoticeList .adminBoardTable .colDate {
+  width: 90px;
+  text-align: center;
+  color: #333;
+}
+.adminNoticeList .adminBoardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.adminNoticeList .adminPagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.adminNoticeList .adminPagination .pageNumBtn,
+.adminNoticeList .adminPagination .pageNextBtn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+.adminNoticeList .adminPagination .pageNumBtn.is-active,
+.adminNoticeList .adminPagination .pageNextBtn.is-active {
+  background: #777;
+  border-color: #777;
+  color: #fff;
+  font-weight: 700;
+}
+.adminNoticeList .adminPagination .pageNumBtn:disabled,
+.adminNoticeList .adminPagination .pageNextBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.adminNoticeList .adminBoardActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ==========================================
+   2. 공지사항 상세페이지 (NoticeView)
+   ========================================== */
+.adminNoticeView {
+  background: #fff;
+  color: #222;
+}
+.adminNoticeView .backLinkBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+}
+.adminNoticeView .backLinkBtn:hover {
+  text-decoration: underline;
+}
+.adminNoticeView .noticeViewHeader {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #999;
+}
+.adminNoticeView .noticeViewHeader .noticeViewTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 14px;
+}
+.adminNoticeView .noticeViewHeader .noticeViewMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.adminNoticeView .noticeViewHeader .noticeAuthorInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.adminNoticeView .noticeViewHeader .noticeAuthorInfo .authorAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #999;
+  color: #fff;
+  font-size: 14px;
+}
+.adminNoticeView .noticeViewHeader .noticeAuthorInfo .authorName {
+  font-weight: 600;
+  color: #222;
+}
+.adminNoticeView .noticeViewHeader .noticeAuthorInfo .noticeDateText {
+  color: #666;
+  font-size: 12px;
+}
+.adminNoticeView .noticeViewHeader .noticeViewActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.adminNoticeView .noticeViewBody {
+  min-height: 260px;
+  padding: 24px 4px;
+  border-bottom: 1px solid #999;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #222;
+}
+.adminNoticeView .noticeViewBody .noticeViewLink,
+.adminNoticeView .noticeViewBody .noticeViewFile {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* ==========================================
+   3. 글쓰기 / 글 수정하기 (NoticeForm)
+   ========================================== */
+.adminNoticeForm {
+  background: #fff;
+  color: #222;
+}
+.adminNoticeForm .noticeFormBox {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adminNoticeForm .noticeInputTitle,
+.adminNoticeForm .noticeTextareaContent,
+.adminNoticeForm .noticeAttachRow {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c7c7c7;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  color: #222;
+}
+.adminNoticeForm .noticeInputTitle {
+  height: 44px;
+  padding: 0 14px;
+}
+.adminNoticeForm .noticeTextareaContent {
+  padding: 14px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.adminNoticeForm .noticeAttachRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+}
+.adminNoticeForm .noticeAttachRow .attachIcon {
+  font-size: 16px;
+  color: #444;
+}
+.adminNoticeForm .noticeAttachRow .noticeInputLink {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #222;
+  background: transparent;
+}
+.adminNoticeForm .noticeAttachRow .fileSelectBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: #f5f5f5;
+  color: #222;
+  font-size: 12px;
+  cursor: pointer;
+}
+.adminNoticeForm .noticeAttachRow .fileSelectBtn:hover {
+  background: #ebebeb;
+}
+.adminNoticeForm .noticeAttachRow .fileNameText {
+  font-size: 13px;
+  color: #555;
+}
+.adminNoticeForm .noticeFormButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+.adminNoticeForm .noticeFormButtons .btnCancel,
+.adminNoticeForm .noticeFormButtons .btnSubmit {
+  min-width: 84px;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.adminNoticeForm .noticeFormButtons .btnCancel {
+  background: #e0e0e0;
+  color: #333;
+}
+.adminNoticeForm .noticeFormButtons .btnSubmit {
+  background: #8c8c8c;
+  color: #fff;
+}
+.adminNoticeForm .noticeFormButtons .btnSubmit:hover {
+  background: #757575;
+}/*# sourceMappingURL=Notice.css.map */

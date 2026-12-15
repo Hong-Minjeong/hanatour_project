@@ -1,0 +1,351 @@
+@charset "utf-8";
+
+.adminPageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+.iconActionBtn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #222;
+  cursor: pointer;
+  padding: 4px;
+
+  &:hover {
+    opacity: 0.65;
+  }
+}
+
+/* ==========================================
+   1. 공지사항 목록 (NoticeList)
+   ========================================== */
+.adminNoticeList {
+  background: #fff;
+  color: #222;
+
+  .adminBoardTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    th,
+    td {
+      padding: 15px 12px;
+      border-bottom: 1px solid #d9d9d9;
+      vertical-align: middle;
+    }
+
+    th {
+      font-weight: 500;
+      color: #444;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    tr.is-selected td {
+      background: #f8f9fa;
+    }
+
+    .colCheck {
+      width: 44px;
+      text-align: center;
+
+      input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+      }
+    }
+
+    .colNo {
+      width: 64px;
+      text-align: center;
+      color: #333;
+    }
+
+    .colTitle {
+      text-align: left;
+      padding-left: 16px;
+    }
+
+    .noticeTitleLink {
+      color: #111;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .colAuthor {
+      width: 110px;
+      text-align: center;
+      color: #333;
+    }
+
+    .colViews {
+      width: 70px;
+      text-align: center;
+      color: #333;
+    }
+
+    .colDate {
+      width: 90px;
+      text-align: center;
+      color: #333;
+    }
+  }
+
+  .adminBoardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  .adminPagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .pageNumBtn,
+    .pageNextBtn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #d9d9d9;
+      background: #fff;
+      color: #333;
+      font-size: 13px;
+      cursor: pointer;
+
+      &.is-active {
+        background: #777;
+        border-color: #777;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    }
+  }
+
+  .adminBoardActions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+/* ==========================================
+   2. 공지사항 상세페이지 (NoticeView)
+   ========================================== */
+.adminNoticeView {
+  background: #fff;
+  color: #222;
+
+  .backLinkBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .noticeViewHeader {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #999;
+
+    .noticeViewTitle {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 14px;
+    }
+
+    .noticeViewMetaRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .noticeAuthorInfo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+
+      .authorAvatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #999;
+        color: #fff;
+        font-size: 14px;
+      }
+
+      .authorName {
+        font-weight: 600;
+        color: #222;
+      }
+
+      .noticeDateText {
+        color: #666;
+        font-size: 12px;
+      }
+    }
+
+    .noticeViewActions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+  }
+
+  .noticeViewBody {
+    min-height: 260px;
+    padding: 24px 4px;
+    border-bottom: 1px solid #999;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #222;
+
+    .noticeViewLink,
+    .noticeViewFile {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #555;
+    }
+  }
+}
+
+/* ==========================================
+   3. 글쓰기 / 글 수정하기 (NoticeForm)
+   ========================================== */
+.adminNoticeForm {
+  background: #fff;
+  color: #222;
+
+  .noticeFormBox {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .noticeInputTitle,
+  .noticeTextareaContent,
+  .noticeAttachRow {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 14px;
+    color: #222;
+  }
+
+  .noticeInputTitle {
+    height: 44px;
+    padding: 0 14px;
+  }
+
+  .noticeTextareaContent {
+    padding: 14px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .noticeAttachRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 14px;
+
+    .attachIcon {
+      font-size: 16px;
+      color: #444;
+    }
+
+    .noticeInputLink {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #222;
+      background: transparent;
+    }
+
+    .fileSelectBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border: 1px solid #999;
+      border-radius: 3px;
+      background: #f5f5f5;
+      color: #222;
+      font-size: 12px;
+      cursor: pointer;
+
+      &:hover {
+        background: #ebebeb;
+      }
+    }
+
+    .fileNameText {
+      font-size: 13px;
+      color: #555;
+    }
+  }
+
+  .noticeFormButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+
+    .btnCancel,
+    .btnSubmit {
+      min-width: 84px;
+      height: 36px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btnCancel {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btnSubmit {
+      background: #8c8c8c;
+      color: #fff;
+
+      &:hover {
+        background: #757575;
+      }
+    }
+  }
+}
