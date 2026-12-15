@@ -1,0 +1,101 @@
+import React, { useState, useRef, useEffect } from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Pagination, Navigation } from 'swiper/modules'
+import { Link } from 'react-router'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
+import Carddesign2 from './Carddesign2'
+import MainData from '../data/main.json'
+
+function Abroad() {
+  //네비게이션 swiper 바깥 태그로 연결하기 위한 Ref
+  const prevAbroad = useRef(null);
+  const nextAbroad = useRef(null);
+
+  //Swiper의 instance를 저장할 변수
+  const [swiperInstance, setSwiperInstance] = useState(null);
+
+  //swiperInstance가 준비된 뒤 버튼과 Swiper를 연결하는 작업
+    useEffect(() => {
+      // Swiper 본체나 좌/우 버튼 중 하나라도 아직 없으면 아무것도 안 하고 멈춤
+      if (!swiperInstance || !prevAbroad.current || !nextAbroad.current) return;
+  
+      // Swiper 내비게이션 대상에 실제 버튼 DOM 연결
+      swiperInstance.params.navigation.prevEl = prevAbroad.current;
+      swiperInstance.params.navigation.nextEl = nextAbroad.current;
+  
+      // 기존에 잘못 초기화되었을 수 있는 내비게이션을 다시 세팅
+      swiperInstance.navigation.destroy();
+      swiperInstance.navigation.init();
+      swiperInstance.navigation.update();
+    }, [swiperInstance]); // swiperInstance 값이 바뀔 때마다 위 코드 실행
+
+  //테마여행 데이터 배열객체 변수
+  const abTheme = [
+    { category:2, title1:'해외여행?', title2:'내맘대로!', image:'/images/main/abroadThemeImg1.jpg', alt:'해외여행 테마이미지1'},
+    { category:2, title1:'가성비는?', title2:'엔저여행!', image:'/images/main/abroadThemeImg2.jpg', alt:'해외여행 테마이미지2'}   
+  ]
+
+  //현재 테마 인덱스 관리를 위한 상태변수
+  const [active, setActive] = useState(0)
+  const currentTheme = abTheme[active]
+
+  return (
+    <section className="abroadSection">
+      <Swiper
+        modules={[Pagination, Navigation]}
+        spaceBetween={10}
+        slidesPerView={1}
+        navigation={{
+          prevEl: prevAbroad.current,
+          nextEl: nextAbroad.current,
+        }}
+        onSwiper={setSwiperInstance}
+        onSlideChange={(swiper) => {
+          setActive(swiper.realIndex)
+        }}
+        pagination={{clickable:true}}
+        className="abroadWrap"
+      >
+        {abTheme.map((theme, index) => {
+          const themeItems = MainData
+            .filter((item) => item.category === theme.category)
+            .slice(index * 3, (index + 1) * 3)
+          return (
+            <SwiperSlide key={index}>
+              <div className="abroadInner">
+                <h2 className="abroadTitle">
+                  {theme.title1}
+                  <br/>
+                  {theme.title2}
+                </h2>
+                <Link to='/international'>
+                  <img 
+                    src={`${process.env.PUBLIC_URL}${theme.image}`} 
+                    alt={theme.alt}
+                  />
+                </Link>
+                <ul className="abroadContentList">
+                  {themeItems.map(item=>(
+                    <li key={item.id} className="abroadContent">
+                      <Carddesign2 item={item}/>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SwiperSlide>
+          )
+        })}
+      </Swiper>
+      <button ref={prevAbroad} className="abroadButtonPrev">
+        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 왼쪽 이동 버튼" />
+      </button>
+      <button ref={nextAbroad} className="abroadButtonNext">
+        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 오른쪽 이동 버튼" />
+      </button>
+    </section>
+  )
+}
+
+export default Abroad

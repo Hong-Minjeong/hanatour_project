@@ -1,0 +1,1803 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.heroSection {
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 20;
+}
+.heroSection .heroSlide {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+}
+.heroSection .heroSlide .heroSwiper {
+  width: 100%;
+  height: 100%;
+}
+.heroSection .heroSlide .heroSwiper .heroSlideLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.heroSection .heroSlide .heroSwiper img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.heroSection .heroSlide .heroSlideArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+  height: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 2;
+  pointer-events: none;
+}
+.heroSection .heroSlide .heroSlideText {
+  pointer-events: auto;
+  position: absolute;
+  top: 20%;
+  left: 20px;
+  width: 450px;
+  height: 250px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner {
+  width: 100%;
+  padding: 40px 20px 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner > h2 {
+  font-size: 30px;
+  word-break: keep-all;
+  line-height: 34px;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner > p {
+  margin-top: 13px;
+  word-break: keep-all;
+  font-size: 16px;
+  line-height: 20px;
+}
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner > h2,
+.heroSection .heroSlide .heroSlideText .heroSlideTextInner > p {
+  white-space: pre-line;
+}
+.heroSection .heroSlide .heroSlideText .pagenation {
+  margin: 20px 20px;
+  width: 116px;
+  padding: 5px 0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  border: 1px solid #ffffff;
+  border-radius: 50px;
+}
+.heroSection .heroSlide .heroSlideText .pagenation button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.heroSection .heroSlide .heroSlideText .pagenation button svg {
+  color: #ffffff;
+}
+.heroSection .clickInputForm {
+  z-index: 3;
+  position: absolute;
+  width: 96%;
+  box-sizing: border-box;
+  max-width: 1200px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+.heroSection .clickInputForm .clickInfoList {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+}
+.heroSection .clickInputForm .clickInfoList > .where,
+.heroSection .clickInputForm .clickInfoList > .start,
+.heroSection .clickInputForm .clickInfoList > .date {
+  min-width: 0;
+}
+.heroSection .clickInputForm .clickInfoList > .where {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  padding: 22px 50px 22px 20px;
+  margin: 0;
+  flex: 3;
+  cursor: pointer;
+}
+.heroSection .clickInputForm .clickInfoList > .where > span {
+  font-size: 18px;
+}
+.heroSection .clickInputForm .clickInfoList > .start {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  padding: 0;
+  margin: 0;
+  flex: 2;
+  cursor: pointer;
+}
+.heroSection .clickInputForm .clickInfoList > .start > span {
+  font-size: 18px;
+}
+.heroSection .clickInputForm .clickInfoList > .start {
+  width: 100%;
+}
+.heroSection .clickInputForm .clickInfoList > .start .dropdownBtn {
+  padding: 22px 50px 22px 20px;
+  font-size: 18px;
+  white-space: nowrap;
+  text-align: left;
+}
+.heroSection .clickInputForm .clickInfoList > .start.open {
+  border-bottom-color: transparent;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.heroSection .clickInputForm .clickInfoList > .date {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  padding: 22px 50px 22px 20px;
+  margin: 0;
+  flex: 4;
+  cursor: pointer;
+}
+.heroSection .clickInputForm .clickInfoList > .date > span {
+  font-size: 18px;
+}
+.heroSection .clickInputForm .clickInfoList > button {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  margin: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.ageTour {
+  padding: 2% 0 5%;
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.ageTour > h3 {
+  font-size: 26px;
+  font-weight: bold;
+}
+.ageTour > p {
+  padding-top: 10px;
+  font-size: 18px;
+}
+.ageTour .topTabBtn {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+.ageTour .topTabBtn li.nonactive > button {
+  border: 1px solid #5E2BB8;
+  background: #ffffff;
+  color: #5E2BB8;
+  border-radius: 50px;
+  padding: 7px 14px;
+  font-size: 22px;
+  line-height: 22px;
+  cursor: pointer;
+  font-size: 16px;
+  cursor: pointer;
+}
+.ageTour .topTabBtn li.active > button {
+  border: 1px solid #ffffff;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 7px 14px;
+  font-size: 22px;
+  line-height: 22px;
+  cursor: pointer;
+  font-size: 16px;
+  cursor: pointer;
+}
+.ageTour .ageList {
+  margin-top: 20px;
+  display: flex;
+  gap: 4%;
+  padding: 0 100px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.ageTour .ageList > li {
+  position: relative;
+  aspect-ratio: 1/1;
+  width: 20%;
+  cursor: pointer;
+}
+.ageTour .ageList > li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ageTour .ageList > li a .rank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+.ageTour .ageList > li a > .region {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: brightness(40%);
+}
+.ageTour .ageList > li a > p {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.regionTour {
+  width: 96%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  height: 496px;
+  position: relative;
+}
+.regionTour .regionTourImg {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 402px;
+  filter: brightness(60%);
+}
+.regionTour .regionTourImg img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+}
+.regionTour h3 {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0 20px 24px;
+  font-size: 26px;
+  color: #ffffff;
+}
+.regionTour .regionTourList {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-left: 24px;
+  padding: 20px 0;
+  list-style: none;
+}
+.regionTour .regionTourList button {
+  width: 150px;
+  border: none;
+  border-radius: 50px;
+  color: #ffffff;
+  background: #848484;
+  font-size: 18px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.regionTour .regionTourList button svg {
+  display: none;
+}
+.regionTour .regionTourList button.active {
+  background: rgb(0, 0, 0);
+}
+.regionTour .abroadContentList {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 280px;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background-color: #ffffff;
+  border-radius: 10px;
+  gap: 24px;
+  z-index: 10;
+}
+.regionTour .abroadContentList > li {
+  width: auto;
+  height: 439px;
+}
+.regionTour .abroadContentList > li .cardDesign img {
+  height: 70%;
+}
+
+.adBanner {
+  display: flex;
+  gap: 2%;
+  padding: 2% 0 5%;
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.adBanner a {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+}
+.adBanner img {
+  width: 100%;
+}
+
+.regionList {
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+.regionList .regionListTop {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 0;
+}
+.regionList .regionListTop > h3 {
+  font-size: 26px;
+  font-weight: 500;
+}
+.regionList .regionListTop > p {
+  font-size: 13px;
+}
+.regionList .regionListTop ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .heroSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+  }
+  .heroSection .heroSlide {
+    height: auto;
+    aspect-ratio: 2.15/1;
+    overflow: hidden;
+  }
+  .heroSection .heroSlide .heroSlideText {
+    width: 40%;
+    height: 100%;
+    border-radius: 0;
+    top: 0;
+    left: 13%;
+  }
+  .heroSection .heroSlide .heroSlideText .heroSlideTextInner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20%;
+    width: 100%;
+    padding: 20% 15% 18%;
+    box-sizing: border-box;
+    word-break: keep-all;
+  }
+  .heroSection .heroSlide .heroSlideText .heroSlideTextInner > h2 {
+    font-size: 1.875rem;
+    line-height: 2.5rem;
+    font-weight: 500;
+  }
+  .heroSection .heroSlide .heroSlideText .heroSlideTextInner > p {
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    font-weight: 300;
+  }
+  .heroSection .heroSlide .heroSlideText .pagenation {
+    position: absolute;
+    margin: 0;
+    right: -100%;
+    bottom: 5%;
+    width: 50px;
+    justify-content: center;
+  }
+  .heroSection .heroSlide .heroSlideText .pagenation button {
+    display: none;
+  }
+  .heroSection .clickInputForm {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .heroSection .clickInputForm .clickInfoList {
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+  .heroSection .clickInputForm .clickInfoList > .clickInfo {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .heroSection .clickInputForm .clickInfoList > .where,
+  .heroSection .clickInputForm .clickInfoList > .start,
+  .heroSection .clickInputForm .clickInfoList > .date {
+    margin: 0;
+    flex: none;
+    cursor: pointer;
+  }
+  .heroSection .clickInputForm .clickInfoList > .where > span,
+  .heroSection .clickInputForm .clickInfoList > .start > span,
+  .heroSection .clickInputForm .clickInfoList > .date > span {
+    font-size: 1rem;
+  }
+  .heroSection .clickInputForm .clickInfoList > button {
+    width: 100%;
+  }
+  .regionTour {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 50px auto 50px;
+    height: auto;
+    position: relative;
+  }
+  .regionTour .regionTourImg {
+    width: 100%;
+    height: 170px;
+    filter: brightness(60%);
+  }
+  .regionTour .regionTourImg img {
+    border-radius: 0px;
+  }
+  .regionTour h3 {
+    position: relative;
+    z-index: 1;
+    padding: 40px 0 20px 24px;
+    box-sizing: border-box;
+    font-size: 26px;
+    color: #ffffff;
+  }
+  .regionTour .regionTourList {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    margin-left: 24px;
+    padding: 20px 0;
+    list-style: none;
+  }
+  .regionTour .regionTourList button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 150px;
+    border: none;
+    border-radius: 50px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.3);
+    font-size: 18px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+  .regionTour .regionTourList button.active {
+    background: rgb(0, 0, 0);
+  }
+  .regionTour .abroadContentList {
+    position: static;
+    transform: none;
+    width: 96%;
+    margin: 16px auto 0;
+    gap: 24px;
+    border-radius: 0;
+  }
+  .regionTour .abroadContentList > li {
+    width: auto;
+    height: auto;
+  }
+  .regionTour .abroadContentList > li .cardDesign img {
+    height: 70%;
+  }
+  .ageTour {
+    width: 96%;
+  }
+  .ageTour .ageList {
+    padding: 0;
+    height: auto;
+  }
+  .ageTour .ageList > li {
+    width: 126px;
+  }
+  .ageTour .ageList > li a > .rank {
+    width: 40px;
+  }
+  .ageTour .ageList > li a > p {
+    font-size: 1rem;
+  }
+  .adBanner {
+    width: 96%;
+    margin: 2%;
+    padding: 2% 0;
+  }
+  .adBanner > img {
+    width: 49%;
+  }
+  .regionList {
+    width: 96%;
+    padding: 2% 0 5%;
+  }
+}
+@media screen and (max-width: 767px) {
+  .heroSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+  .heroSection .heroSlide {
+    height: auto;
+    aspect-ratio: 1.3/1;
+    overflow: hidden;
+  }
+  .heroSection .heroSlide .heroSlideText {
+    width: 55%;
+    height: 100%;
+    top: 0;
+    left: 5%;
+    gap: 0;
+    border-radius: 0;
+  }
+  .heroSection .heroSlide .heroSlideText .heroSlideTextInner {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 13% 13% 15%;
+    word-break: keep-all;
+  }
+  .heroSection .heroSlide .heroSlideText .heroSlideTextInner > h2 {
+    font-size: clamp(1rem, 2.46vw + 0.7rem, 1.875rem);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .heroSection .heroSlide .heroSlideText .heroSlideTextInner > p {
+    margin-top: 0;
+    font-size: clamp(0.875rem, 1.47vw + 0.54rem, 1.25rem);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+  .heroSection .heroSlide .heroSlideText .pagenation {
+    position: absolute;
+    margin: 0;
+    right: -55%;
+    bottom: 5%;
+    width: 50px;
+    justify-content: center;
+  }
+  .heroSection .heroSlide .heroSlideText .pagenation button {
+    display: none;
+  }
+  .heroSection .clickInputForm {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .heroSection .clickInputForm .clickInfoList {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+    padding: 20px 5%;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .heroSection .clickInputForm .clickInfoList > .clickInfo {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1.2rem;
+  }
+  .heroSection .clickInputForm .clickInfoList > .where,
+  .heroSection .clickInputForm .clickInfoList > .start,
+  .heroSection .clickInputForm .clickInfoList > .date {
+    margin: 0;
+    flex: none;
+    cursor: pointer;
+  }
+  .heroSection .clickInputForm .clickInfoList > .where > span,
+  .heroSection .clickInputForm .clickInfoList > .start > span,
+  .heroSection .clickInputForm .clickInfoList > .date > span {
+    font-size: 1rem;
+  }
+  .heroSection .clickInputForm .clickInfoList > button {
+    width: 100%;
+  }
+  .ageTour {
+    width: 96%;
+    margin-bottom: 20px;
+  }
+  .ageTour .ageList {
+    padding: 0 20px;
+    height: 140px;
+    gap: 16px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ageTour .ageList::-webkit-scrollbar {
+    display: none;
+  }
+  .ageTour .ageList > li {
+    flex: 0 0 126px;
+    width: 126px;
+    height: 126px;
+  }
+  .ageTour .ageList > li a > .rank {
+    width: 40px;
+  }
+  .ageTour .ageList > li a > p {
+    font-size: 1rem;
+  }
+  .regionTour {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 50px auto 50px;
+    height: auto;
+    position: relative;
+  }
+  .regionTour .regionTourImg {
+    width: 100%;
+    height: 140px;
+    filter: brightness(60%);
+  }
+  .regionTour .regionTourImg img {
+    border-radius: 0px;
+  }
+  .regionTour h3 {
+    position: relative;
+    z-index: 1;
+    padding: 30px 0 0 24px;
+    box-sizing: border-box;
+    font-size: 26px;
+    color: #ffffff;
+  }
+  .regionTour .regionTourList {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: 0;
+    padding: 20px 24px;
+    list-style: none;
+  }
+  .regionTour .regionTourList li {
+    flex: 0 0 auto;
+  }
+  .regionTour .regionTourList button {
+    width: auto;
+    gap: 8px;
+    font-size: 14px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .regionTour .abroadContentList {
+    position: static;
+    transform: none;
+    width: 80%;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-radius: 0;
+  }
+  .regionTour .abroadContentList > li {
+    width: auto;
+    height: auto;
+  }
+  .regionTour .abroadContentList > li .cardDesign {
+    justify-content: space-evenly;
+    height: auto;
+  }
+  .regionTour .abroadContentList > li .cardDesign img {
+    height: 70%;
+  }
+  .regionTour .abroadContentList > li .cardDesign .title {
+    font-size: 1rem;
+  }
+  .adBanner {
+    width: 96%;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .adBanner > img {
+    width: 100%;
+  }
+  .regionList {
+    width: 96%;
+    padding: 2% 0 5%;
+  }
+  .regionList .regionListTop ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+@media screen and (max-width: 402px) {
+  .ageTour .topTabBtn li.nonactive > button {
+    border: 1px solid #5E2BB8;
+    background: #ffffff;
+    color: #5E2BB8;
+    border-radius: 50px;
+    padding: 7px 7px;
+    font-size: 22px;
+    line-height: 22px;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+  .ageTour .topTabBtn li.active > button {
+    border: 1px solid #ffffff;
+    background: #5E2BB8;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 7px 7px;
+    font-size: 22px;
+    line-height: 22px;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+}
+.mainSlideSection {
+  position: relative;
+}
+.mainSlideSection a {
+  color: #ffffff;
+}
+.mainSlideSection > .mainSlide {
+  position: relative;
+}
+.mainSlideSection > .mainSlide .imgSlide {
+  z-index: 1;
+}
+.mainSlideSection > .mainSlide .imgSlide .imgSwiperSlide a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mainSlideSection > .mainSlide .imgSlide .imgSwiperSlide a img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 700px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.mainSlideSection > .mainSlide > .mainSlideText {
+  position: absolute;
+  width: 440px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  top: 0;
+  left: 16%;
+  z-index: 10;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .mainSlideTextInner {
+  position: relative;
+  top: 80px;
+  left: 5%;
+  width: 90%;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .mainSlideTextInner > h2 > a {
+  display: block;
+  line-height: 120%;
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  cursor: pointer;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .mainSlideTextInner > p > a {
+  display: block;
+  line-height: 120%;
+  font-size: 20px;
+  cursor: pointer;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .paginationButtonBox {
+  position: absolute;
+  bottom: 6%;
+  left: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 116px;
+  height: 36px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid #ffffff;
+  border-radius: 50px;
+  color: #ffffff;
+  z-index: 11;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .paginationButtonBox > .pagination {
+  position: static;
+  width: auto;
+  line-height: 36px;
+  font-size: 16px;
+  text-align: center;
+  color: #ffffff;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .paginationButtonBox > .swiper-button-prev,
+.mainSlideSection > .mainSlide > .mainSlideText .paginationButtonBox > .swiper-button-next {
+  position: static;
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  color: #ffffff;
+}
+.mainSlideSection > .mainSlide > .mainSlideText .paginationButtonBox > .swiper-button-prev::after,
+.mainSlideSection > .mainSlide > .mainSlideText .paginationButtonBox > .swiper-button-next::after {
+  font-size: 12px;
+  font-weight: normal;
+}
+.mainSlideSection > .dtInputForm {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #ffffff;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner {
+  width: 91.86%;
+  padding: 30px 4.07%;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 22px;
+  color: #333333;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio] {
+  display: none;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > label {
+  display: inline-block;
+  border: none;
+  border-bottom: 1px solid #848484;
+  box-sizing: border-box;
+  background: none;
+  padding: 4px 16px;
+  cursor: pointer;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner > .selectDtMenu > input[type=radio]:checked + label {
+  border-bottom: 2px solid #5E2BB8;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm {
+  z-index: 3;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1200px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 20px;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where,
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start,
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date {
+  min-width: 0;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  padding: 22px 50px 22px 20px;
+  margin: 0;
+  flex: 3;
+  cursor: pointer;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where > span {
+  font-size: 18px;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  padding: 0;
+  margin: 0;
+  flex: 2;
+  cursor: pointer;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start > span {
+  font-size: 18px;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start {
+  width: 100%;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start .dropdownBtn {
+  padding: 22px 50px 22px 20px;
+  font-size: 18px;
+  white-space: nowrap;
+  text-align: left;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start.open {
+  border-bottom-color: transparent;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date {
+  border: 1px solid #5E2BB8;
+  border-radius: 10px;
+  padding: 22px 60px 22px 20px;
+  margin: 16px 0 0 0;
+  line-height: 22px;
+  padding: 22px 50px 22px 20px;
+  margin: 0;
+  flex: 4;
+  cursor: pointer;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date > span {
+  font-size: 18px;
+}
+.mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > button {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  margin: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.timedealSection {
+  position: relative;
+  font-size: 26px;
+  padding: 60px 0;
+  background: #FFFADF;
+  width: 100%;
+}
+.timedealSection > .timedealInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+.timedealSection > .timedealInner > .timedealInnerBox {
+  width: 91.86%;
+  order: 2;
+  flex: 1;
+  min-width: 0;
+}
+.timedealSection > .timedealInner > .timedealInnerBox > .timedealTitle {
+  text-indent: 10px;
+  color: #333333;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+.timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList {
+  display: flex;
+  justify-content: space-between;
+  gap: 1%;
+  list-style: none;
+}
+.timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
+  width: 24% !important;
+}
+.timedealSection > .timedealInner > .timedealButtonPrev {
+  width: 4.07%;
+  order: 1;
+}
+.timedealSection > .timedealInner > .timedealButtonPrev > img {
+  width: 100%;
+  transform: rotate(-180deg);
+}
+.timedealSection > .timedealInner > .timedealButtonNext {
+  width: 4.07%;
+  order: 3;
+}
+.timedealSection > .timedealInner > .timedealButtonNext > img {
+  width: 100%;
+}
+
+.abroadSection {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+.abroadSection > .abroadButtonPrev {
+  width: 4.07%;
+  order: 1;
+}
+.abroadSection > .abroadButtonPrev > img {
+  width: 100%;
+  transform: rotate(-180deg);
+}
+.abroadSection > .abroadButtonNext {
+  width: 4.07%;
+  order: 3;
+}
+.abroadSection > .abroadButtonNext > img {
+  width: 100%;
+}
+
+.abroadWrap {
+  width: 91.86%;
+  min-width: 0;
+  padding: 60px 0;
+  position: relative;
+  order: 2;
+  flex: 1;
+  min-width: 0;
+}
+.abroadWrap .swiper-pagination {
+  bottom: 48px;
+}
+.abroadWrap .swiper-pagination .swiper-pagination-bullet {
+  background: #5E2BB8;
+  transition: 0.5s;
+}
+.abroadWrap .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  width: 26px !important;
+  border-radius: 10px;
+}
+.abroadWrap .abroadInner {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+.abroadWrap .abroadInner > h2 {
+  position: absolute;
+  top: 17%;
+  left: 4%;
+  width: 194px;
+  line-height: 50px;
+  font-size: 30px;
+  color: #ffffff;
+}
+.abroadWrap .abroadInner > a {
+  display: inline-block;
+  width: 33%;
+}
+.abroadWrap .abroadInner > a > img {
+  display: block;
+  width: 33%;
+  min-width: 350px;
+  border-radius: 10px;
+}
+.abroadWrap .abroadInner > .abroadContentList {
+  position: absolute;
+  top: 10%;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 74%;
+}
+.abroadWrap .abroadInner > .abroadContentList > li {
+  width: 32%;
+}
+.abroadWrap .abroadInner > .abroadContentList > li > img {
+  height: 324px;
+}
+
+.localSection {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+.localSection > .localButtonPrev {
+  width: 4.07%;
+  order: 1;
+}
+.localSection > .localButtonPrev > img {
+  width: 100%;
+  transform: rotate(-180deg);
+}
+.localSection > .localButtonNext {
+  width: 4.07%;
+  order: 3;
+}
+.localSection > .localButtonNext > img {
+  width: 100%;
+}
+
+.localWrap {
+  width: 91.86%;
+  min-width: 0;
+  padding: 60px 0;
+  position: relative;
+  order: 2;
+  flex: 1;
+  min-width: 0;
+}
+.localWrap .swiper-pagination {
+  bottom: 48px;
+}
+.localWrap .swiper-pagination .swiper-pagination-bullet {
+  background: #5E2BB8;
+  transition: 0.5s;
+}
+.localWrap .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  width: 26px !important;
+  border-radius: 10px;
+}
+.localWrap .localInner {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+.localWrap .localInner > h2 {
+  position: absolute;
+  top: 17%;
+  left: 4%;
+  width: 194px;
+  line-height: 50px;
+  font-size: 30px;
+  color: #ffffff;
+}
+.localWrap .localInner > a {
+  display: inline-block;
+  width: 33%;
+}
+.localWrap .localInner > a > img {
+  display: block;
+  width: 33%;
+  min-width: 350px;
+  border-radius: 10px;
+}
+.localWrap .localInner > .localContentList {
+  position: absolute;
+  top: 10%;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 74%;
+}
+.localWrap .localInner > .localContentList > li {
+  width: 32%;
+}
+.localWrap .localInner > .localContentList > li > img {
+  height: 324px;
+}
+
+.magazineSection {
+  width: 100%;
+  padding: 60px 0 80px 0;
+  background: #F9D7C8;
+}
+.magazineSection > .magazineInner {
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+}
+.magazineSection > .magazineInner > a {
+  display: inline-block;
+  width: 50%;
+}
+.magazineSection > .magazineInner > a > .magazineLeft {
+  position: relative;
+  width: 100%;
+}
+.magazineSection > .magazineInner > a > .magazineLeft > img:first-child {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+.magazineSection > .magazineInner > a > .magazineLeft > img:nth-child(2) {
+  position: absolute;
+  width: 40%;
+  top: 58%;
+  left: -10%;
+  z-index: 10;
+}
+.magazineSection > .magazineInner > a > .magazineLeft > p {
+  position: absolute;
+  bottom: 0;
+  font-size: 14px;
+  color: #ffffff;
+  width: 98%;
+  line-height: 30px;
+  background: #BF7665;
+  border-radius: 0 0 10px 10px;
+  padding-right: 2%;
+  text-align: right;
+}
+.magazineSection > .magazineInner > .magazineRight {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > h2 {
+  font-size: 30px;
+  font-weight: bold;
+  padding: 4% 0 2% 0;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:first-child {
+  display: inline-block;
+  position: relative;
+  font-size: 16px;
+  padding-bottom: 6px;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #333333;
+  border-radius: 100px;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:last-child {
+  font-size: 14px;
+  line-height: 120%;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign {
+  display: flex;
+  gap: 3%;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  border-radius: 10px;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText {
+  display: flex;
+  flex-direction: column;
+  gap: 14%;
+  justify-content: center;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > h3 {
+  font-weight: bold;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > p:nth-child(2) {
+  font-size: 14px;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child {
+  font-weight: bold;
+}
+.magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child > span {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.anhSection {
+  font-size: 26px;
+  padding: 60px 0;
+}
+.anhSection > .anhInner {
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.anhSection > .anhInner > .anhTitle {
+  color: #333333;
+  font-weight: bold;
+}
+.anhSection > .anhInner > .anhTabmenuList {
+  display: flex;
+  gap: 18px;
+}
+.anhSection > .anhInner > .anhTabmenuList > li {
+  border: 1px solid #5E2BB8;
+  background: #ffffff;
+  color: #5E2BB8;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  padding: 8px 30px;
+  margin: 40px 0 60px 0;
+  cursor: pointer;
+}
+.anhSection > .anhInner > .anhTabmenuList > .act {
+  border: 1px solid #5E2BB8;
+  background: #5E2BB8;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  padding: 8px 30px;
+  margin: 40px 0 60px 0;
+}
+.anhSection > .anhInner > .anhContentList {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+}
+.anhSection > .anhInner > .anhContentList > .anhContent {
+  width: 24%;
+}
+
+.tourTicketSection {
+  background: #D4F6FF;
+}
+.tourTicketSection > .tourTicketInner {
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 0;
+  display: flex;
+  justify-content: space-between;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketText > h2 {
+  font-size: 26px;
+  font-weight: bold;
+  padding-bottom: 10px;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketText > p {
+  font-size: 20px;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li {
+  border: 1px solid #5E2BB8;
+  background: #ffffff;
+  color: #5E2BB8;
+  border-radius: 50px;
+  padding: 22px 60px;
+  margin: 16px 0 0 0;
+  font-size: 22px;
+  line-height: 22px;
+  position: relative;
+  width: 50%;
+  height: 24px;
+  font-size: 20px;
+  font-weight: normal;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li > span {
+  position: absolute;
+  z-index: 11;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act {
+  color: #fff;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  border-radius: 50px;
+  display: block;
+  background: rgba(0, 0, 0, 0.4);
+  width: 100%;
+  height: 44px;
+  z-index: 10;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketContentList {
+  display: flex;
+  width: 70%;
+}
+.tourTicketSection > .tourTicketInner > .tourTicketContentList > .tourTicketContent {
+  width: 32%;
+}
+
+.eventSection {
+  padding: 60px 0;
+}
+.eventSection > .eventInner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 96%;
+  height: 380px;
+  margin: 0 auto;
+}
+.eventSection > .eventInner > .eventTitle {
+  width: 20%;
+  font-size: 36px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 40px;
+  align-content: center;
+  padding-left: 3%;
+}
+.eventSection > .eventInner > .eventTitle > span {
+  display: inline-block;
+  padding-bottom: 28px;
+}
+.eventSection > .eventInner > .eventLeftBox {
+  position: absolute;
+  background: #5E2BB8;
+  width: 30%;
+  height: 100%;
+  border-radius: 0 10px 10px 0;
+  z-index: -10;
+}
+.eventSection > .eventInner > .eventCarddesignList {
+  width: 80%;
+  display: flex;
+  align-self: center;
+  gap: 2%;
+}
+.eventSection > .eventInner > .eventCarddesignList > li {
+  display: inline-block;
+  width: 32%;
+}
+.eventSection > .eventInner > .eventCarddesignList > li a > img {
+  display: block;
+  width: 100%;
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1150px) {
+  .eventSection > .eventInner > .eventCarddesignList {
+    width: 76%;
+    justify-content: space-around;
+  }
+  .eventSection > .eventInner > .eventCarddesignList > li {
+    width: 46%;
+    max-height: 180px;
+  }
+  .eventSection > .eventInner > .eventCarddesignList > li:nth-child(n+3) {
+    display: none;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .mainSlideSection > .mainSlide {
+    position: relative;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText {
+    width: 40%;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner h2 a {
+    font-size: 30px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner > p > a {
+    font-size: 16px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox {
+    position: absolute;
+    bottom: 6%;
+    left: 10%;
+    display: block;
+    align-items: center;
+    text-align: center;
+    width: 60px;
+    height: 32px;
+    color: #ffffff;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox > .pagination {
+    line-height: 32px;
+    font-size: 14px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox > .swiper-button-prev,
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox > .swiper-button-next {
+    display: none;
+  }
+  .mainSlideSection > .mainSlide > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -o-object-fit: cover;
+       object-fit: cover;
+    aspect-ratio: inherit;
+  }
+  .mainSlideSection > .dtInputForm {
+    width: 100%;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner {
+    font-size: 16px;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .clickInfo {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1.2rem;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date {
+    margin: 0;
+    flex: none;
+    cursor: pointer;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where > span,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start > span,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date > span {
+    font-size: 1rem;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > button {
+    width: 100%;
+  }
+  .timedealSection {
+    position: relative;
+    font-size: 26px;
+    padding: 60px 0;
+    background: #FFFADF;
+    width: 100%;
+  }
+  .timedealSection > .timedealInner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox {
+    width: 91.86%;
+    order: 2;
+    flex: 1;
+    min-width: 0;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealTitle {
+    text-indent: 10px;
+    color: #333333;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList {
+    display: flex;
+    justify-content: space-between;
+    gap: 1%;
+    list-style: none;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
+    width: 24% !important;
+  }
+  .timedealSection > .timedealInner > .timedealButtonPrev {
+    width: 4.07%;
+    order: 1;
+  }
+  .timedealSection > .timedealInner > .timedealButtonPrev > img {
+    width: 100%;
+    transform: rotate(-180deg);
+  }
+  .timedealSection > .timedealInner > .timedealButtonNext {
+    width: 4.07%;
+    order: 3;
+  }
+  .timedealSection > .timedealInner > .timedealButtonNext > img {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .mainSlideSection > .mainSlide {
+    position: relative;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText {
+    width: 40%;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner {
+    top: 40px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner h2 a {
+    font-size: 24px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner > p > a {
+    font-size: 16px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox {
+    position: absolute;
+    bottom: 6%;
+    left: 10%;
+    display: block;
+    align-items: center;
+    text-align: center;
+    width: 60px;
+    height: 32px;
+    color: #ffffff;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox > .pagination {
+    line-height: 32px;
+    font-size: 14px;
+  }
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox > .swiper-button-prev,
+  .mainSlideSection > .mainSlide .mainSlideText .paginationButtonBox > .swiper-button-next {
+    display: none;
+  }
+  .mainSlideSection > .mainSlide > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -o-object-fit: cover;
+       object-fit: cover;
+    aspect-ratio: inherit;
+  }
+  .mainSlideSection > .dtInputForm {
+    width: 100%;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner {
+    font-size: 16px;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .clickInfo {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1.2rem;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date {
+    margin: 0;
+    flex: none;
+    cursor: pointer;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .where > span,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .start > span,
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > .date > span {
+    font-size: 1rem;
+  }
+  .mainSlideSection > .dtInputForm > .dtInputFormInner .clickInputForm .clickInfoList > button {
+    width: 100%;
+  }
+  .timedealSection {
+    position: relative;
+    font-size: 26px;
+    padding: 60px 0;
+    background: #FFFADF;
+    width: 100%;
+  }
+  .timedealSection > .timedealInner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox {
+    width: 91.86%;
+    order: 2;
+    flex: 1;
+    min-width: 0;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealTitle {
+    text-indent: 10px;
+    color: #333333;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList {
+    display: flex;
+    justify-content: space-between;
+    gap: 1%;
+    list-style: none;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
+    width: 24% !important;
+  }
+  .timedealSection > .timedealInner > .timedealButtonPrev {
+    width: 4.07%;
+    order: 1;
+  }
+  .timedealSection > .timedealInner > .timedealButtonPrev > img {
+    width: 100%;
+    transform: rotate(-180deg);
+  }
+  .timedealSection > .timedealInner > .timedealButtonNext {
+    width: 4.07%;
+    order: 3;
+  }
+  .timedealSection > .timedealInner > .timedealButtonNext > img {
+    width: 100%;
+  }
+}/*# sourceMappingURL=Main.css.map */
