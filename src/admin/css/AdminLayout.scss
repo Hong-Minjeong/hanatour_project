@@ -1,0 +1,46 @@
+$color: #ccc;
+
+.admin_wrap {
+  .admin_header {
+    width: 100%;
+    background-color: $color;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    box-sizing: border-box;
+    align-items: center;
+
+    h1 a,
+    button {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+  }
+
+  .admin_body {
+    display: grid;
+    grid-template-columns: 200px 1fr; // 왼쪽 200px 고정, 오른쪽은 나머지
+    min-height: calc(100vh - 42px);
+
+    .admin_nav {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 10px;
+      padding: 24px;
+      background-color: $color;
+
+      a{
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+
+    .admin_content {
+      min-width: 0;
+      padding: 24px;
+    }
+  }
+
+}

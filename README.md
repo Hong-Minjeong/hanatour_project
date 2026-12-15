@@ -20,11 +20,14 @@ src 폴더
 
 
 관리자 페이지
-- pages에 admin 폴더
+- src -> admin 폴더
 - 로그인시 : admin / 1234
 
 접속링크
 http://localhost:3000/admin
+
+첫 화면 (상품 리스트)
+http://localhost:3000/admin/products
 
 
 

@@ -1,0 +1,35 @@
+.admin_wrap .admin_header {
+  width: 100%;
+  background-color: #ccc;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  box-sizing: border-box;
+  align-items: center;
+}
+.admin_wrap .admin_header h1 a,
+.admin_wrap .admin_header button {
+  font-weight: bold;
+  font-size: 22px;
+}
+.admin_wrap .admin_body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: calc(100vh - 42px);
+}
+.admin_wrap .admin_body .admin_nav {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+  padding: 24px;
+  background-color: #ccc;
+}
+.admin_wrap .admin_body .admin_nav a {
+  font-size: 18px;
+  font-weight: 600;
+}
+.admin_wrap .admin_body .admin_content {
+  min-width: 0;
+  padding: 24px;
+}/*# sourceMappingURL=AdminLayout.css.map */
