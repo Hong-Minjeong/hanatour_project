@@ -1,0 +1,88 @@
+.adminLogin {
+  width: 1170px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 50px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+
+  h1 {
+    font-size: 68px;
+    line-height: 1.3;
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    margin-top: 50px;
+    padding: 70px 0; // 상하 여백 (시안의 큰 박스 느낌)
+    border: 1px solid #333;
+    border-radius: 30px; // 시안의 둥근 모서리
+
+    .loginFromWrap {
+      width: 50%; // 시안은 박스 폭의 약 63%, 필요하면 조정
+      margin: 0 auto;
+
+      p {
+        margin: 0;
+      }
+
+      #id_txt,
+      #pw_txt {
+        width: 100%;
+        height: 60px;
+        margin-bottom: 25px;
+        padding: 0 50px; // 글자가 테두리에 붙지 않게
+        box-sizing: border-box; // padding을 넣어도 100%를 넘지 않게
+        border: 1px solid #888;
+        border-radius: 6px;
+        font-size: 22px;
+
+        &::placeholder {
+          color: #888;
+        }
+      }
+
+      .auto_login {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 40px;
+        font-size: 22px;
+
+        input {
+          width: 24px;
+          height: 24px;
+          margin: 0;
+        }
+
+        label {
+          cursor: pointer;
+        }
+      }
+
+      button {
+        width: 100%;
+        height: 70px;
+        border: 0;
+        border-radius: 6px;
+        background-color: #333;
+        color: #fff;
+        font-size: 28px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}

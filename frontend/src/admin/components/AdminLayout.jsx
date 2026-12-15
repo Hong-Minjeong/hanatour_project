@@ -1,12 +1,23 @@
 import React from 'react';
-import { NavLink, Outlet, useNavigate,Link } from 'react-router';
+import { NavLink, Outlet, useNavigate, Link, Navigate } from 'react-router';
 import '../css/AdminLayout.css';
 
 function AdminLayout() {
   const navigate = useNavigate();
 
+  // 로컬에 저장되어있거나, 아니면 세션에 저장되어있으면 지금 화면, 아니면 로그아웃 화면으로 돌려보내기
+  const isLogin =
+    localStorage.getItem('adminLogin') === 'true' ||
+    sessionStorage.getItem('adminLogin') === 'true';
+
+  if (!isLogin) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  // 로그아웃 버튼을 눌렀을때 두 저장소에서 로그인 정보를 지우고 로그인 화면으로 전환
   const handleLogout = () => {
-    // 로그인 정보를 지우는 코드는 나중에 추가
+    localStorage.removeItem('adminLogin');
+    sessionStorage.removeItem('adminLogin');
     navigate('/admin/login');
   };
 
@@ -26,7 +37,7 @@ function AdminLayout() {
             <NavLink to="/admin/notices">공지사항</NavLink>
           </nav>
         </aside>
-        
+
 
         <main className="admin_content">
           <Outlet />   {/* 여기에 상품 리스트, 주문내역 등이 들어감 */}
