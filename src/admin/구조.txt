@@ -1,0 +1,13 @@
+src/admin/
+├─ Admin.jsx              ← 관리자 라우터 + 공통 레이아웃(사이드바 등)
+├─ pages/
+│  ├─ AdminLogin.jsx      ← 로그인
+│  ├─ ProductList.jsx     ← 상품 리스트
+│  ├─ ProductForm.jsx     ← 상품 등록 + 수정 (공용)
+│  ├─ OrderList.jsx       ← 주문내역 (조회만)
+│  ├─ MemberList.jsx      ← 회원관리 (조회만)
+│  ├─ NoticeList.jsx      ← 공지사항 리스트
+│  ├─ NoticeForm.jsx      ← 글쓰기 + 글 수정 (공용)
+│  └─ NoticeView.jsx      ← 글 조회
+├─ components/            ← 사이드바, 테이블 등 공통 부품
+└─ css/                   ← 관리자 전용 스타일

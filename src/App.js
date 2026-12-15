@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import './layout/css/Reset.css'; //초기화
 import './layout/css/App.css'; //공통
@@ -25,36 +25,50 @@ import WishList from './pages/WishList';
 import ProductDetail from './pages/ProductDetail';
 import ProductCompare from './pages/ProductCompare';
 
-function App() {
+// 관리자
+import Admin from './admin/Admin';
+
+function Layout() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
+
   return (
     <>
-      <BrowserRouter>
-        <ScrollToTop />
-        <Header />
-        <Routes>
-          <Route path="/" element={<Main />} />
-          <Route path="/international" element={<International />} />
-          <Route path="/products/:city" element={<ProductList />} />
-          <Route path="/product/:productId" element={<ProductDetail />} />
-          <Route path="/mypage" element={<BookingList />}>
-            <Route path='bookinglist' element={<BookingList />} />
-            <Route path='wishlist' element={<WishList />} />
-          </Route>
-          <Route path="/bookinglist" element={<BookingList />} />
-          <Route path="/bookingdone" element={<BookingDone />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/join" element={<Join />} />
-          <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
-          <Route path="/memberinfo" element={<MemberInfo />} />
-          <Route path="/wishlist" element={<WishList />} />
-          <Route path="/productcompare" element={<ProductCompare />} />
-          {/* 추후 비교하기 페이지 완성 시 연결 */}
-          {/* <Route path="/compare" element={<ComparePage />} /> */}
-          <Route path="*" element={<Main />} />
-        </Routes>
-        <Footer />
-      </BrowserRouter>
+      <ScrollToTop />
+      {!isAdmin && <Header />}
+      <Routes>
+        <Route path="/" element={<Main />} />
+        <Route path="/international" element={<International />} />
+        <Route path="/products/:city" element={<ProductList />} />
+        <Route path="/product/:productId" element={<ProductDetail />} />
+        <Route path="/mypage" element={<BookingList />}>
+          <Route path="bookinglist" element={<BookingList />} />
+          <Route path="wishlist" element={<WishList />} />
+        </Route>
+        <Route path="/bookinglist" element={<BookingList />} />
+        <Route path="/bookingdone" element={<BookingDone />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/join" element={<Join />} />
+        <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
+        <Route path="/memberinfo" element={<MemberInfo />} />
+        <Route path="/wishlist" element={<WishList />} />
+        <Route path="/productcompare" element={<ProductCompare />} />
+
+        {/* 관리자*/}
+        <Route path="/admin/*" element={<Admin />} />
+
+        <Route path="*" element={<Main />} />
+      </Routes>
+      {!isAdmin && <Footer />}
     </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Layout />
+    </BrowserRouter>
   );
 }
 
