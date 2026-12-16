@@ -1,0 +1,109 @@
+@charset "UTF-8";
+.adminPageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+/* ==========================================
+    회원관리 목록 (MemberList)
+   ========================================== */
+.adminMemberList {
+  background: #fff;
+  color: #333;
+}
+.adminMemberList .adminBoardTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+.adminMemberList .adminBoardTable thead {
+  height: 130px;
+  background: #d9d9d9;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  font-weight: bold;
+}
+.adminMemberList .adminBoardTable thead th {
+  align-content: center;
+  border-right: 1px solid #333;
+}
+.adminMemberList .adminBoardTable thead th:last-child {
+  border-right: none;
+}
+.adminMemberList .adminBoardTable thead tr:last-child th {
+  border-top: 1px solid #333;
+  border-right: 1px solid #333;
+}
+.adminMemberList .adminBoardTable tbody {
+  border-bottom: 1px solid #333;
+  font-size: 16px;
+}
+.adminMemberList .adminBoardTable tbody tr {
+  height: 66px;
+}
+.adminMemberList .adminBoardTable tbody tr th {
+  align-content: center;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #999;
+}
+.adminMemberList .adminBoardTable tbody tr th:last-child {
+  border-right: none;
+}
+.adminMemberList .adminBoardTable tbody tr:nth-child(even) {
+  background: #e3e3e3;
+}
+
+/* ==========================================
+    주문내역 (OrderList)
+   ========================================== */
+.adminOrderList {
+  background: #fff;
+  color: #333;
+}
+.adminOrderList .adminBoardTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+.adminOrderList .adminBoardTable thead {
+  height: 130px;
+  background: #d9d9d9;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  font-weight: bold;
+}
+.adminOrderList .adminBoardTable thead th {
+  align-content: center;
+  border-right: 1px solid #333;
+}
+.adminOrderList .adminBoardTable thead th:last-child {
+  border-right: none;
+}
+.adminOrderList .adminBoardTable thead tr:last-child th {
+  border-top: 1px solid #333;
+  border-right: 1px solid #333;
+}
+.adminOrderList .adminBoardTable thead tr:last-child th:last-child {
+  border-right: none;
+}
+.adminOrderList .adminBoardTable tbody {
+  height: 66px;
+  border-bottom: 1px solid #333;
+  font-size: 16px;
+}
+.adminOrderList .adminBoardTable tbody th {
+  align-content: center;
+  border-right: 1px solid #333;
+}
+.adminOrderList .adminBoardTable tbody th:last-child {
+  border-right: none;
+}
+.adminOrderList .adminBoardTable tbody tr:last-child th {
+  border-top: 1px solid #333;
+  border-right: 1px solid #333;
+}
+.adminOrderList .adminBoardTable tbody tr:last-child th:last-child {
+  border-right: none;
+}/*# sourceMappingURL=Member.css.map */

@@ -1,0 +1,114 @@
+@charset "utf-8";
+
+.adminPageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+/* ==========================================
+    회원관리 목록 (MemberList)
+   ========================================== */
+
+.adminMemberList{
+  background:#fff;
+  color: #333;
+
+  .adminBoardTable{
+    width: 100%;
+    border-collapse: collapse;
+    font-size:20px;
+    thead{
+      height:130px;
+      background:#d9d9d9;
+      border-top:1px solid #333;
+      border-bottom:1px solid #333;
+      font-weight:bold;
+      th{
+        align-content:center;
+        border-right:1px solid #333;
+        &:last-child{border-right:none;}
+      }
+      tr:last-child{
+        th{
+          border-top:1px solid #333;
+          border-right:1px solid #333;
+        }
+      }
+    }
+    tbody{
+      border-bottom:1px solid #333;
+      font-size:16px;
+      tr{height:66px;
+        th{
+          align-content:center;
+          border-right:1px solid #333;
+          border-bottom:1px solid #999;
+          &:last-child{
+            border-right:none;
+          }
+        }
+        &:nth-child(even){
+          background:#e3e3e3;
+        }
+      }
+
+    }
+  }
+}
+
+/* ==========================================
+    주문내역 (OrderList)
+   ========================================== */
+
+.adminOrderList{
+  background:#fff;
+  color: #333;
+
+  .adminBoardTable{
+    width: 100%;
+    border-collapse: collapse;
+    font-size:20px;
+    thead{
+      height:130px;
+      background:#d9d9d9;
+      border-top:1px solid #333;
+      border-bottom:1px solid #333;
+      font-weight:bold;
+      th{
+        align-content:center;
+        border-right:1px solid #333;
+        &:last-child{border-right:none;}
+      }
+      tr:last-child{
+        th{
+          border-top:1px solid #333;
+          border-right:1px solid #333;
+          &:last-child{
+            border-right:none;
+          }
+        }
+      }
+    }
+    tbody{
+      height:66px;
+      border-bottom:1px solid #333;
+      font-size:16px;
+      th{
+        align-content:center;
+        border-right:1px solid #333;
+        &:last-child{border-right:none;}
+      }
+      tr:last-child{
+        th{
+          border-top:1px solid #333;
+          border-right:1px solid #333;
+          &:last-child{
+            border-right:none;
+          }
+        }
+      }
+    }
+  }
+}

@@ -36,3 +36,18 @@ app.listen(port, () => {
 app.get('/', (req, res) => {
   res.json('Excused from Backend');
 });
+
+/*==========================
+  회원목록 조회 (members)
+===========================*/
+app.get('/members', (req, res)=>{
+  connection.query('select * from members', (err, results)=>{
+    if(err){//조회 실패시
+      console.log('쿼리문 오류:', err);
+      res.status(500).json({err:'DB 쿼리 오류'});
+      return;
+    }
+    //조회 성공시
+    res.json(results);
+  });
+});
