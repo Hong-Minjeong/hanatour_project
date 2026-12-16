@@ -1,0 +1,106 @@
+.adProductList {
+  padding: 0;
+}
+.adProductList .listHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.adProductList .listHead h2 {
+  font-size: 22px;
+  font-weight: bold;
+}
+.adProductList .listHead .addBtn {
+  display: block;
+  padding: 8px 20px;
+  background-color: #222;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 26px;
+}
+.adProductList table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #333;
+}
+.adProductList table th,
+.adProductList table td {
+  text-align: center;
+  vertical-align: middle;
+  border-left: 1px solid #666;
+  padding: 0 6px;
+}
+.adProductList table th:first-child,
+.adProductList table td:first-child {
+  border-left: none;
+}
+.adProductList table thead {
+  background-color: #d9d9d9;
+  border-top: 1px solid #666;
+  border-bottom: 1px solid #666;
+}
+.adProductList table thead th {
+  height: 70px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.adProductList table tbody tr {
+  height: 110px;
+  border-bottom: 1px solid #999;
+}
+.adProductList table tbody .thumb {
+  width: 140px;
+  padding: 0 10px;
+}
+.adProductList table tbody .thumb img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  margin: 0 auto;
+}
+.adProductList table tbody .title {
+  text-align: left;
+  padding: 0 12px;
+  line-height: 1.5;
+}
+.adProductList table tbody .price {
+  font-weight: bold;
+  font-size: 15px;
+}
+.adProductList table tbody .manage {
+  width: 104px;
+}
+.adProductList table tbody .manage .btn {
+  display: block;
+  padding: 8px 20px;
+  background-color: #222;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 96px;
+  margin: 0 auto;
+}
+.adProductList table tbody .manage .deleteBtn {
+  display: block;
+  padding: 8px 20px;
+  background-color: #888;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 96px;
+  margin: 10px auto 0;
+}/*# sourceMappingURL=ADProductList.css.map */

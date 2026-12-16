@@ -1,0 +1,88 @@
+@mixin adBtn($bc: #222, $c: #fff) {
+  padding: 8px 20px;
+  background-color: $bc;
+  color: $c;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.adProductForm {
+  .formHead {
+    margin-bottom: 16px;
+
+    h2 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    // 시안처럼 버튼은 제목 아래 오른쪽
+    .proSubmitBtn {
+      @include adBtn;
+      display: block;
+      margin-left: auto;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      border: 1px solid #333;
+      height: 74px;
+      vertical-align: middle;
+    }
+
+    th {
+      width: 200px;
+      background-color: #d9d9d9;
+      font-size: 17px;
+      font-weight: normal;
+      text-align: center;
+    }
+
+    td {
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+  }
+
+  // 입력칸 공통
+  input[type='text'],
+  input[type='number'],
+  select {
+    width: 310px;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background-color: #fff;
+  }
+
+  // 제목, 방문도시처럼 긴 칸
+  input.full {
+    width: 90%;
+  }
+
+  .unit {
+    margin-left: 10px;
+  }
+
+  // 사진 영역 (큰 박스)
+  .fileBox {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    height: 128px;
+    padding: 0 24px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+}

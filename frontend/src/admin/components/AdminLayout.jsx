@@ -31,7 +31,7 @@ function AdminLayout() {
       <div className="admin_body">
         <aside>
           <nav className="admin_nav">
-            <NavLink to="/admin/products">상품 리스트</NavLink>
+            <NavLink to="/admin/adproducts">상품 리스트</NavLink>
             <NavLink to="/admin/orders">주문내역</NavLink>
             <NavLink to="/admin/members">회원관리</NavLink>
             <NavLink to="/admin/notices">공지사항</NavLink>
