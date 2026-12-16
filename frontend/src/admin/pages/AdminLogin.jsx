@@ -15,7 +15,7 @@ function AdminLogin() {
     sessionStorage.getItem('adminLogin') === 'true';
 
   if (isLogin) {
-    return <Navigate to="/admin/products" replace />;
+    return <Navigate to="/admin/adproducts" replace />;
   }
 
   const handleSubmit = (e) => {
@@ -29,7 +29,7 @@ function AdminLogin() {
         sessionStorage.setItem('adminLogin', 'true');
       }
       console.log('autoLogin 값:', autoLogin);
-      navigate('/admin/products');
+      navigate('/admin/adproducts');
     } else {
       alert('아이디 또는 비밀번호가 올바르지 않습니다.');
     }

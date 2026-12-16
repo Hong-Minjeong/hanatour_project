@@ -1,10 +1,10 @@
 // 1. express 서버 설정
 const express = require('express'); // express 기본 라우팅
+const cors = require('cors'); // 특정 출처 주소에서 요청한 내용을 허용해주기 위함
 const app = express(); // express 객체 생성
 const port = 9070; // backend 기본 포트번호 설정
 
 // 2. 다른 시스템과 통신을 임시 허용(교차 출처 공유)
-const cors = require('cors'); // 특정 출처 주소에서 요청한 내용을 허용해주기 위함
 app.use(cors());
 app.use(express.json()); // JSON 요청 본문(body) 파싱
 
@@ -37,6 +37,21 @@ app.get('/', (req, res) => {
   res.json('Excused from Backend');
 });
 
+
+// 상품조회 select
+app.get('/packages',(req,res)=>{
+  connection.query('SELECT * FROM packages', (err,results)=>{
+    if(err){
+      console.log('쿼리문오류 ', err);
+      res.status(500).json({err:'DB 쿼리 오류'});
+      return;
+    }
+    // 성공이면
+    res.json(results);
+  });
+});
+
+
 /*==========================
   회원목록 조회 (members)
 ===========================*/
@@ -51,3 +66,4 @@ app.get('/members', (req, res)=>{
     res.json(results);
   });
 });
+

@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from 'react-router';
 
 import AdminLayout from './components/AdminLayout';
 import AdminLogin from './pages/AdminLogin';
-import ProductList from './pages/ProductList';
+import ProductList from './pages/ADProductList';
 import ProductForm from './pages/ProductForm';
 import OrderList from './pages/OrderList';
 import MemberList from './pages/MemberList';
@@ -21,11 +21,11 @@ function Admin() {
 
       {/* 2) 헤더·사이드바 있는 화면들 */}
       <Route element={<AdminLayout />}>
-        <Route index element={<Navigate to="products" replace />} />
+        <Route index element={<Navigate to="adproducts" replace />} />
         {/* path="products"처럼 쓰인 이유는 App.js에서 /admin/* < 의 구조로 되어있기 때문에 /없어도 자동으로 뒤에 붙게됨*/}
-        <Route path="products" element={<ProductList />} />
-        <Route path="products/new" element={<ProductForm />} />
-        <Route path="products/:id/edit" element={<ProductForm />} />
+        <Route path="adproducts" element={<ProductList />} />
+        <Route path="adproducts/new" element={<ProductForm />} />
+        <Route path="adproducts/:id/edit" element={<ProductForm />} />
         <Route path="orders" element={<OrderList />} />
         <Route path="members" element={<MemberList />} />
         <Route path="notices" element={<NoticeList />} />
