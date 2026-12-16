@@ -14,7 +14,7 @@ const connection = mysql.createConnection({
   host: 'localhost',
   user: 'root',
   password: '',
-  database: '상의해야함',
+  database: 'hanatour',
 });
 
 // 4. db 접속 시 에러가 나는 경우와 접속 성공 시 메시지 띄우기
