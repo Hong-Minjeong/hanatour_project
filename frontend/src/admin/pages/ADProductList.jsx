@@ -40,7 +40,7 @@ function ADProductList() {
     <section className='adProductList'>
       <div className='listHead'>
         <h2>상품 리스트</h2>
-        <button className='addBtn' onClick={() => navigate('/adproducts/new')}>상품 등록</button>
+        <button className='addBtn' onClick={() => navigate('/admin/adproducts/new')}>상품 등록</button>
       </div>
       <table>
       <thead>

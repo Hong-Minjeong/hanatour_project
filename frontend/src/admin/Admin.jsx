@@ -4,7 +4,7 @@ import { Routes, Route, Navigate } from 'react-router';
 import AdminLayout from './components/AdminLayout';
 import AdminLogin from './pages/AdminLogin';
 import ProductList from './pages/ADProductList';
-import ProductForm from './pages/ProductForm';
+import ProductForm from './pages/ADProductForm';
 import OrderList from './pages/OrderList';
 import MemberList from './pages/MemberList';
 import NoticeList from './pages/NoticeList';
