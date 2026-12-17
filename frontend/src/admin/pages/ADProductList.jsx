@@ -63,7 +63,7 @@ function ADProductList() {
           <tr key={item.package_id}>
             <td>{item.package_id}</td>
             <td className='thumb'>
-              <img src={`${process.env.PUBLIC_URL}/images/productlist/${item.thumbnail}`} alt={item.title} />
+              <img src={`http://localhost:9070/uploads/${item.thumbnail}`} alt={item.title} />
             </td>
             <td>{item.region_code}</td>
             <td>{item.type}</td>
@@ -75,7 +75,7 @@ function ADProductList() {
             <td>{item.created_at?.slice(0, 10)}</td>
             <td className='manage'>
               <button className='btn updateBtn'
-                onClick={() => navigate(`/adproducts/${item.package_id}/edit`)}>수정</button>
+                onClick={() => navigate(`/admin/adproducts/${item.package_id}/edit`)}>수정</button>
               <button className='btn deleteBtn'
                 onClick={() => deleteData(item.package_id)}>삭제</button>
             </td>

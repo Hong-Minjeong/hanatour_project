@@ -5,6 +5,7 @@ import AdminLayout from './components/AdminLayout';
 import AdminLogin from './pages/AdminLogin';
 import ProductList from './pages/ADProductList';
 import ProductForm from './pages/ADProductForm';
+import ProductUpdate from './pages/ADProductUpdate';
 import OrderList from './pages/OrderList';
 import MemberList from './pages/MemberList';
 import NoticeList from './pages/NoticeList';
@@ -25,7 +26,7 @@ function Admin() {
         {/* path="products"처럼 쓰인 이유는 App.js에서 /admin/* < 의 구조로 되어있기 때문에 /없어도 자동으로 뒤에 붙게됨*/}
         <Route path="adproducts" element={<ProductList />} />
         <Route path="adproducts/new" element={<ProductForm />} />
-        <Route path="adproducts/:id/edit" element={<ProductForm />} />
+        <Route path='adproducts/:package_id/edit' element={<ProductUpdate />} />
         <Route path="orders" element={<OrderList />} />
         <Route path="members" element={<MemberList />} />
         <Route path="notices" element={<NoticeList />} />

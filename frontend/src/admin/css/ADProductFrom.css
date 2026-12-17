@@ -22,7 +22,8 @@
   width: 100%;
   border-collapse: collapse;
 }
-.adProductForm table th, .adProductForm table td {
+.adProductForm table th,
+.adProductForm table td {
   border: 1px solid #333;
   height: 74px;
   vertical-align: middle;
@@ -37,6 +38,9 @@
 .adProductForm table td {
   padding: 10px 12px;
   font-size: 15px;
+}
+.adProductForm table tbody tr:nth-child(2) th span {
+  font-size: 12px;
 }
 .adProductForm input[type=text],
 .adProductForm input[type=number],

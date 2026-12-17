@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { useNavigate, useParams } from 'react-router';
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router';
 import FilterSide from '../pages/ProductList/FilterSide'
 
 import PackageItem from './ProductList/PackageItem'
@@ -14,9 +14,7 @@ import DropdownStartArea from '../components/DropdownStartArea';
 import DropdownCalander from '../components/DropdownCalander';
 
 import { packageList } from "../data/products";
-
-// 해당 페이지 정보
-
+import axios from 'axios';
 
 // 파라미터로 받아온 도시 이름 한글 변환용
 const cityNames = {
@@ -27,8 +25,6 @@ const cityNames = {
 };
 
 // LIST -> ITEM -> DEPARTURE_PAGE -> DEPARTURE_ITEM, DEPARTURE_CALENDER 순으로 들어갑니다. 최상위 페이지가 현재 LIST.jsx 파일입니다.
-
-// 추가해야할거 : 찜버튼 눌렀을때 찜 모달... 필터(태블릿, 모바일)
 
 // 상품 목록 페이지
 function ProductList() {
@@ -42,11 +38,24 @@ function ProductList() {
   const shortDate = dateText.replace(/20(\d{2})\./g, '$1.');
 
   const { city } = useParams();
+  const [list, setList] = useState([]); //이쪽으로 DB에서 상품 불러옴
   const cityName = cityNames[city] || city; // '오사카'
 
   const sortOptions = ['추천순', '예약순', '평점순', '높은가격순', '낮은가격순'];
   const [activeSort, setActiveSort] = useState('추천순'); //기본 추천순
 
+  useEffect(() => {
+    axios.get(`http://localhost:9070/packages/list/${city}`)
+      .then((res) => {
+        // DB 데이터 + products.js의 출발상품을 id로 합치기
+        const merged = res.data.map((pkg) => {
+          const found = packageList.find((p) => p.id === pkg.id);
+          return { ...pkg, departures: found ? found.departures : [] };
+        });
+        setList(merged);
+      })
+      .catch((err) => console.log(err));
+  }, [city]);
 
   return (
     <>
@@ -111,7 +120,7 @@ function ProductList() {
             {/* 패키지 개수 + 추천순/예약순/평점순/높은가격순/낮은가격순 */}
             <article>
               <div className='sortBar'>
-                <span>패키지<strong>{packageList.length}</strong>개</span>
+                <span>패키지<strong>{list.length}</strong>개</span>
                 <ul className='sort'>
                   {sortOptions.map((option) => (
                     <li key={option}>
@@ -132,7 +141,7 @@ function ProductList() {
                 </button>
               </div>
               <ul className="packageList">
-                {packageList.map((item) => (
+                {list.map((item) => (
                   <PackageItem key={item.id} item={item} />
                 ))}
               </ul>

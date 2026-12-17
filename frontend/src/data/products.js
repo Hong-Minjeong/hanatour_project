@@ -3,6 +3,9 @@
 // 패키지 id : 1, 2, 3 ...
 // 상품 id   : 전체에서 겹치지 않게 (패키지번호 + 001부터) → /product/:productId
 
+// ※ 목록(PackageItem)의 id~img 값은 이제 DB(packages)에서 불러옴
+//    여기 값을 고쳐도 목록에는 반영 안 됨 / departures만 사용 중
+
 export const packageList = [
   {
     // ── 접힌 한 줄(PackageItem)에 쓰는 정보 ──

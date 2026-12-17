@@ -12,6 +12,9 @@ import Header from './layout/Header';
 import Footer from './layout/Footer';
 import Main from './pages/Main';
 
+// 태블릿, 모바일 용 하단 고정
+import BottomNav from './components/BottomNav';
+
 // 페이지
 import Join from './pages/Join';
 import TermsAgreement from './pages/TermsAgreement';
@@ -24,6 +27,7 @@ import BookingDone from './pages/BookingDone';
 import WishList from './pages/WishList';
 import ProductDetail from './pages/ProductDetail';
 import ProductCompare from './pages/ProductCompare';
+
 
 // 관리자
 import Admin from './admin/Admin';

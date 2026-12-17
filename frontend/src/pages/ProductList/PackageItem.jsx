@@ -23,7 +23,7 @@ function PackageItem({ item }) {
       <div className='packageRow' onClick={handleRowClick}>
         {/* 1칸: 이미지 */}
         <div className='packageImg' >
-          <img src={`${process.env.PUBLIC_URL}/images/productlist/${item.img}`} alt={item.title} />
+          <img src={`http://localhost:9070/uploads/${item.img}`} alt={item.title} />
         </div>
 
         {/* 2칸: 정보 */}
