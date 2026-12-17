@@ -101,7 +101,8 @@ CREATE TABLE reservations (
 
 -- 관리자: 아이디 admin / 비밀번호 1234 (연습용 SHA-256. 백엔드에서 bcrypt로 바꿀 땐 이 값도 교체)
 INSERT INTO admins (login_id, password_hash) VALUES ('admin', SHA2('admin1234', 256));
--- 관리자: 아이디 admin / 비밀번호 1234 (bcrypt 해시. 백엔드 로그인에서 bcryptjs의 bcrypt.compare로 비교, 로그인 편하게 하려면 이쪽으로 해주세요!)
+
+-- 관리자: 아이디 admin / 비밀번호 1234 (bcrypt 해시. 백엔드 로그인에서 bcryptjs의 bcrypt.compare로 비교, 로그인 편하게 하기 위해서 이쪽으로 해주세요!)
 INSERT INTO admins (login_id, password_hash) VALUES ('admin', '$2b$10$fr3Ao2ruH6/EcICB.h//2eBWy7X.7eZ7/4pJNTPgBAANkG2OKM6G6');
 
 
