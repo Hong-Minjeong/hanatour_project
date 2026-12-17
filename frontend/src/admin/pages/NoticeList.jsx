@@ -1,35 +1,37 @@
-import React, { useMemo, useState } from "react";
-import { Link, useNavigate, useOutletContext } from "react-router";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import axios from "axios";
 import "../css/Notice.scss";
 
-const INITIAL_NOTICES = [
-  { id: 13, title: "공지사항 13", author: "관리자", views: 0, date: "26-11-20", content: "임시테스트입니다.", link: "", fileName: "" },
-  { id: 12, title: "Hipster farm-to-table", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 11, title: "Intelligentsia", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 10, title: "Viral", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 9, title: "Church-key", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 8, title: "Hipster ipsum tattooed brunch I'm baby.", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 7, title: "Crypto ipsum bitcoin ethereum dogecoin litecoin.", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 6, title: "Potter ipsum wand elf parchment wingardium.", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 5, title: "Pirate ipsum arrgh bounty warp jack.", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 4, title: "Pizza ipsum dolor meat lovers buffalo.", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 3, title: "Lorem ipsum dolor sit amet consectetur.", author: "관리자", views: 0, date: "00-00", content: "공지사항 본문 내용입니다.", link: "", fileName: "" },
-  { id: 2, title: "시스템 정기 점검 안내", author: "관리자", views: 12, date: "26-11-15", content: "정기 점검 안내 내용입니다.", link: "", fileName: "" },
-  { id: 1, title: "서비스 오픈 안내", author: "관리자", views: 34, date: "26-11-10", content: "서비스 오픈 안내 내용입니다.", link: "", fileName: "" },
-];
-
+const API_URL = "http://localhost:9070/notices";
 const PAGE_SIZE = 11;
 
-export default function NoticeList({ notices: propNotices, setNotices: propSetNotices }) {
+export default function NoticeList() {
   const navigate = useNavigate();
-  const outletCtx = useOutletContext() || {};
-  const [localNotices, setLocalNotices] = useState(INITIAL_NOTICES);
 
-  const notices = propNotices ?? outletCtx.notices ?? localNotices;
-  const setNotices = propSetNotices ?? outletCtx.setNotices ?? setLocalNotices;
-
+  const [notices, setNotices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedIds, setSelectedIds] = useState([]);
+
+  const fetchNotices = async () => {
+    try {
+      setLoading(true);
+      const res = await axios.get(API_URL);
+      setNotices(res.data);
+      setError("");
+    } catch (err) {
+      console.error("공지사항 목록 조회 실패:", err);
+      setError("공지사항 목록을 불러오지 못했습니다.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotices();
+  }, []);
 
   const totalPages = Math.max(1, Math.ceil(notices.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -41,35 +43,63 @@ export default function NoticeList({ notices: propNotices, setNotices: propSetNo
 
   const isAllPageSelected =
     pagedNotices.length > 0 &&
-    pagedNotices.every((item) => selectedIds.includes(item.id));
+    pagedNotices.every((item) => selectedIds.includes(item.notice_id));
 
   const handleToggleAll = (e) => {
     if (e.target.checked) {
-      const pageIds = pagedNotices.map((item) => item.id);
+      const pageIds = pagedNotices.map((item) => item.notice_id);
       setSelectedIds((prev) => Array.from(new Set([...prev, ...pageIds])));
     } else {
-      const pageIds = new Set(pagedNotices.map((item) => item.id));
+      const pageIds = new Set(pagedNotices.map((item) => item.notice_id));
       setSelectedIds((prev) => prev.filter((id) => !pageIds.has(id)));
     }
   };
 
-  const handleToggleOne = (id) => {
+  const handleToggleOne = (noticeId) => {
     setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev.includes(noticeId)
+        ? prev.filter((id) => id !== noticeId)
+        : [...prev, noticeId]
     );
   };
 
-  const handleDeleteSelected = () => {
+  const handleDeleteSelected = async () => {
     if (selectedIds.length === 0) {
-      alert("삭제할 게시글을 선택해 주세요.");
+      alert("선택한 게시글이 없습니다.");
       return;
     }
-    if (!window.confirm(`선택한 ${selectedIds.length}개 게시글을 삭제하시겠습니까?`)) {
-      return;
+
+    if (!window.confirm("선택한 공지사항을 삭제하시겠습니까?")) return;
+
+    try {
+      for (const noticeId of selectedIds) {
+        await axios.delete(`${API_URL}/${noticeId}`);
+      }
+      setSelectedIds([]);
+      await fetchNotices();
+    } catch (err) {
+      console.error("공지사항 삭제 실패:", err);
+      alert("삭제 중 오류가 발생했습니다.");
     }
-    setNotices((prev) => prev.filter((item) => !selectedIds.includes(item.id)));
-    setSelectedIds([]);
   };
+
+  if (loading) {
+    return (
+      <section className="adminNoticeList">
+        <h2 className="adminPageTitle">공지사항</h2>
+        <p>불러오는 중...</p>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="adminNoticeList">
+        <h2 className="adminPageTitle">공지사항</h2>
+        <p>{error}</p>
+      </section>
+    );
+  }
 
   return (
     <section className="adminNoticeList">
@@ -94,34 +124,46 @@ export default function NoticeList({ notices: propNotices, setNotices: propSetNo
           </tr>
         </thead>
         <tbody>
-          {pagedNotices.map((item) => {
-            const checked = selectedIds.includes(item.id);
-            return (
-              <tr key={item.id} className={checked ? "is-selected" : ""}>
-                <td className="colCheck">
-                  <input
-                    type="checkbox"
-                    aria-label={`${item.title} 선택`}
-                    checked={checked}
-                    onChange={() => handleToggleOne(item.id)}
-                  />
-                </td>
-                <td className="colNo">{String(item.id).padStart(2, "0")}</td>
-                <td className="colTitle">
-                  <Link
-                    to={`/admin/notices/${item.id}`}
-                    state={{ notice: item }}
-                    className="noticeTitleLink"
-                  >
-                    {item.title}
-                  </Link>
-                </td>
-                <td className="colAuthor">{item.author}</td>
-                <td className="colViews">{item.views}</td>
-                <td className="colDate">{item.date}</td>
-              </tr>
-            );
-          })}
+          {pagedNotices.length === 0 ? (
+            <tr>
+              <td colSpan="6">등록된 공지사항이 없습니다.</td>
+            </tr>
+          ) : (
+            pagedNotices.map((item) => {
+              const checked = selectedIds.includes(item.notice_id);
+              const shortDate = item.created_at
+                ? String(item.created_at).slice(2, 10)
+                : "";
+
+              return (
+                <tr key={item.notice_id} className={checked ? "is-selected" : ""}>
+                  <td className="colCheck">
+                    <input
+                      type="checkbox"
+                      aria-label={`${item.title} 선택`}
+                      checked={checked}
+                      onChange={() => handleToggleOne(item.notice_id)}
+                    />
+                  </td>
+                  <td className="colNo">
+                    {String(item.notice_id).padStart(2, "0")}
+                  </td>
+                  <td className="colTitle">
+                    <Link
+                      to={`/admin/notices/${item.notice_id}`}
+                      state={{ notice: item }}
+                      className="noticeTitleLink"
+                    >
+                      {item.title}
+                    </Link>
+                  </td>
+                  <td className="colAuthor">관리자</td>
+                  <td className="colViews">{item.view_count}</td>
+                  <td className="colDate">{shortDate}</td>
+                </tr>
+              );
+            })
+          )}
         </tbody>
       </table>
 
@@ -141,7 +183,9 @@ export default function NoticeList({ notices: propNotices, setNotices: propSetNo
             type="button"
             className="pageNextBtn"
             aria-label="다음 페이지"
-            onClick={() => setCurrentPage((prev) => (prev < totalPages ? prev + 1 : prev))}
+            onClick={() =>
+              setCurrentPage((prev) => (prev < totalPages ? prev + 1 : prev))
+            }
             disabled={safePage >= totalPages}
           >
             »

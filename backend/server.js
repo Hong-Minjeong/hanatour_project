@@ -67,7 +67,6 @@ app.get('/members', (req, res)=>{
   });
 });
 
-<<<<<<< HEAD
 /*==========================
   주문내역 조회 (reservations)
 ===========================*/
@@ -82,5 +81,9 @@ app.get('/orders', (req, res)=>{
     res.json(results);
   });
 });
-=======
->>>>>>> 089b130ccd97ffa225d450ccd0736ef1ad08cf16
+
+const noticesRouter = require('./routes/notices')(connection);
+app.use('/notices', noticesRouter);
+
+const membersRouter = require('./routes/members')(connection);
+app.use('/members', membersRouter);

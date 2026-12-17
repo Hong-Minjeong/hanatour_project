@@ -1,38 +1,92 @@
-import React from "react";
-import { useLocation, useNavigate, useOutletContext, useParams } from "react-router";
+import React, { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import axios from "axios";
 import "../css/Notice.scss";
 
-const FALLBACK_NOTICE = {
-  id: 13,
-  title: "공지사항13",
-  author: "관리자",
-  date: "26-11-20 14:43",
-  content: "임시테스트입니다.",
-};
+const API_URL = "http://localhost:9070/notices";
 
-export default function NoticeView({ notices: propNotices, setNotices: propSetNotices }) {
+export default function NoticeView() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const location = useLocation();
-  const outletCtx = useOutletContext() || {};
 
-  const notices = propNotices ?? outletCtx.notices ?? [];
-  const setNotices = propSetNotices ?? outletCtx.setNotices;
+  const [notice, setNotice] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const fetchedIdRef = useRef(null);
 
-  const found = notices.find((item) => String(item.id) === String(id));
-  const notice = location.state?.notice || found || { ...FALLBACK_NOTICE, id };
+  useEffect(() => {
+    if (!id) return;
+    if (fetchedIdRef.current === id) return;
+    fetchedIdRef.current = id;
 
-  const handleDelete = () => {
+    const fetchNoticeDetail = async () => {
+      try {
+        setLoading(true);
+        const res = await axios.get(`${API_URL}/${id}`);
+        // 백엔드 응답이 배열 형태([row])일 수도, 객체 형태(row)일 수도 있으니 둘 다 대응
+        const data = Array.isArray(res.data) ? res.data[0] : res.data;
+        setNotice(data || null);
+        setError("");
+      } catch (err) {
+        console.error("공지사항 상세 조회 실패:", err);
+        setError("공지사항을 불러오지 못했습니다.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNoticeDetail();
+  }, [id]);
+
+  const handleDelete = async () => {
     if (!window.confirm("이 게시글을 삭제하시겠습니까?")) return;
-    if (setNotices) {
-      setNotices((prev) => prev.filter((item) => String(item.id) !== String(notice.id)));
+
+    try {
+      await axios.delete(`${API_URL}/${id}`);
+      navigate("/admin/notices");
+    } catch (err) {
+      console.error("공지사항 삭제 실패:", err);
+      alert("삭제 중 오류가 발생했습니다.");
     }
-    navigate("/admin/notices");
   };
 
   const handleEdit = () => {
-    navigate(`/admin/notices/${notice.id}/edit`, { state: { notice } });
+    navigate(`/admin/notices/${id}/edit`, { state: { notice } });
   };
+
+  if (loading) {
+    return (
+      <section className="adminNoticeView">
+        <button
+          type="button"
+          className="backLinkBtn"
+          onClick={() => navigate("/admin/notices")}
+        >
+          &lt; 뒤로가기
+        </button>
+        <p>불러오는 중...</p>
+      </section>
+    );
+  }
+
+  if (error || !notice) {
+    return (
+      <section className="adminNoticeView">
+        <button
+          type="button"
+          className="backLinkBtn"
+          onClick={() => navigate("/admin/notices")}
+        >
+          &lt; 뒤로가기
+        </button>
+        <p>{error || "해당 공지사항이 없습니다."}</p>
+      </section>
+    );
+  }
+
+  const formattedDate = notice.created_at
+    ? String(notice.created_at).slice(0, 16).replace("T", " ")
+    : "";
 
   return (
     <section className="adminNoticeView">
@@ -49,8 +103,9 @@ export default function NoticeView({ notices: propNotices, setNotices: propSetNo
         <div className="noticeViewMetaRow">
           <div className="noticeAuthorInfo">
             <span className="authorAvatar" aria-hidden="true">👤</span>
-            <strong className="authorName">{notice.author || "관리자"}</strong>
-            <span className="noticeDateText">{notice.date || "26-11-20 14:43"}</span>
+            <strong className="authorName">관리자</strong>
+            <span className="noticeDateText">{formattedDate}</span>
+            <span className="noticeViewCount">조회 {notice.view_count}</span>
           </div>
 
           <div className="noticeViewActions">
@@ -76,13 +131,16 @@ export default function NoticeView({ notices: propNotices, setNotices: propSetNo
 
       <div className="noticeViewBody">
         <p>{notice.content}</p>
-        {notice.link && (
+        {notice.link_url && (
           <p className="noticeViewLink">
-            링크: <a href={notice.link} target="_blank" rel="noreferrer">{notice.link}</a>
+            링크:{" "}
+            <a href={notice.link_url} target="_blank" rel="noreferrer">
+              {notice.link_url}
+            </a>
           </p>
         )}
-        {notice.fileName && (
-          <p className="noticeViewFile">첨부파일: {notice.fileName}</p>
+        {notice.file_path && (
+          <p className="noticeViewFile">첨부파일: {notice.file_path}</p>
         )}
       </div>
     </section>

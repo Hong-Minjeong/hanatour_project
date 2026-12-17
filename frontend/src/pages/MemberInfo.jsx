@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
-import "./css/MemberInfo.css";
+import axios from "axios";
+import "./css/MemberInfo.scss";
 
 const EMAIL_DOMAINS = [
   "직접 입력",
@@ -58,7 +59,7 @@ function MemberInfo() {
   };
 
   // 회원가입 제출 및 유효성 검사
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const finalDomain =
@@ -98,16 +99,26 @@ function MemberInfo() {
       return;
     }
 
+    const formattedBirth = `${formData.birth.slice(0, 4)}-${formData.birth.slice(4, 6)}-${formData.birth.slice(6, 8)}`;
+
     const payload = {
-      ...formData,
-      emailDomain: finalDomain,
-      fullEmail: `${formData.emailId.trim()}@${finalDomain}`,
-      fullPhone: `${formData.phone1}-${formData.phone2}-${formData.phone3}`,
+      login_id: formData.userId.trim(),
+      password: formData.password,
+      name: formData.name.trim(),
+      nickname: formData.nickname.trim(),
+      email: `${formData.emailId.trim()}@${finalDomain}`,
+      phone: `${formData.phone1}-${formData.phone2}-${formData.phone3}`,
+      birth_date: formattedBirth,
     };
 
-    console.log("회원가입 데이터:", payload);
-    alert("회원가입이 완료되었습니다!");
-    navigate("/login");
+    try {
+      await axios.post("http://localhost:9070/members", payload);
+      alert("회원가입이 완료되었습니다!");
+      navigate("/login");
+    } catch (err) {
+      const msg = err.response?.data?.error || "회원가입 중 오류가 발생했습니다.";
+      alert(msg);
+    }
   };
 
   return (
@@ -159,38 +170,37 @@ function MemberInfo() {
           />
         </div>
 
-        {/* 3 & 4. 이름 / 닉네임 (PC: 좌우 나란히, 태블릿·모바일: 세로 배치) */}
-        <div className="nameNicknameRow">
-          <div className="fieldGroup">
-            <label className="fieldLabel" htmlFor="name">
-              <span>이름</span>
-              <span className="requiredBadge">필수</span>
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              className="textInput"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="이름을 입력해주세요"
-            />
-          </div>
+        {/* 3. 이름 */}
+        <div className="fieldGroup">
+          <label className="fieldLabel" htmlFor="name">
+            <span>이름</span>
+            <span className="requiredBadge">필수</span>
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            className="textInput"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="이름을 입력해주세요"
+          />
+        </div>
 
-          <div className="fieldGroup">
-            <label className="fieldLabel" htmlFor="nickname">
-              <span>닉네임</span>
-            </label>
-            <input
-              id="nickname"
-              name="nickname"
-              type="text"
-              className="textInput"
-              value={formData.nickname}
-              onChange={handleChange}
-              placeholder="사용할 별명이 있다면 입력해주세요."
-            />
-          </div>
+        {/* 4. 닉네임 */}
+        <div className="fieldGroup">
+          <label className="fieldLabel" htmlFor="nickname">
+            <span>닉네임</span>
+          </label>
+          <input
+            id="nickname"
+            name="nickname"
+            type="text"
+            className="textInput"
+            value={formData.nickname}
+            onChange={handleChange}
+            placeholder="사용할 별명이 있다면 입력해주세요."
+          />
         </div>
 
         {/* 5. 이메일 */}
