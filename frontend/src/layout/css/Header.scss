@@ -413,9 +413,6 @@ button {
           }
         }
       }
-      .btn_close {
-        @include close_btn;
-      }
     }
     //열려있으면 호버해도 안보이게
     &.all_open .depth1_pc>li:hover .depth2 {

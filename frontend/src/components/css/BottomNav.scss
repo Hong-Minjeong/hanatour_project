@@ -1,0 +1,55 @@
+
+@use '../../layout/css/App';
+
+.bottom_nav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .bottom_nav {
+    display: block;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 96%;
+    background: #fff;
+    z-index: 100;
+    margin: 0 2% 50px 2%;
+    border-radius: 30px;
+    box-shadow: App.$cardShadow;
+
+    ul {
+      display: flex;
+      justify-content: space-around;
+
+      li {
+        flex: 1;
+        margin: 5px 5px;
+      }
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    svg {
+      font-size: 24px;
+      margin-bottom: 4px;
+      margin-top: 4px;
+    }
+
+    span {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    a.active {
+      color: App.$mainColor1;
+      background: App.$subColor1;
+      border-radius: 30px;
+    }
+  }
+
+}

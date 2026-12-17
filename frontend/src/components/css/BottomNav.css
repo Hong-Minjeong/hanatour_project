@@ -1,0 +1,46 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.bottom_nav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .bottom_nav {
+    display: block;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 96%;
+    background: #fff;
+    z-index: 100;
+    margin: 0 2% 50px 2%;
+    border-radius: 30px;
+    box-shadow: 0px 4px 16px rgba(17, 17, 17, 0.15);
+  }
+  .bottom_nav ul {
+    display: flex;
+    justify-content: space-around;
+  }
+  .bottom_nav ul li {
+    flex: 1;
+    margin: 5px 5px;
+  }
+  .bottom_nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bottom_nav svg {
+    font-size: 24px;
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+  .bottom_nav span {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .bottom_nav a.active {
+    color: #5E2BB8;
+    background: #E9E4F3;
+    border-radius: 30px;
+  }
+}/*# sourceMappingURL=BottomNav.css.map */

@@ -45,10 +45,9 @@ function Layout() {
         <Route path="/international" element={<International />} />
         <Route path="/products/:city" element={<ProductList />} />
         <Route path="/product/:productId" element={<ProductDetail />} />
-        <Route path="/mypage" element={<BookingList />}>
-          <Route path="bookinglist" element={<BookingList />} />
-          <Route path="wishlist" element={<WishList />} />
-        </Route>
+        <Route path="/mypage" element={<BookingList />} />
+        <Route path="/mypage/wishlist" element={<WishList />} />
+        <Route path="/mypage/recent" element={<WishList />} />
         <Route path="/bookinglist" element={<BookingList />} />
         <Route path="/bookingdone" element={<BookingDone />} />
         <Route path="/login" element={<Login />} />
@@ -64,6 +63,8 @@ function Layout() {
         <Route path="*" element={<Main />} />
       </Routes>
       {!isAdmin && <Footer />}
+
+      <BottomNav />
     </>
   );
 }

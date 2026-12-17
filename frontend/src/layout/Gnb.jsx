@@ -5,9 +5,10 @@
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars } from '@fortawesome/free-solid-svg-icons';
-import { Link } from 'react-router';
-import React, { useState } from 'react'
-import '../layout/css/Header.css'
+import { Link, useLocation } from 'react-router';
+import React, { useState, useEffect } from 'react'
+
+import '../layout/css/Header.css';
 import { gnbMenu, iconMenuPC } from '../data/menuData';
 
 function Gnb() {
@@ -15,6 +16,14 @@ function Gnb() {
   const [isAllOpen, setIsAllOpen] = useState(false);
   // 마이메뉴 호버 변경되는지 체크하는 함수
   const isLoggedIn = false;
+
+  //현재 주소 정보
+  const location = useLocation();
+
+  // 주소(pathname)가 바뀔 때마다 전체메뉴 닫기
+  useEffect(() => {
+    setIsAllOpen(false);
+  }, [location.pathname]);
 
   return (
     <>
@@ -35,8 +44,8 @@ function Gnb() {
                 {menu.sub.length > 0 && (
                   <ul className="depth2">
                     {menu.sub.map((item) => (
-                      <li key={item.id}>
-                        <Link to={item.path}>{item.title}</Link>
+                      <li key={item.id} >
+                        <Link to={item.path} onClick={() => setIsAllOpen(false)}>{item.title}</Link>
                       </li>
                     ))}
                   </ul>
@@ -112,11 +121,6 @@ function Gnb() {
                   ))}
                 </ul>
               ))}
-
-              {/* 전체메뉴 닫기 버튼 */}
-              <button type="button" className="btn_close" onClick={() => setIsAllOpen(false)}>
-                <span className="blind">닫기</span>
-              </button>
             </div>
           </div>
         )}
