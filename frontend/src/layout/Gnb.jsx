@@ -15,10 +15,14 @@ function Gnb() {
   // 전체 메뉴 버튼 눌렀는지 확인
   const [isAllOpen, setIsAllOpen] = useState(false);
   // 마이메뉴 호버 변경되는지 체크하는 함수
-  const isLoggedIn = false;
+  const isLoggedIn = true;
 
   //현재 주소 정보
   const location = useLocation();
+
+
+  //현재 로그인된 사용자 아이디를 로컬스토리지에서 가져와서 변수에 담는다.
+  const displayName = localStorage.getItem("savedUserId");
 
   // 주소(pathname)가 바뀔 때마다 전체메뉴 닫기
   useEffect(() => {
@@ -69,7 +73,7 @@ function Gnb() {
                     {isLoggedIn ? (
                       // 로그인 했을때 보이는 호버 메뉴, 000님에는 추후 로그인 유저의 name값을 받아오도록 수정.
                       <>
-                        <p className="drop_title">000님, 반갑습니다.</p>
+                        <p className="drop_title">{displayName}님, 반갑습니다.</p>
                         <div className="drop_body">
                           <ul>
                             <li><Link to="/bookinglist">예약내역</Link></li>
@@ -97,9 +101,6 @@ function Gnb() {
                           <Link to="/login" className="btn_login">로그인</Link>
                           <Link to="/join" className="btn_join">회원가입</Link>
                         </div>
-                        <ul className="drop_body">
-                          <li><Link to="/bookinglist">예약내역</Link></li>
-                        </ul>
                       </>
                     )}
                   </div>

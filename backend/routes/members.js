@@ -4,6 +4,8 @@ const router = express.Router();
 module.exports = (connection) => {
   // 회원가입 저장 (POST /members)
   router.post('/', (req, res) => {
+    console.log('POST /members 들어옴:', req.body);
+
     const {
       login_id,
       password,
@@ -56,6 +58,47 @@ module.exports = (connection) => {
             });
           }
         );
+      }
+    );
+  });
+
+  // 로그인 확인 (POST /members/login)
+  router.post('/login', (req, res) => {
+    const { login_id, password } = req.body;
+
+    if (!login_id || !password) {
+      return res.status(400).json({ error: '아이디와 비밀번호를 입력해 주세요.' });
+    }
+
+    connection.query(
+      'SELECT member_id, login_id, password_hash, name, nickname FROM members WHERE login_id = ?',
+      [login_id],
+      (err, results) => {
+        if (err) {
+          console.log('로그인 조회 오류:', err);
+          return res.status(500).json({ error: 'DB 조회 오류' });
+        }
+
+        if (results.length === 0) {
+          return res.status(401).json({ error: '등록되지 않은 계정입니다.' });
+        }
+
+        const member = results[0];
+
+        // 현재 회원가입에서 password를 그대로 저장하고 있으므로 우선 일치 여부 확인
+        if (member.password_hash !== password) {
+          return res.status(401).json({ error: '비밀번호가 일치하지 않습니다.' });
+        }
+
+        res.json({
+          success: true,
+          member: {
+            member_id: member.member_id,
+            login_id: member.login_id,
+            name: member.name,
+            nickname: member.nickname,
+          },
+        });
       }
     );
   });

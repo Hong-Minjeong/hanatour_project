@@ -55,12 +55,12 @@ export const gnbMenu = [
     ] }
 ];
 
-// 상단 작은 링크
-export const utilMenu = [
-  { id: 1, title: '로그인', path: '/login' },
-  { id: 2, title: '회원가입', path: '/join' },
-  { id: 3, title: '고객센터', path: '/' }, //path에 이동하려는 페이지 작성
-];
+// // 상단 작은 링크
+// export const utilMenu = [
+//   { id: 1, title: '로그인', path: '/login' },
+//   { id: 2, title: '회원가입', path: '/join' },
+//   { id: 3, title: '고객센터', path: '/' }, //path에 이동하려는 페이지 작성
+// ];
 
 // 헤더 오른쪽: 아이콘 메뉴 ()
 // 경로가 PC랑 모바일/태블릿이랑 달랐던것 같아서 추후 고민을 더 해보고....

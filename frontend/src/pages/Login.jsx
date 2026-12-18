@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
+import axios from "axios";
 import "./css/Login.css";
 
 function Login() {
@@ -19,13 +20,8 @@ function Login() {
     }
   }, []);
 
-
-// 원하는 테스트 계정 지정
-  const VALID_ID = "admin";
-  const VALID_PW = "1234";
-
   // 2. 로그인 폼 제출 핸들러
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     const trimmedId = userId.trim();
@@ -41,24 +37,32 @@ function Login() {
       return;
     }
 
-    // 지정한 아이디·비밀번호와 일치하는지 확인
-    if (trimmedId !== VALID_ID || trimmedPw !== VALID_PW) {
-      alert("아이디 또는 비밀번호가 일치하지 않습니다.");
-      return;
-    }
+    try {
+      const res = await axios.post("http://localhost:9070/members/login", {
+        login_id: trimmedId,
+        password: trimmedPw,
+      });
 
-    // 아이디 저장 체크 여부에 따라 localStorage 처리
-    if (saveId) {
-      localStorage.setItem("savedUserId", trimmedId);
-    } else {
-      localStorage.removeItem("savedUserId");
-    }
+      // 아이디 저장 체크 여부에 따라 localStorage 처리
+      if (saveId) {
+        localStorage.setItem("savedUserId", trimmedId);
+      } else {
+        localStorage.removeItem("savedUserId");
+      }
 
-    // 로그인 성공 처리
-    console.log("로그인 성공:", { userId: trimmedId, saveId });
-    alert(`${trimmedId}님, 로그인되었습니다!`);
-    navigate("/");
+      // 로그인한 회원 정보 저장 (헤더/메인에서 활용 가능)
+      localStorage.setItem("loginMember", JSON.stringify(res.data.member));
+
+      const displayName = res.data.member?.name || trimmedId;
+      alert(`${displayName}님, 로그인되었습니다!`);
+      navigate("/");
+    } catch (err) {
+      const message =
+        err.response?.data?.error || "로그인 중 오류가 발생했습니다.";
+      alert(message);
+    }
   };
+
   return (
     <>
       <div className="loginWrap">

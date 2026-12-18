@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 // 로고, 검색창, 로그인, 회원가입, 상단 서브, PC 네비게이션)
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from 'react-router';
-import { utilMenu, gnbMenu } from '..//data/menuData';
+import {  gnbMenu } from '..//data/menuData';
 import { faMagnifyingGlass, faBars } from '@fortawesome/free-solid-svg-icons';
 
 import Gnb from './Gnb';
@@ -13,6 +13,11 @@ function Header() {
   const [activeId, setActiveId] = useState(1); //활성화중인 탭(기본 해외여행)
   const activeMenu = gnbMenu.find((menu) => menu.id === activeId); //선택한 메뉴의 id를 찾아 활성화중인 탭으로 하고, 아래 목록 출력용
 
+
+  //현재 로그인된 사용자 아이디를 로컬스토리지에서 가져와서 변수에 담는다.
+  const displayName = localStorage.getItem("savedUserId");
+
+
   return (
     <>
       <header>
@@ -21,9 +26,23 @@ function Header() {
           <div className="header_top">
             {/* 로그인, 회원가입... */}
             <ul className="util">
-              {utilMenu.map((item) => (
+              {/* 삼항조건 연산자 */}
+              {/* 조건식 ? 참인값:거짓값*/}
+            
+              {/* {utilMenu.map((item) => (
                 <li key={item.id}><Link to={item.path}>{item.title}</Link></li>
-              ))}
+              ))} */}
+
+              {displayName?
+              <>
+                <Link to='/'>로그아웃</Link>
+                <Link to='/'>고객센터</Link>
+              </>:
+              <>
+                <Link to='/login'>로그인</Link>
+                <Link to='/join'>회원가입</Link>
+                <Link to='/'>고객센터</Link>
+              </>}
             </ul>
 
             <div>
