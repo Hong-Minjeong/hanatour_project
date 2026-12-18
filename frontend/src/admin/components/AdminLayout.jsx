@@ -7,8 +7,8 @@ function AdminLayout() {
 
   // 로컬에 저장되어있거나, 아니면 세션에 저장되어있으면 지금 화면, 아니면 로그아웃 화면으로 돌려보내기
   const isLogin =
-    localStorage.getItem('adminLogin') === 'true' ||
-    sessionStorage.getItem('adminLogin') === 'true';
+  localStorage.getItem('adminToken') ||
+  sessionStorage.getItem('adminToken');
 
   if (!isLogin) {
     return <Navigate to="/admin/login" replace />;
@@ -16,15 +16,17 @@ function AdminLayout() {
 
   // 로그아웃 버튼을 눌렀을때 두 저장소에서 로그인 정보를 지우고 로그인 화면으로 전환
   const handleLogout = () => {
-    localStorage.removeItem('adminLogin');
-    sessionStorage.removeItem('adminLogin');
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminUsername');
+    sessionStorage.removeItem('adminToken');
+    sessionStorage.removeItem('adminUsername');
     navigate('/admin/login');
   };
 
   return (
     <div className="admin_wrap">
       <header className="admin_header">
-        <h1><Link to='/admin/products'>ADMINISTRATOR</Link></h1>
+        <h1><Link to='/admin/adproducts'>ADMINISTRATOR</Link></h1>
         <button type="button" onClick={handleLogout}>로그아웃</button>
       </header>
 

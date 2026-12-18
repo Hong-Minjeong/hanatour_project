@@ -16,3 +16,6 @@ src/admin/
 backend 폴더에서 
 npm i multer로 설치 필요
 multer : FormData로 보낸 파일을 Node.js(Express) 백엔드 서버에서 받아 처리할 때 해당 미들웨어를 사용
+
+npm i jsonwebtoken
+npm i bcrypt

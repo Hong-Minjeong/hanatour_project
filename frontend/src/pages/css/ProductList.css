@@ -265,6 +265,12 @@
   display: flex;
   justify-content: space-between;
 }
+.productFilter > ul > li .group_title .arrow {
+  transition: transform 0.3s ease;
+}
+.productFilter > ul > li.on .group_title .arrow {
+  transform: rotate(-180deg);
+}
 .productFilter > ul > li.on .option_list {
   width: 100%;
   padding: 10px 0 10px 0;

@@ -1,0 +1,73 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+.quickMenu {
+  width: 100px;
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+.quickMenu.on {
+  opacity: 1;
+  visibility: visible;
+  background-color: #747474;
+  padding: 10px;
+  border-radius: 10px 0 0 10px;
+}
+.quickMenu.on .btn_top {
+  border-bottom: 1px solid #fff;
+  padding: 0 0 5px;
+}
+.quickMenu.on .btn_top svg {
+  height: 16px;
+}
+.quickMenu.on .btn_top span {
+  margin-left: 5px;
+}
+.quickMenu.on .btn_top,
+.quickMenu.on .btn_recent {
+  font-size: 18px;
+  color: #fff;
+}
+.quickMenu.on div .btn_recent {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+@media screen and (max-width: 1024px) {
+  .quickMenu {
+    display: none;
+  }
+  .quickMenu.on {
+    display: block;
+    top: 79%;
+    transform: translateY(0);
+    width: 50px;
+    height: 50px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin: 0 2% 0 0;
+  }
+  .quickMenu.on .btn_top {
+    color: #333333;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+  }
+  .quickMenu.on .btn_top svg {
+    transform: scale(2);
+  }
+  .quickMenu.on .btn_top span {
+    display: none;
+  }
+  .quickMenu.on div {
+    display: none;
+  }
+}/*# sourceMappingURL=PCQuickMenu.css.map */

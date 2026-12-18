@@ -53,7 +53,7 @@ function FilterSide() {
               <li key={group.id} className={isOpen ? 'on' : ''}>
                 <button type="button" className="group_title" onClick={() => toggle(group.id)}>
                   {group.title}
-                  <FontAwesomeIcon icon={faChevronDown} />
+                  <FontAwesomeIcon icon={faChevronDown} className="arrow" />
                 </button>
 
                 {/* 제목 버튼을 눌러 열면 ul을 추가. 이 ul에는 내부에 세부항목 버튼들이 있음 */}

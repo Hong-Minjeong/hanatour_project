@@ -13,7 +13,7 @@
 
   // 태블릿,모바일 용
   .filterChip {
-    display: none; 
+    display: none;
   }
 
   h3 {
@@ -37,10 +37,20 @@
         font-weight: bold;
         display: flex;
         justify-content: space-between;
+
+        .arrow {
+          transition: transform 0.3s ease;
+        }
       }
 
       // group_title을 눌러 열렸을때
       &.on {
+        .group_title {
+          .arrow {
+            transform: rotate(-180deg);
+          }
+        }
+
         .option_list {
           width: 100%;
           padding: 10px 0 10px 0;
@@ -76,12 +86,16 @@
   .productFilter {
     display: flex;
     gap: 6px;
-    overflow-x: auto;           // 화면보다 길면 가로 스크롤
+    overflow-x: auto; // 화면보다 길면 가로 스크롤
     scrollbar-width: none;
 
-    &::-webkit-scrollbar { display: none;}
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
-    h3 { display: none; }
+    h3 {
+      display: none;
+    }
 
     // 필터 버튼과 그룹 제목 버튼 공통 모양
     .filterChip,
@@ -105,9 +119,15 @@
       width: auto;
 
       >li {
-        flex-shrink: 0; 
-        .group_title svg { display: none;}
-        &.on .option_list {display: none;}
+        flex-shrink: 0;
+
+        .group_title svg {
+          display: none;
+        }
+
+        &.on .option_list {
+          display: none;
+        }
       }
     }
   }

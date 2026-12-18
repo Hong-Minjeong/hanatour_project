@@ -11,9 +11,9 @@ import ScrollToTop from './layout/ScrollToTop'; //링크 이동시 최상단으�
 import Header from './layout/Header';
 import Footer from './layout/Footer';
 import Main from './pages/Main';
-
 // 태블릿, 모바일 용 하단 고정
-import BottomNav from './components/BottomNav';
+import PCQuickMenu from './layout/PCQuickMenu.jsx';
+import BottomNav from './layout/BottomNav.jsx';
 
 // 페이지
 import Join from './pages/Join';
@@ -45,7 +45,6 @@ function Layout() {
         <Route path="/international" element={<International />} />
         <Route path="/products/:city" element={<ProductList />} />
         <Route path="/product/:productId" element={<ProductDetail />} />
-        <Route path="/mypage" element={<BookingList />} />
         <Route path="/mypage/wishlist" element={<WishList />} />
         <Route path="/mypage/recent" element={<WishList />} />
         <Route path="/bookinglist" element={<BookingList />} />
@@ -63,6 +62,7 @@ function Layout() {
         <Route path="*" element={<Main />} />
       </Routes>
       {!isAdmin && <Footer />}
+      {!isAdmin && <PCQuickMenu/>}
 
       <BottomNav />
     </>

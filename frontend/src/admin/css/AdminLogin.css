@@ -27,8 +27,8 @@
 .adminLogin form .loginFromWrap p {
   margin: 0;
 }
-.adminLogin form .loginFromWrap #id_txt,
-.adminLogin form .loginFromWrap #pw_txt {
+.adminLogin form .loginFromWrap #username,
+.adminLogin form .loginFromWrap #password {
   width: 100%;
   height: 60px;
   margin-bottom: 25px;
@@ -38,11 +38,11 @@
   border-radius: 6px;
   font-size: 22px;
 }
-.adminLogin form .loginFromWrap #id_txt::-moz-placeholder, .adminLogin form .loginFromWrap #pw_txt::-moz-placeholder {
+.adminLogin form .loginFromWrap #username::-moz-placeholder, .adminLogin form .loginFromWrap #password::-moz-placeholder {
   color: #888;
 }
-.adminLogin form .loginFromWrap #id_txt::placeholder,
-.adminLogin form .loginFromWrap #pw_txt::placeholder {
+.adminLogin form .loginFromWrap #username::placeholder,
+.adminLogin form .loginFromWrap #password::placeholder {
   color: #888;
 }
 .adminLogin form .loginFromWrap .auto_login {

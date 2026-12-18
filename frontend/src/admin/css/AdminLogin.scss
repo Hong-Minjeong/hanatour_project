@@ -18,25 +18,25 @@
 
   form {
     margin-top: 50px;
-    padding: 70px 0; // 상하 여백 (시안의 큰 박스 느낌)
+    padding: 70px 0;
     border: 1px solid #333;
-    border-radius: 30px; // 시안의 둥근 모서리
+    border-radius: 30px; 
 
     .loginFromWrap {
-      width: 50%; // 시안은 박스 폭의 약 63%, 필요하면 조정
+      width: 50%;
       margin: 0 auto;
 
       p {
         margin: 0;
       }
 
-      #id_txt,
-      #pw_txt {
+      #username,
+      #password {
         width: 100%;
         height: 60px;
         margin-bottom: 25px;
-        padding: 0 50px; // 글자가 테두리에 붙지 않게
-        box-sizing: border-box; // padding을 넣어도 100%를 넘지 않게
+        padding: 0 50px; 
+        box-sizing: border-box; 
         border: 1px solid #888;
         border-radius: 6px;
         font-size: 22px;

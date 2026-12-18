@@ -6,7 +6,6 @@ import { Link, useNavigate } from 'react-router';
 
 // 찜 버튼 클릭했을때 뜨는 팝업
 
-
 function WishPopup({ onClose }) {
   return createPortal(
     <div className="wishPopup" role="status">
@@ -16,7 +15,7 @@ function WishPopup({ onClose }) {
       <button type="button" className="closeBtn" aria-label="닫기" onClick={onClose}>
         <FontAwesomeIcon icon={faXmark} />
       </button>
-      <Link to='/wishlist' className="goBtn">바로가기</Link>
+      <Link to='/mypage/wishlist' className="goBtn">바로가기</Link>
     </div>,
     document.body
   );
