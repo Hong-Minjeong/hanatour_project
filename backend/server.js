@@ -4,6 +4,10 @@ const cors = require('cors'); // 특정 출처 주소에서 요청한 내용을 
 const app = express(); // express 객체 생성
 const port = 9070; // backend 기본 포트번호 설정
 
+const bcrypt = require('bcrypt'); //해쉬암호화
+const jwt = require('jsonwebtoken'); //인증시 토큰 생성을 위함
+const SECRET_KEY = 'test'; //JWT 서명시 사용할 비밀 키 초기값
+
 const multer = require('multer'); //브라우저가 보낸 파일을 서버에서 받을 수 있게
 const path = require('path'); //폴더 경로를 운영체제(윈도우/맥)에 상관없이 올바르게 이어 붙이기
 const fs = require('fs'); //폴더를 만들거나 파일을 지우는 등 컴퓨터의 파일을 다루기 위해
@@ -232,3 +236,37 @@ app.use('/notices', noticesRouter);
 
 const membersRouter = require('./routes/members')(connection);
 app.use('/members', membersRouter);
+
+
+
+/*==========================
+  관리자페이지 로그인
+===========================*/
+app.post('/admin/login', async (req, res) => {
+  // 프론트에서 보내는 이름(username, password)과 맞춤
+  const { username, password } = req.body;
+
+  connection.query(
+    "SELECT * FROM admins WHERE login_id=?", [username], async (err, result) => {
+      if (err || result.length === 0) {
+        return res.status(401).json({ error: '아이디 또는 비밀번호가 틀렸습니다.' });
+      }
+
+      const admin = result[0];
+      const adminMatch = await bcrypt.compare(password, admin.password_hash);
+
+      if (!adminMatch) {
+        return res.status(401).json({ error: '아이디 또는 비밀번호가 틀렸습니다.' });
+      }
+
+      // 토큰 발급
+      const token = jwt.sign(
+        { id: admin.admin_id, login_id: admin.login_id, role: 'admin' },
+        SECRET_KEY,
+        { expiresIn: '1d' }
+      );
+
+      res.json({ token });
+    }
+  );
+});
