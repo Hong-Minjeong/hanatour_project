@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import './layout/css/Reset.css'; //초기화
@@ -36,10 +36,22 @@ function Layout() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
 
+  // 로그인 회원 state (새로고침해도 localStorage에서 복구)
+  const [member, setMember] = useState(() => {
+    const saved = localStorage.getItem("loginMember");
+    return saved ? JSON.parse(saved) : null;
+  });
+
+  // 로그아웃 함수
+  const handleLogout = () => {
+    localStorage.removeItem("loginMember");
+    setMember(null);
+  };
+
   return (
     <>
       <ScrollToTop />
-      {!isAdmin && <Header />}
+      {!isAdmin && <Header member={member} onLogout={handleLogout} />}
       <Routes>
         <Route path="/" element={<Main />} />
         <Route path="/international" element={<International />} />
@@ -49,7 +61,7 @@ function Layout() {
         <Route path="/mypage/recent" element={<WishList />} />
         <Route path="/bookinglist" element={<BookingList />} />
         <Route path="/bookingdone" element={<BookingDone />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login setMember={setMember} />} />
         <Route path="/join" element={<Join />} />
         <Route path="/join/TermsAgreement" element={<TermsAgreement />} />
         <Route path="/memberinfo" element={<MemberInfo />} />

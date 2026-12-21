@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import axios from "axios";
 import "./css/Login.css";
 
-function Login() {
+function Login({setMember }) {
   const navigate = useNavigate();
 
   // 1. 입력값과 체크박스 상태
@@ -52,6 +52,7 @@ function Login() {
 
       // 로그인한 회원 정보 저장 (헤더/메인에서 활용 가능)
       localStorage.setItem("loginMember", JSON.stringify(res.data.member));
+      setMember(res.data.member);
 
       const displayName = res.data.member?.name || trimmedId;
       alert(`${displayName}님, 로그인되었습니다!`);

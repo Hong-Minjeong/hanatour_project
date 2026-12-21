@@ -11,18 +11,18 @@ import React, { useState, useEffect } from 'react'
 import '../layout/css/Header.css';
 import { gnbMenu, iconMenuPC } from '../data/menuData';
 
-function Gnb() {
+function Gnb({member}) {
   // 전체 메뉴 버튼 눌렀는지 확인
   const [isAllOpen, setIsAllOpen] = useState(false);
-  // 마이메뉴 호버 변경되는지 체크하는 함수
-  const isLoggedIn = true;
+
+  const nickname = member?.nickname || member?.name; 
+
+  // 마이메뉴 호버 변경 할지 체크하는 함수, 로그인했는지 체크해서 t/f 변경
+  const isLoggedIn = !!member;
 
   //현재 주소 정보
   const location = useLocation();
 
-
-  //현재 로그인된 사용자 아이디를 로컬스토리지에서 가져와서 변수에 담는다.
-  const displayName = localStorage.getItem("savedUserId");
 
   // 주소(pathname)가 바뀔 때마다 전체메뉴 닫기
   useEffect(() => {
@@ -62,6 +62,7 @@ function Gnb() {
           <ul className="icon_menu">
             {iconMenuPC.map((menu) => (
               <li key={menu.id} className={menu.id === 1 ? 'my_menu' : ''}>
+                {/* 로그인 체크해서 했으면 -> 예약페이지/찜페이지 / 아니면 로그인 페이지로 이동 */}
                 <Link to={menu.title === "찜" ? "/wishlist" : menu.path}>
                   <FontAwesomeIcon icon={menu.icon} />
                   <span>{menu.title}</span>
@@ -73,7 +74,7 @@ function Gnb() {
                     {isLoggedIn ? (
                       // 로그인 했을때 보이는 호버 메뉴, 000님에는 추후 로그인 유저의 name값을 받아오도록 수정.
                       <>
-                        <p className="drop_title">{displayName}님, 반갑습니다.</p>
+                        <p className="drop_title">{nickname}님, 반갑습니다.</p>
                         <div className="drop_body">
                           <ul>
                             <li><Link to="/bookinglist">예약내역</Link></li>
