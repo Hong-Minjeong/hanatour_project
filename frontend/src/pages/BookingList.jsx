@@ -1,6 +1,9 @@
-import React, { useMemo, useState } from "react";
-import { Link, useLocation } from "react-router";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
+import axios from "axios";
 import "./css/BookingList.scss";
+
+const API_BASE_URL = "http://localhost:9070";
 
 const SIDEBAR_MENUS = [
   { key: "bookings", label: "예약내역", active: true },
@@ -18,21 +21,27 @@ const SIDEBAR_MENUS = [
   { key: "profile", label: "개인정보" },
 ];
 
-const STORAGE_KEYS = [
-  "bookings",
-  "myBookings",
-  "bookingList",
-  "latestBooking",
-  "bookingDoneData",
-];
-
 function resolvePublicImage(src) {
   const fallback = `${process.env.PUBLIC_URL}/images/productlist/osaka.jpg`;
   if (!src) return fallback;
   if (/^https?:\/\//i.test(src)) return src;
-  if (src.startsWith(process.env.PUBLIC_URL)) return src;
-  const cleaned = src.replace(/^\/+/, "");
-  return `${process.env.PUBLIC_URL}/${cleaned}`;
+
+  const cleaned = String(src).replace(/^\/+/, "");
+  if (cleaned.startsWith("uploads/")) {
+    return `${API_BASE_URL}/${cleaned}`;
+  }
+  if (cleaned.startsWith("images/")) {
+    return `${process.env.PUBLIC_URL}/${cleaned}`;
+  }
+  if (cleaned.startsWith(process.env.PUBLIC_URL.replace(/^\/+/, ""))) {
+    return `${process.env.PUBLIC_URL}/${cleaned.replace(
+      new RegExp(`^${process.env.PUBLIC_URL.replace(/^\/+/, "")}/?`),
+      ""
+    )}`;
+  }
+
+  // DB packages.thumbnail에 파일명(예: osaka_01.png)이 오는 경우
+  return `${API_BASE_URL}/uploads/${cleaned}`;
 }
 
 function CalendarIcon({ className = "" }) {
@@ -115,110 +124,105 @@ function formatWon(val) {
   return `${toNumber(val, 0).toLocaleString()}원`;
 }
 
-function normalizeUserBooking(raw) {
-  if (!raw || typeof raw !== "object") return null;
+function formatPaymentMethod(method) {
+  if (!method) return "신용카드";
+  if (method === "card") return "신용카드";
+  return method;
+}
 
-  const item = raw.booking || raw.product || raw.selectedProduct || raw;
-  const title = item.title || item.productName || item.name;
-  if (!title) return null;
+function formatPeopleRoute(row) {
+  const parts = [];
+  if (Number(row.adult_count) > 0) parts.push(`성인 ${row.adult_count}명`);
+  if (Number(row.child_count) > 0) parts.push(`아동 ${row.child_count}명`);
+  if (Number(row.infant_count) > 0) parts.push(`유아 ${row.infant_count}명`);
+  return parts.length > 0 ? parts.join(" · ") : "성인 1명";
+}
 
-  const price = toNumber(
-    item.totalPrice ?? item.price ?? item.productPrice ?? item.amount,
-    0
-  );
-  const discount = toNumber(item.discountPrice ?? item.discount, 0);
-  const finalPrice = Math.max(price - discount, 0);
-  const bookingId = item.id || item.bookingNumber || `BK-${title}`;
+function normalizeServerBooking(row) {
+  if (!row || typeof row !== "object") return null;
+
+  const totalPrice = toNumber(row.total_price, 0);
+  const discountPrice = toNumber(row.discount_price, 0);
+  const productPrice = Math.max(totalPrice + discountPrice, 0);
+  const createdDate = row.created_at
+    ? new Date(row.created_at).toLocaleDateString("ko-KR")
+    : "";
 
   return {
-    id: bookingId,
-    productId: item.productId || item.goodsId || item.itemId || "1001",
-    title,
-    badge: item.badge || item.category || "해외",
-    image: resolvePublicImage(item.image || item.img || item.thumbnail),
-    period: item.period || item.dateRange || "",
-    route: item.route || item.routeAndPeople || item.people || "성인 1명",
-    bookingNumber: item.bookingNumber || item.reservationNumber || "000-0000-00000",
+    id: row.reservation_id,
+    productId: row.product_code || row.package_id || "1001",
+    title: row.title || "예약 상품",
+    badge: row.is_canceled ? "취소됨" : "해외",
+    image: resolvePublicImage(row.thumbnail || row.image),
+    period: createdDate ? `예약일: ${createdDate}` : "",
+    route: formatPeopleRoute(row),
+    bookingNumber: row.reservation_no || String(row.reservation_id),
     isOpen: true,
-    itinerary:
-      Array.isArray(item.itinerary) && item.itinerary.length > 0
-        ? item.itinerary
-        : [
-            { day: "1일차", date: item.period || "", desc: "출발 및 이동" },
-            { day: "2일차", date: "", desc: "현지 일정" },
-            { day: "3일차", date: "", desc: "귀국 이동" },
-          ],
-    productPrice: price,
-    discountPrice: discount,
-    totalPrice: finalPrice,
-    paymentMethod: item.paymentMethod || "신용카드",
-    mileage: item.mileage || "0",
+    itinerary: [
+      { day: "1일차", date: createdDate, desc: "출발 및 이동" },
+      { day: "2일차", date: "", desc: "현지 일정" },
+      { day: "3일차", date: "", desc: "귀국 이동" },
+    ],
+    productPrice,
+    discountPrice,
+    totalPrice,
+    paymentMethod: formatPaymentMethod(row.payment_method),
+    mileage: "0",
   };
 }
 
-function removeBookingFromStorage(targetId) {
-  try {
-    for (const key of STORAGE_KEYS) {
-      const rawStr = localStorage.getItem(key);
-      if (!rawStr) continue;
-      const parsed = JSON.parse(rawStr);
-
-      if (Array.isArray(parsed)) {
-        const filtered = parsed.filter((entry) => {
-          const norm = normalizeUserBooking(entry);
-          return norm ? norm.id !== targetId : true;
-        });
-        localStorage.setItem(key, JSON.stringify(filtered));
-      } else if (parsed && typeof parsed === "object") {
-        const norm = normalizeUserBooking(parsed);
-        if (norm && norm.id === targetId) {
-          localStorage.removeItem(key);
-        }
-      }
-    }
-  } catch (e) {
-    // 무시
-  }
-}
-
 export default function BookingList() {
-  const location = useLocation();
+  const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [needsLogin, setNeedsLogin] = useState(false);
 
-  const initialBookings = useMemo(() => {
-    const stateBooking = normalizeUserBooking(location.state);
-    const savedList = [];
+  useEffect(() => {
+    const token =
+      localStorage.getItem("token") ||
+      localStorage.getItem("accessToken") ||
+      "";
 
-    try {
-      for (const key of STORAGE_KEYS) {
-        const rawStr = localStorage.getItem(key);
-        if (!rawStr) continue;
-        const parsed = JSON.parse(rawStr);
-        if (Array.isArray(parsed)) {
-          parsed.forEach((entry) => {
-            const norm = normalizeUserBooking(entry);
-            if (norm) savedList.push(norm);
-          });
-        } else {
-          const norm = normalizeUserBooking(parsed);
-          if (norm) savedList.push(norm);
-        }
-      }
-    } catch (e) {
-      // 무시
+    if (!token) {
+      setNeedsLogin(true);
+      setLoading(false);
+      return;
     }
 
-    const merged = [];
-    if (stateBooking) merged.push(stateBooking);
-    savedList.forEach((item) => {
-      if (!merged.some((m) => m.id === item.id)) {
-        merged.push(item);
-      }
-    });
+    let cancelled = false;
+    setLoading(true);
+    setErrorMsg("");
+    setNeedsLogin(false);
 
-    return merged;
-  }, [location.state]);
+    axios
+      .get(`${API_BASE_URL}/reservations/my`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => {
+        if (cancelled) return;
+        const rows = Array.isArray(res.data) ? res.data : [];
+        const normalized = rows.map(normalizeServerBooking).filter(Boolean);
+        setBookings(normalized);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err.response?.status === 401) {
+          setNeedsLogin(true);
+          setErrorMsg(err.response?.data?.error || "로그인이 필요합니다.");
+        } else {
+          setErrorMsg(
+            err.response?.data?.error || "예약내역을 불러오지 못했습니다."
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
-  const [bookings, setBookings] = useState(initialBookings);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const toggleDetail = (id) => {
     setBookings((prev) =>
@@ -230,7 +234,6 @@ export default function BookingList() {
 
   const handleCancelBooking = (id) => {
     setBookings((prev) => prev.filter((item) => item.id !== id));
-    removeBookingFromStorage(id);
   };
 
   return (
@@ -271,7 +274,22 @@ export default function BookingList() {
           </p>
           <div className="bookingHeaderLine" />
 
-          {bookings.length === 0 ? (
+          {loading ? (
+            <div className="bookingEmptyBox">
+              <p>예약내역을 불러오는 중입니다...</p>
+            </div>
+          ) : needsLogin ? (
+            <div className="bookingEmptyBox">
+              <p>{errorMsg || "로그인 후 예약내역을 확인할 수 있습니다."}</p>
+              <Link to="/login" className="productDetailBtn">
+                로그인하러 가기
+              </Link>
+            </div>
+          ) : errorMsg ? (
+            <div className="bookingEmptyBox">
+              <p>{errorMsg}</p>
+            </div>
+          ) : bookings.length === 0 ? (
             <div className="bookingEmptyBox">
               <p>예약한 여행 상품 내역이 없습니다.</p>
             </div>
@@ -288,6 +306,10 @@ export default function BookingList() {
                         src={item.image}
                         alt={item.title}
                         className="bookingThumb"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = `${process.env.PUBLIC_URL}/images/productlist/osaka_01.png`;
+                        }}
                       />
                     </div>
 

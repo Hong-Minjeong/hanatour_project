@@ -61,7 +61,7 @@ function ReservationBox({ product, pkg }) {
   };
 
   const handleReserve = async () => {
-    // 1. 로그인하여 localStorage에 저장된 회원 정보 불러오기
+    // 1. 로그인하여 localStorage에 저장된 회원 정보 및 JWT 토큰 불러오기
     let loginMember = null;
     try {
       loginMember = JSON.parse(localStorage.getItem('loginMember') || 'null');
@@ -69,14 +69,20 @@ function ReservationBox({ product, pkg }) {
       loginMember = null;
     }
 
-    // 2. 로그인 안 했으면 로그인 페이지로 (로그인 후 이 상품으로 돌아오도록 주소 전달)
-    if (!loginMember) {
+    const token =
+      localStorage.getItem('token') ||
+      localStorage.getItem('accessToken') ||
+      loginMember?.token ||
+      '';
+
+    // 2. 로그인 안 했거나 토큰이 없으면 로그인 페이지로
+    if (!loginMember || !token) {
       alert('로그인이 필요한 서비스입니다.');
       navigate('/login', { state: { from: location.pathname } });
       return;
     }
 
-    // 3. 여기부터 예약 정보 만들기
+    // 3. 예약 정보 만들기
     const memberId = loginMember.member_id ?? null;
     const packageId = pkg?.id ?? null;
 
@@ -117,19 +123,44 @@ function ReservationBox({ product, pkg }) {
       mileage: '0',
     };
 
+    // 4. 백엔드 DB에 예약 저장 (POST /reservations + Bearer 토큰)
+    let savedReservationNo = reservationNum;
+    try {
+      const res = await axios.post(
+        'http://localhost:9070/reservations',
+        {
+          package_id: packageId,
+          product_code: String(product.id || pkg.id || '1001'),
+          title: product.title || pkg.title,
+          adult_count: count.adult,
+          child_count: count.child,
+          infant_count: count.infant,
+          discount_price: 0,
+          total_price: total,
+          payment_method: 'card',
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      if (res.data?.reservation_no) {
+        savedReservationNo = res.data.reservation_no;
+        newBooking.bookingNumber = savedReservationNo;
+        newBooking.reservationNumber = savedReservationNo;
+      }
+    } catch (err) {
+      console.error('DB 예약 저장 실패:', err.response?.status, err.response?.data);
+      alert(err.response?.data?.error || '예약 저장 중 오류가 발생했습니다.');
+      return;
+    }
+
+    // 5. 완료 화면 폴백용 localStorage 저장
     try {
       const saved = JSON.parse(localStorage.getItem('bookings')) || [];
       const nextList = Array.isArray(saved) ? [newBooking, ...saved] : [newBooking];
       localStorage.setItem('bookings', JSON.stringify(nextList));
     } catch (e) {
       // 저장소 접근 실패 시 무시
-    }
-
-    try {
-      await axios.post('http://localhost:9070/orders', newBooking);
-    } catch (err) {
-      console.error('DB 예약 저장 실패:', err);
-      // 필요하면 여기서 사용자에게 안내 메시지나 alert를 띄우세요.
     }
 
     navigate('/bookingdone', { state: { booking: newBooking } });

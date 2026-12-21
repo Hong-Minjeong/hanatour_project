@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import axios from "axios";
 import "./css/Login.css";
 
-function Login({setMember }) {
+function Login({ setMember }) {
   const navigate = useNavigate();
 
   // 1. 입력값과 체크박스 상태
@@ -50,9 +50,16 @@ function Login({setMember }) {
         localStorage.removeItem("savedUserId");
       }
 
-      // 로그인한 회원 정보 저장 (헤더/메인에서 활용 가능)
-      localStorage.setItem("loginMember", JSON.stringify(res.data.member));
-      setMember(res.data.member);
+      // 로그인한 회원 정보 및 JWT 토큰 저장
+      if (res.data.member) {
+        localStorage.setItem("loginMember", JSON.stringify(res.data.member));
+        setMember?.(res.data.member);
+      }
+      if (res.data.token) {
+        localStorage.setItem("token", res.data.token);
+      } else {
+        localStorage.removeItem("token");
+      }
 
       const displayName = res.data.member?.name || trimmedId;
       alert(`${displayName}님, 로그인되었습니다!`);
