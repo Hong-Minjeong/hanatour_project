@@ -36,17 +36,40 @@ function Layout() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
 
+  // 토큰 안의 exp(만료시간)를 꺼내서 아직 유효한지 확인
+  const isTokenValid = (token) => {
+    try {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(atob(base64));
+      return payload.exp * 1000 > Date.now();
+    } catch {
+      return false;
+    }
+  };
+
   // 로그인 회원 state (새로고침해도 localStorage에서 복구)
   const [member, setMember] = useState(() => {
-    const saved = localStorage.getItem("loginMember");
-    return saved ? JSON.parse(saved) : null;
+    const saved = JSON.parse(localStorage.getItem("loginMember") || "null");
+    const token = localStorage.getItem("token") || saved?.token;
+
+    if (!saved || !token || !isTokenValid(token)) {
+      localStorage.removeItem("loginMember");
+      localStorage.removeItem("token");
+      return null;           // 만료됐으면 처음부터 로그아웃 상태로
+    }
+    return saved;
   });
 
   // 로그아웃 함수
   const handleLogout = () => {
     localStorage.removeItem("loginMember");
+    localStorage.removeItem("token");
+    localStorage.removeItem("accessToken");
     setMember(null);
   };
+
+
+
 
   return (
     <>
@@ -74,7 +97,7 @@ function Layout() {
         <Route path="*" element={<Main />} />
       </Routes>
       {!isAdmin && <Footer />}
-      {!isAdmin && <PCQuickMenu/>}
+      {!isAdmin && <PCQuickMenu />}
 
       <BottomNav />
     </>
