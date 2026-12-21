@@ -16,27 +16,40 @@ module.exports = (connection) => {
   });
 
 
-  //예약내역 reservations 테이블에 insert하기
+  //예약내역 reservations 테이블에 insert하기admin
   router.post('/', (req, res) => {
   const b = req.body || {};
 
-    // 1 ~ 4 사이 정수 보정 (members 테이블의 member_id 범위)
-    const rawMemberId = Number(b.memberId);
+    // 1. 요청 본문에서 member_id(또는 memberId) 우선 추출
+    const incomingMemberId =
+      b.member_id !== undefined && b.member_id !== null && b.member_id !== ''
+        ? b.member_id
+        : b.memberId;
+
+    const parsedMemberId = Number(incomingMemberId);
+
+    // 2. 유효한 양의 정수면 그대로 사용, 없을 때만 기존 폴백(또는 401 반환)
     const memberId =
-      Number.isInteger(rawMemberId) && rawMemberId >= 1 && rawMemberId <= 4
-        ? rawMemberId
+      Number.isInteger(parsedMemberId) && parsedMemberId > 0
+        ? parsedMemberId
         : Math.floor(Math.random() * 4) + 1;
 
     // 혹시 경로가 붙어 와도 마지막 파일명만 추출
     const thumbnail = String(b.thumbnail || '').split('/').pop() || '';
 
     const productId = Number(b.productId) || 1001;
-    const parsedPackageId = Number(b.packageId);
+    const rawPackageId =
+      b.package_id !== undefined && b.package_id !== null && b.package_id !== ''
+        ? b.package_id
+        : b.packageId;
+    const parsedPackageId = Number(rawPackageId);
     const packageId =
-      b.packageId !== undefined &&
-      b.packageId !== null &&
-      b.packageId !== '' &&
-      Number.isInteger(parsedPackageId)? parsedPackageId: null;
+      rawPackageId !== undefined &&
+      rawPackageId !== null &&
+      rawPackageId !== '' &&
+      Number.isInteger(parsedPackageId)
+        ? parsedPackageId
+        : null;
     const productCode = b.productCode || `PKG-${productId}`;
 
     const adultCount = Number.isFinite(Number(b.adultCount)) ? Number(b.adultCount) : 1;

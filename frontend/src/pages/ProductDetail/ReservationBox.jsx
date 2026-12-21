@@ -68,10 +68,23 @@ function ReservationBox({ product, pkg }) {
 
     const thumbSrc = `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`;
     const bookingId = `BK-${Date.now()}`;
+    const packageId = pkg?.id?? null;
     const reservationNum = `${String(Date.now()).slice(-11)}`;
+
+    //로그인하여 localStorage에 할당된 member_id 불러오기
+    let loginMember = null;
+    try {
+      loginMember = JSON.parse(localStorage.getItem('loginMember') || 'null');
+    } catch (e) {
+      loginMember = null;
+    }
+
+    const memberId = loginMember?.member_id ?? null;
 
     const newBooking = {
       id: bookingId,
+      member_id: memberId,
+      package_id:packageId,
       productId: product.id || pkg.id || '1001',
       title: product.title || pkg.title,
       badge: product.badge || pkg.badge || '해외',
