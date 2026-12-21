@@ -1043,8 +1043,10 @@
   gap: 1%;
   list-style: none;
 }
-.timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
-  width: 24% !important;
+@media screen and (min-width: 1025px) {
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
+    width: 24% !important;
+  }
 }
 .timedealSection > .timedealInner > .timedealButtonPrev {
   width: 4.07%;
@@ -1053,6 +1055,9 @@
 .timedealSection > .timedealInner > .timedealButtonPrev > img {
   width: 100%;
   transform: rotate(-180deg);
+}
+.timedealSection > .timedealInner > .timedealPagination {
+  display: none;
 }
 .timedealSection > .timedealInner > .timedealButtonNext {
   width: 4.07%;
@@ -1283,7 +1288,7 @@
   width: 48%;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: space-between;
 }
 .magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > h2 {
   font-size: 30px;
@@ -1316,8 +1321,8 @@
 }
 .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > img {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 26%;
+  aspect-ratio: 1/1;
   -o-object-fit: cover;
      object-fit: cover;
   -o-object-position: center;
@@ -1615,54 +1620,467 @@
   .timedealSection {
     position: relative;
     font-size: 26px;
-    padding: 60px 0;
+    padding: 50px 0;
     background: #FFFADF;
     width: 100%;
+    overflow: hidden;
   }
   .timedealSection > .timedealInner {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     width: 100%;
-    max-width: 1200px;
+    max-width: none;
     box-sizing: border-box;
     margin: 0 auto;
   }
   .timedealSection > .timedealInner > .timedealInnerBox {
-    width: 91.86%;
-    order: 2;
-    flex: 1;
+    width: 100%;
+    order: 1;
+    flex: 0 0 100%;
     min-width: 0;
   }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealTitle {
-    text-indent: 10px;
+    width: 91.86%;
+    margin: 0 auto 24px auto;
+    text-indent: 0;
     color: #333333;
-    margin-bottom: 20px;
     font-weight: bold;
+    font-size: 26px;
   }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList {
-    display: flex;
-    justify-content: space-between;
-    gap: 1%;
+    display: block;
+    width: 100%;
+    gap: 0;
     list-style: none;
   }
-  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
-    width: 24% !important;
-  }
   .timedealSection > .timedealInner > .timedealButtonPrev {
-    width: 4.07%;
-    order: 1;
+    width: 32px;
+    order: 2;
+    margin-top: 28px;
+    cursor: pointer;
   }
   .timedealSection > .timedealInner > .timedealButtonPrev > img {
+    display: block;
     width: 100%;
     transform: rotate(-180deg);
   }
-  .timedealSection > .timedealInner > .timedealButtonNext {
-    width: 4.07%;
+  .timedealSection > .timedealInner > .timedealPagination {
+    display: block;
+    position: static;
+    width: auto;
+    bottom: auto;
+    left: auto;
     order: 3;
+    margin: 28px 36px 0 36px;
+    font-size: 18px;
+    color: #333333;
+  }
+  .timedealSection > .timedealInner > .timedealButtonNext {
+    width: 32px;
+    order: 4;
+    margin-top: 28px;
+    cursor: pointer;
   }
   .timedealSection > .timedealInner > .timedealButtonNext > img {
+    display: block;
     width: 100%;
+  }
+  .abroadSection,
+  .localSection {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 40px 0;
+    margin: 0 auto;
+  }
+  .abroadSection > .abroadButtonPrev,
+  .abroadSection > .localButtonPrev,
+  .abroadSection > .abroadButtonNext,
+  .abroadSection > .localButtonNext,
+  .localSection > .abroadButtonPrev,
+  .localSection > .localButtonPrev,
+  .localSection > .abroadButtonNext,
+  .localSection > .localButtonNext {
+    position: absolute;
+    top: 62%;
+    transform: translateY(-50%);
+    width: 6%;
+    order: initial;
+    z-index: 10;
+  }
+  .abroadSection > .abroadButtonPrev > img,
+  .abroadSection > .localButtonPrev > img,
+  .abroadSection > .abroadButtonNext > img,
+  .abroadSection > .localButtonNext > img,
+  .localSection > .abroadButtonPrev > img,
+  .localSection > .localButtonPrev > img,
+  .localSection > .abroadButtonNext > img,
+  .localSection > .localButtonNext > img {
+    display: block;
+    width: 100%;
+  }
+  .abroadSection > .abroadButtonPrev,
+  .abroadSection > .localButtonPrev,
+  .localSection > .abroadButtonPrev,
+  .localSection > .localButtonPrev {
+    left: 0.8%;
+  }
+  .abroadSection > .abroadButtonPrev > img,
+  .abroadSection > .localButtonPrev > img,
+  .localSection > .abroadButtonPrev > img,
+  .localSection > .localButtonPrev > img {
+    transform: rotate(-180deg);
+  }
+  .abroadSection > .abroadButtonNext,
+  .abroadSection > .localButtonNext,
+  .localSection > .abroadButtonNext,
+  .localSection > .localButtonNext {
+    right: 0.8%;
+  }
+  .abroadWrap,
+  .localWrap {
+    width: 100%;
+    padding: 0 0 60px 0;
+    position: relative;
+    order: initial;
+  }
+  .abroadWrap .swiper-pagination,
+  .localWrap .swiper-pagination {
+    bottom: 16px;
+  }
+  .abroadWrap .swiper-pagination .swiper-pagination-bullet,
+  .localWrap .swiper-pagination .swiper-pagination-bullet {
+    background: #5E2BB8;
+    transition: 0.5s;
+  }
+  .abroadWrap .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active,
+  .localWrap .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    width: 26px !important;
+    border-radius: 10px;
+  }
+  .abroadWrap .abroadInner,
+  .abroadWrap .localInner,
+  .localWrap .abroadInner,
+  .localWrap .localInner {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0 auto;
+    position: relative;
+  }
+  .abroadWrap .abroadInner > h2,
+  .abroadWrap .localInner > h2,
+  .localWrap .abroadInner > h2,
+  .localWrap .localInner > h2 {
+    position: absolute;
+    top: 6.5vw;
+    left: 8%;
+    width: auto;
+    font-size: 28px;
+    line-height: 1.35;
+    color: #ffffff;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .abroadWrap .abroadInner > a,
+  .abroadWrap .localInner > a,
+  .localWrap .abroadInner > a,
+  .localWrap .localInner > a {
+    display: block;
+    width: 100%;
+  }
+  .abroadWrap .abroadInner > a > img,
+  .abroadWrap .localInner > a > img,
+  .localWrap .abroadInner > a > img,
+  .localWrap .localInner > a > img {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-radius: 0;
+  }
+  .abroadWrap .abroadInner > .abroadContentList,
+  .abroadWrap .abroadInner > .localContentList,
+  .abroadWrap .localInner > .abroadContentList,
+  .abroadWrap .localInner > .localContentList,
+  .localWrap .abroadInner > .abroadContentList,
+  .localWrap .abroadInner > .localContentList,
+  .localWrap .localInner > .abroadContentList,
+  .localWrap .localInner > .localContentList {
+    position: static;
+    width: 86%;
+    margin: 40px auto 0 auto;
+    display: flex;
+    justify-content: space-between;
+  }
+  .abroadWrap .abroadInner > .abroadContentList > li,
+  .abroadWrap .abroadInner > .localContentList > li,
+  .abroadWrap .localInner > .abroadContentList > li,
+  .abroadWrap .localInner > .localContentList > li,
+  .localWrap .abroadInner > .abroadContentList > li,
+  .localWrap .abroadInner > .localContentList > li,
+  .localWrap .localInner > .abroadContentList > li,
+  .localWrap .localInner > .localContentList > li {
+    width: 32%;
+  }
+  .magazineSection {
+    width: 100%;
+    padding: 60px 0;
+    background: #F9D7C8;
+  }
+  .magazineSection > .magazineInner {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+  }
+  .magazineSection > .magazineInner > a {
+    display: inline-block;
+    width: 50%;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft {
+    position: relative;
+    width: 100%;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft > img:first-child {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft > img:nth-child(2) {
+    position: absolute;
+    width: 40%;
+    top: 58%;
+    left: -10%;
+    z-index: 10;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft > p {
+    position: absolute;
+    bottom: 0;
+    font-size: 14px;
+    color: #ffffff;
+    width: 98%;
+    line-height: 30px;
+    background: #BF7665;
+    border-radius: 0 0 10px 10px;
+    padding-right: 2%;
+    text-align: right;
+  }
+  .magazineSection > .magazineInner > .magazineRight {
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > h2 {
+    font-size: 30px;
+    font-weight: bold;
+    padding: 4% 0 2% 0;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:first-child {
+    display: inline-block;
+    position: relative;
+    font-size: 16px;
+    padding-bottom: 6px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:first-child::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #333333;
+    border-radius: 100px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:last-child {
+    font-size: 14px;
+    line-height: 120%;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightText > p:last-child br {
+    display: none;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign {
+    display: flex;
+    gap: 3%;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > img {
+    display: block;
+    width: 24%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: center;
+       object-position: center;
+    border-radius: 10px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText {
+    display: flex;
+    flex-direction: column;
+    gap: 14%;
+    justify-content: center;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > h3 {
+    font-weight: bold;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > p:nth-child(2) {
+    font-size: 14px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child {
+    font-weight: bold;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child > span {
+    font-size: 14px;
+    font-weight: normal;
+  }
+  .anhSection {
+    font-size: 26px;
+    padding: 60px 0;
+  }
+  .anhSection > .anhInner {
+    width: 96%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .anhSection > .anhInner > .anhTitle {
+    color: #333333;
+    font-weight: bold;
+  }
+  .anhSection > .anhInner > .anhTabmenuList {
+    display: flex;
+    gap: 18px;
+  }
+  .anhSection > .anhInner > .anhTabmenuList > li {
+    border: 1px solid #5E2BB8;
+    background: #ffffff;
+    color: #5E2BB8;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    font-size: 18px;
+    padding: 8px 28px;
+    margin: 40px 0 60px 0;
+    cursor: pointer;
+  }
+  .anhSection > .anhInner > .anhTabmenuList > .act {
+    border: 1px solid #5E2BB8;
+    background: #5E2BB8;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    font-size: 18px;
+    padding: 8px 28px;
+    margin: 40px 0 60px 0;
+  }
+  .anhSection > .anhInner > .anhContentList {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+  }
+  .anhSection > .anhInner > .anhContentList > .anhContent {
+    width: 24%;
+  }
+  .tourTicketSection > .tourTicketInner {
+    width: 91.86%;
+    padding: 60px 4.07%;
+    display: flex;
+    flex-direction: column;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft {
+    width: 100%;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft .tourTicketText h2 {
+    font-size: 24px;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft .tourTicketText p {
+    font-size: 14px;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList {
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li {
+    border: 1px solid #5E2BB8;
+    background: #ffffff;
+    color: #5E2BB8;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    position: relative;
+    width: 100%;
+    font-size: 16px;
+    font-weight: normal;
+    padding: 7px 20px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li > span {
+    position: absolute;
+    z-index: 11;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act {
+    color: #fff;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    border-radius: 50px;
+    display: block;
+    background: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    height: 40px;
+    z-index: 10;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketContentList {
+    display: flex;
+    width: 100%;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketContentList > .tourTicketContent {
+    width: 33.33%;
+    padding-top: 20px;
+  }
+  .eventSection .eventInner {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+  .eventSection .eventInner .eventLeftBox {
+    width: 100%;
+    height: 140px;
+  }
+  .eventSection .eventInner .eventTitle {
+    width: 100%;
+    font-size: 26px;
+    padding: 30px 4.07%;
+  }
+  .eventSection .eventInner .eventTitle br {
+    display: none;
+  }
+  .eventSection .eventInner .eventCarddesignList {
+    width: 100%;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+  }
+  .eventSection .eventInner .eventCarddesignList li {
+    width: 91.86%;
+    margin: 10px 4.07%;
   }
 }
 @media (max-width: 767px) {
@@ -1750,54 +2168,526 @@
   }
   .timedealSection {
     position: relative;
-    font-size: 26px;
-    padding: 60px 0;
+    font-size: 22px;
+    padding: 40px 0;
     background: #FFFADF;
     width: 100%;
+    overflow: hidden;
   }
   .timedealSection > .timedealInner {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     width: 100%;
-    max-width: 1200px;
+    max-width: none;
     box-sizing: border-box;
     margin: 0 auto;
   }
   .timedealSection > .timedealInner > .timedealInnerBox {
-    width: 91.86%;
-    order: 2;
-    flex: 1;
+    width: 100%;
+    order: 1;
+    flex: 0 0 100%;
     min-width: 0;
   }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealTitle {
-    text-indent: 10px;
+    width: 91.86%;
+    margin: 0 auto 20px auto;
+    text-indent: 0;
     color: #333333;
-    margin-bottom: 20px;
     font-weight: bold;
+    font-size: 22px;
   }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList {
-    display: flex;
-    justify-content: space-between;
-    gap: 1%;
+    display: block;
+    width: 100%;
+    gap: 0;
     list-style: none;
   }
-  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent {
-    width: 24% !important;
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > h3 {
+    font-size: 15px;
+    line-height: 20px;
+    height: 40px;
+    margin-top: 14px;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .tCost {
+    font-size: 14px;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .dCost {
+    font-size: 20px;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .dCost > .won {
+    font-size: 16px;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .departureDate {
+    font-size: 14px;
+  }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .TagBox {
+    font-size: 13px;
   }
   .timedealSection > .timedealInner > .timedealButtonPrev {
-    width: 4.07%;
-    order: 1;
+    width: 28px;
+    order: 2;
+    margin-top: 24px;
+    cursor: pointer;
   }
   .timedealSection > .timedealInner > .timedealButtonPrev > img {
+    display: block;
     width: 100%;
     transform: rotate(-180deg);
   }
-  .timedealSection > .timedealInner > .timedealButtonNext {
-    width: 4.07%;
+  .timedealSection > .timedealInner > .timedealPagination {
+    display: block;
+    position: static;
+    width: auto;
+    bottom: auto;
+    left: auto;
     order: 3;
+    margin: 24px 28px 0 28px;
+    font-size: 15px;
+    color: #333333;
+  }
+  .timedealSection > .timedealInner > .timedealButtonNext {
+    width: 28px;
+    order: 4;
+    margin-top: 24px;
+    cursor: pointer;
   }
   .timedealSection > .timedealInner > .timedealButtonNext > img {
+    display: block;
     width: 100%;
+  }
+  .abroadSection,
+  .localSection {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 40px 0;
+    margin: 0 auto;
+  }
+  .abroadSection > .abroadButtonPrev,
+  .abroadSection > .localButtonPrev,
+  .abroadSection > .abroadButtonNext,
+  .abroadSection > .localButtonNext,
+  .localSection > .abroadButtonPrev,
+  .localSection > .localButtonPrev,
+  .localSection > .abroadButtonNext,
+  .localSection > .localButtonNext {
+    position: absolute;
+    top: 64%;
+    transform: translateY(-50%);
+    width: 7%;
+    order: initial;
+    z-index: 10;
+  }
+  .abroadSection > .abroadButtonPrev > img,
+  .abroadSection > .localButtonPrev > img,
+  .abroadSection > .abroadButtonNext > img,
+  .abroadSection > .localButtonNext > img,
+  .localSection > .abroadButtonPrev > img,
+  .localSection > .localButtonPrev > img,
+  .localSection > .abroadButtonNext > img,
+  .localSection > .localButtonNext > img {
+    display: block;
+    width: 100%;
+  }
+  .abroadSection > .abroadButtonPrev,
+  .abroadSection > .localButtonPrev,
+  .localSection > .abroadButtonPrev,
+  .localSection > .localButtonPrev {
+    left: 0.8%;
+  }
+  .abroadSection > .abroadButtonPrev > img,
+  .abroadSection > .localButtonPrev > img,
+  .localSection > .abroadButtonPrev > img,
+  .localSection > .localButtonPrev > img {
+    transform: rotate(-180deg);
+  }
+  .abroadSection > .abroadButtonNext,
+  .abroadSection > .localButtonNext,
+  .localSection > .abroadButtonNext,
+  .localSection > .localButtonNext {
+    right: 0.8%;
+  }
+  .abroadWrap,
+  .localWrap {
+    width: 100%;
+    padding: 0 0 46px 0;
+    position: relative;
+    order: initial;
+  }
+  .abroadWrap .swiper-pagination,
+  .localWrap .swiper-pagination {
+    bottom: 12px;
+  }
+  .abroadWrap .swiper-pagination .swiper-pagination-bullet,
+  .localWrap .swiper-pagination .swiper-pagination-bullet {
+    background: #5E2BB8;
+    transition: 0.5s;
+  }
+  .abroadWrap .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active,
+  .localWrap .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    width: 26px !important;
+    border-radius: 10px;
+  }
+  .abroadWrap .abroadInner,
+  .abroadWrap .localInner,
+  .localWrap .abroadInner,
+  .localWrap .localInner {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0 auto;
+    position: relative;
+  }
+  .abroadWrap .abroadInner > h2,
+  .abroadWrap .localInner > h2,
+  .localWrap .abroadInner > h2,
+  .localWrap .localInner > h2 {
+    position: absolute;
+    top: 8vw;
+    left: 8%;
+    width: auto;
+    font-size: clamp(18px, 4.5vw, 24px);
+    line-height: 1.35;
+    color: #ffffff;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .abroadWrap .abroadInner > a,
+  .abroadWrap .localInner > a,
+  .localWrap .abroadInner > a,
+  .localWrap .localInner > a {
+    display: block;
+    width: 100%;
+  }
+  .abroadWrap .abroadInner > a > img,
+  .abroadWrap .localInner > a > img,
+  .localWrap .abroadInner > a > img,
+  .localWrap .localInner > a > img {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-radius: 0;
+  }
+  .abroadWrap .abroadInner > .abroadContentList,
+  .abroadWrap .abroadInner > .localContentList,
+  .abroadWrap .localInner > .abroadContentList,
+  .abroadWrap .localInner > .localContentList,
+  .localWrap .abroadInner > .abroadContentList,
+  .localWrap .abroadInner > .localContentList,
+  .localWrap .localInner > .abroadContentList,
+  .localWrap .localInner > .localContentList {
+    position: static;
+    width: 84%;
+    margin: 28px auto 0 auto;
+    display: flex;
+    justify-content: space-between;
+  }
+  .abroadWrap .abroadInner > .abroadContentList > li,
+  .abroadWrap .abroadInner > .localContentList > li,
+  .abroadWrap .localInner > .abroadContentList > li,
+  .abroadWrap .localInner > .localContentList > li,
+  .localWrap .abroadInner > .abroadContentList > li,
+  .localWrap .abroadInner > .localContentList > li,
+  .localWrap .localInner > .abroadContentList > li,
+  .localWrap .localInner > .localContentList > li {
+    width: 32%;
+  }
+  .magazineSection {
+    width: 100%;
+    padding: 40px 0 50px 0;
+  }
+  .magazineSection > .magazineInner {
+    width: 91.86%;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .magazineSection > .magazineInner > a {
+    display: block;
+    width: 100%;
+    order: 2;
+    margin-bottom: 28px;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft > img:first-child {
+    aspect-ratio: 1/1;
+    -o-object-fit: cover;
+       object-fit: cover;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft > img:nth-child(2) {
+    width: 36%;
+    top: auto;
+    bottom: -12px;
+    left: -6%;
+  }
+  .magazineSection > .magazineInner > a > .magazineLeft > p {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 4%;
+    font-size: 13px;
+    line-height: 26px;
+  }
+  .magazineSection > .magazineInner > .magazineRight {
+    display: contents;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:first-child {
+    display: block;
+    width: 100%;
+    order: 1;
+    margin-bottom: 24px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:first-child > .magazineRightText > p:first-child {
+    font-size: 13px;
+    padding-bottom: 6px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:first-child > .magazineRightText > h2 {
+    font-size: 22px;
+    padding: 12px 0 10px 0;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:first-child > .magazineRightText > p:last-child {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:first-child > .magazineRightText > p:last-child > br {
+    display: inline-block;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2),
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) {
+    display: block;
+    width: 100%;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign,
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign > img,
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign > img {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign > .magazineRightCarddesignText,
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign > .magazineRightCarddesignText {
+    gap: 6px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign > .magazineRightCarddesignText > h3,
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign > .magazineRightCarddesignText > h3 {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign > .magazineRightCarddesignText > p:nth-child(2),
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign > .magazineRightCarddesignText > p:nth-child(2) {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child,
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child {
+    font-size: 16px;
+    margin-top: 2px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child > span,
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) > .magazineRightCarddesign > .magazineRightCarddesignText > p:last-child > span {
+    font-size: 13px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(2) {
+    order: 3;
+    margin-bottom: 20px;
+  }
+  .magazineSection > .magazineInner > .magazineRight > a:nth-child(3) {
+    order: 4;
+  }
+  .anhSection {
+    font-size: 26px;
+    padding: 40px 0;
+    overflow: hidden;
+  }
+  .anhSection > .anhInner {
+    width: 91.86%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .anhSection > .anhInner > .anhTitle {
+    color: #333333;
+    font-weight: bold;
+  }
+  .anhSection > .anhInner > .anhTabmenuList {
+    display: flex;
+    gap: 18px;
+  }
+  .anhSection > .anhInner > .anhTabmenuList > li {
+    border: 1px solid #5E2BB8;
+    background: #ffffff;
+    color: #5E2BB8;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    font-size: 18px;
+    padding: 8px 28px;
+    margin: 20px 0 40px 0;
+    cursor: pointer;
+  }
+  .anhSection > .anhInner > .anhTabmenuList > .act {
+    border: 1px solid #5E2BB8;
+    background: #5E2BB8;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    font-size: 18px;
+    padding: 8px 28px;
+    margin: 20px 0 40px 0;
+  }
+  .anhSection > .anhInner > .anhContentList {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    list-style: none;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent {
+    width: auto;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 {
+    width: 90%;
+    margin: 0;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 0;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > img {
+    border-radius: 10px;
+    aspect-ratio: 6/7;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text {
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text > h3 {
+    margin-top: 0;
+    height: auto;
+    font-size: 16px;
+    font-weight: 500;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text > .txt {
+    height: auto;
+    padding: 4px 0 0 0;
+    font-size: 12px;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text > .txt:empty {
+    display: none;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text > .Cost {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text > .Cost > .won {
+    font-size: 14px;
+    font-weight: normal;
+  }
+  .tourTicketSection > .tourTicketInner {
+    width: 91.86%;
+    padding: 40px 4.07%;
+    display: flex;
+    flex-direction: column;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft {
+    width: 100%;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft .tourTicketText h2 {
+    font-size: 24px;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft .tourTicketText p {
+    font-size: 14px;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList {
+    width: 98%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li {
+    border: 1px solid #5E2BB8;
+    background: #ffffff;
+    color: #5E2BB8;
+    border-radius: 50px;
+    padding: 22px 60px;
+    margin: 16px 0 0 0;
+    font-size: 22px;
+    line-height: 22px;
+    position: relative;
+    width: 100%;
+    font-size: 16px;
+    font-weight: normal;
+    padding: 7px 20px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li > span {
+    position: absolute;
+    z-index: 11;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act {
+    color: #fff;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    border-radius: 50px;
+    display: block;
+    background: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    height: 40px;
+    z-index: 10;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketContentList {
+    display: flex;
+    width: 100%;
+  }
+  .tourTicketSection > .tourTicketInner > .tourTicketContentList > .tourTicketContent {
+    width: 33.33%;
+    padding-top: 20px;
+  }
+  .eventSection .eventInner {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+  .eventSection .eventInner .eventLeftBox {
+    width: 100%;
+    height: 100px;
+  }
+  .eventSection .eventInner .eventTitle {
+    width: 100%;
+    font-size: 18px;
+    padding: 10px 4.07%;
+  }
+  .eventSection .eventInner .eventTitle br {
+    display: none;
+  }
+  .eventSection .eventInner .eventCarddesignList {
+    width: 86%;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 7% 0 7%;
+  }
+  .eventSection .eventInner .eventCarddesignList li {
+    width: 91.86%;
+    margin: 10px 4.07%;
   }
 }/*# sourceMappingURL=Main.css.map */

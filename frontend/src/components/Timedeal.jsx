@@ -1,16 +1,37 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation } from 'swiper/modules'
+import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import Carddesign1 from './Carddesign1'
 import MainData from '../data/main.json'
+import useViewportType from './useViewportType'
+
+const SWIPER_CONFIG = {
+  pc: {
+    slidesPerView: 4,
+    spaceBetween: 15,
+    centeredSlides: false,
+    slidesOffsetBefore: 0,
+  },
+  tablet: {
+    slidesPerView: 2.6,
+    spaceBetween: 20,
+    centeredSlides: false,
+    slidesOffsetBefore: 110,
+  },
+  mobile: {
+    slidesPerView: 1.55,
+    spaceBetween: 16,
+    centeredSlides: true,
+    slidesOffsetBefore: 0,
+  },
+}
 
 function Timedeal() {
-  // ref 대신 state로 버튼 DOM 요소를 보관하면 연결 시점에 맞춰 Swiper가 갱신됩니다.
-  const [prevEl, setPrevEl] = useState(null)
-  const [nextEl, setNextEl] = useState(null)
+  const viewportType = useViewportType()
+  const swiperConfig = SWIPER_CONFIG[viewportType]
 
   return (
     <>
@@ -19,21 +40,23 @@ function Timedeal() {
           <div className="timedealInnerBox">
             <h2 className="timedealTitle">타임딜</h2>
             <Swiper
-            modules={[Navigation]}
-            spaceBetween={15} //슬라이드 이미지 간격
-            slidesPerView={4} //한 페이지 슬라이드 수
-            navigation={{
-              prevEl: prevEl,
-              nextEl: nextEl
-            }}
-            onBeforeInit={(swiper) => {
-              if (swiper.params.navigation && typeof swiper.params.navigation !== 'boolean') {
-                swiper.params.navigation.prevEl = prevEl
-                swiper.params.navigation.nextEl = nextEl
-              }
-            }}
-            loop={true}
-            className="timedealContentList">  
+              key={viewportType}
+              modules={[Navigation, Pagination]}
+              spaceBetween={swiperConfig.spaceBetween} //슬라이드 이미지 간격
+              slidesPerView={swiperConfig.slidesPerView} //한 페이지 슬라이드 수
+              centeredSlides={swiperConfig.centeredSlides}
+              slidesOffsetBefore={swiperConfig.slidesOffsetBefore}
+              navigation={{
+                prevEl: '.timedealSection .timedealButtonPrev',
+                nextEl: '.timedealSection .timedealButtonNext',
+              }}
+              pagination={{
+                el: '.timedealSection .timedealPagination',
+                type: 'fraction',
+              }}
+              loop={true}
+              className="timedealContentList"
+            >
               {MainData.filter((item) => item.category === 1)
               .map(item=>(
                 <SwiperSlide key={item.id} className="timedealContent">
@@ -42,10 +65,11 @@ function Timedeal() {
               ))}
             </Swiper>
           </div>
-          <button type="button" ref={setPrevEl} className="timedealButtonPrev">
+          <button type="button" className="timedealButtonPrev">
             <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 왼쪽 이동 버튼" />
           </button>
-          <button type="button" ref={setNextEl} className="timedealButtonNext">
+          <div className="timedealPagination"></div>
+          <button type="button" className="timedealButtonNext">
             <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 오른쪽 이동 버튼" />
           </button>
         </article>

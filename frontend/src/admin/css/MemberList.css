@@ -1,0 +1,53 @@
+.adminPageTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+.adminMemberList {
+  background: #fff;
+  color: #333;
+}
+.adminMemberList .adminBoardTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+  text-align: center;
+}
+.adminMemberList .adminBoardTable thead {
+  height: 130px;
+  background: #d9d9d9;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  font-weight: bold;
+}
+.adminMemberList .adminBoardTable thead th {
+  align-content: center;
+  border-right: 1px solid #333;
+}
+.adminMemberList .adminBoardTable thead th:last-child {
+  border-right: none;
+}
+.adminMemberList .adminBoardTable thead tr:last-child th {
+  border-top: 1px solid #333;
+  border-right: 1px solid #333;
+}
+.adminMemberList .adminBoardTable tbody {
+  border-bottom: 1px solid #333;
+  font-size: 16px;
+}
+.adminMemberList .adminBoardTable tbody tr {
+  height: 66px;
+}
+.adminMemberList .adminBoardTable tbody tr td {
+  align-content: center;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #999;
+}
+.adminMemberList .adminBoardTable tbody tr td:last-child {
+  border-right: none;
+}
+.adminMemberList .adminBoardTable tbody tr:nth-child(even) {
+  background: #e3e3e3;
+}/*# sourceMappingURL=MemberList.css.map */

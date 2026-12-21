@@ -213,23 +213,9 @@ app.get('/members', (req, res) => {
   });
 });
 
-/*==========================
-  주문내역 조회 (reservations)
-===========================*/
-app.get('/orders', (req, res) => {
-  connection.query('select r.reservation_id, r.reservation_no, r.product_code, r.title, m.name, r.adult_count, r.child_count, r.infant_count, r.discount_price, r.total_price, r.payment_method, r.created_at, r.is_canceled from reservations r join  members m on r.member_id=m.member_id', (err, results) => {
-    if (err) {//조회 실패시
-      console.log('쿼리문 오류:', err);
-      res.status(500).json({ err: 'DB 쿼리 오류' });
-      return;
-    }
-    //조회 성공시
-    res.json(results);
-  });
-});
 
 /*==========================
-  라우터 분리 (routes 폴더)
+라우터 분리 (routes 폴더)
 ===========================*/
 const noticesRouter = require('./routes/notices')(connection);
 app.use('/notices', noticesRouter);
@@ -237,6 +223,8 @@ app.use('/notices', noticesRouter);
 const membersRouter = require('./routes/members')(connection);
 app.use('/members', membersRouter);
 
+const ordersRouter = require('./routes/orders')(connection);
+app.use('/orders', ordersRouter);
 
 
 /*==========================

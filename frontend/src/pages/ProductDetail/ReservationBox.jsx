@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import WishPopup from '../../components/WishPopup';
+import axios from 'axios';
 
 // 오른쪽: 인원선택, 총 금액, 찜, 예약하기, 혜택
 function ReservationBox({ product, pkg }) {
@@ -58,7 +59,7 @@ function ReservationBox({ product, pkg }) {
     setShowPopup(!wished);
   };
 
-  const handleReserve = () => {
+  const handleReserve = async () => {
     const peopleParts = [
       count.adult > 0 ? `성인 ${count.adult}명` : null,
       count.child > 0 ? `아동 ${count.child}명` : null,
@@ -80,6 +81,9 @@ function ReservationBox({ product, pkg }) {
       duration: product.duration || pkg.duration || '',
       route: peopleParts.length > 0 ? peopleParts.join(' · ') : '성인 1명',
       routeAndPeople: peopleParts.length > 0 ? peopleParts.join(' ') : '성인 1명',
+      adultCount: count.adult,
+      childCount: count.child,
+      infantCount: count.infant,
       bookingNumber: reservationNum,
       reservationNumber: reservationNum,
       isOpen: true,
@@ -97,6 +101,13 @@ function ReservationBox({ product, pkg }) {
       localStorage.setItem('bookings', JSON.stringify(nextList));
     } catch (e) {
       // 저장소 접근 실패 시 무시
+    }
+
+    try {
+      await axios.post('http://localhost:9070/orders', newBooking);
+    } catch (err) {
+      console.error('DB 예약 저장 실패:', err);
+      // 필요하면 여기서 사용자에게 안내 메시지나 alert를 띄우세요.
     }
 
     navigate('/bookingdone', { state: { booking: newBooking } });

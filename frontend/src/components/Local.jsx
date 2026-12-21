@@ -7,8 +7,12 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import Carddesign2 from './Carddesign2'
 import MainData from '../data/main.json'
+import useViewportType from './useViewportType'
 
 function Local() {
+  const viewportType = useViewportType();
+  const imageSuffix = viewportType === 'tablet' ? 'Tablet' : viewportType === 'mobile' ? 'Mobile' : '';
+
   //네비게이션 swiper 바깥 태그로 연결하기 위한 Ref
   const prevLocal = useRef(null);
   const nextLocal = useRef(null);
@@ -33,8 +37,8 @@ function Local() {
   
   //테마여행 데이터 배열객체 변수
   const localTheme = [
-    {category:3, title1:'국내여행?', title2:'내맘대로!', image:'/images/main/localThemeImg1.jpg', alt:'국내여행 테마이미지1'},
-    {category:3, title1:'겨울하면?', title2:'아름다운 설경!', image:'/images/main/localThemeImg2.jpg', alt:'국내여행 테마이미지2'}
+    {category:3, title1:'국내여행?', title2:'내맘대로!', image:`/images/main/localThemeImg${imageSuffix}1.jpg`, alt:'국내여행 테마이미지1'},
+    {category:3, title1:'겨울하면?', title2:'아름다운 설경!', image:`/images/main/localThemeImg${imageSuffix}2.jpg`, alt:'국내여행 테마이미지2'}
   ]
 
   //현재 테마 인덱스 관리를 위한 상태변수

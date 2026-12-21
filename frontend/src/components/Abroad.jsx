@@ -7,8 +7,12 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import Carddesign2 from './Carddesign2'
 import MainData from '../data/main.json'
+import useViewportType from './useViewportType'
 
 function Abroad() {
+  const viewportType = useViewportType();
+  const imageSuffix = viewportType === 'tablet' ? 'Tablet' : viewportType === 'mobile' ? 'Mobile' : '';
+
   //네비게이션 swiper 바깥 태그로 연결하기 위한 Ref
   const prevAbroad = useRef(null);
   const nextAbroad = useRef(null);
@@ -33,8 +37,8 @@ function Abroad() {
 
   //테마여행 데이터 배열객체 변수
   const abTheme = [
-    { category:2, title1:'해외여행?', title2:'내맘대로!', image:'/images/main/abroadThemeImg1.jpg', alt:'해외여행 테마이미지1'},
-    { category:2, title1:'가성비는?', title2:'엔저여행!', image:'/images/main/abroadThemeImg2.jpg', alt:'해외여행 테마이미지2'}   
+    { category:2, title1:'해외여행?', title2:'내맘대로!', image:`/images/main/abroadThemeImg${imageSuffix}1.jpg`, alt:'해외여행 테마이미지1'},
+    { category:2, title1:'가성비는?', title2:'엔저여행!', image:`/images/main/abroadThemeImg${imageSuffix}2.jpg`, alt:'해외여행 테마이미지2'}   
   ]
 
   //현재 테마 인덱스 관리를 위한 상태변수

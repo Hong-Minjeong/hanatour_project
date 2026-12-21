@@ -44,7 +44,7 @@ function OrderList() {
           </tr>
         </thead>
         {orders.map((order)=>(  
-          <tbody>
+          <tbody key={order.reservation_id}>
             <tr>
             <th>{order.reservation_id}</th>
             <th>{order.reservation_no}</th>
