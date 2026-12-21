@@ -226,6 +226,9 @@ app.use('/members', membersRouter);
 const ordersRouter = require('./routes/orders')(connection);
 app.use('/orders', ordersRouter);
 
+const reservationsRouter = require('./routes/reservations')(connection, SECRET_KEY);
+app.use('/reservations', reservationsRouter);
+
 
 /*==========================
   관리자페이지 로그인
