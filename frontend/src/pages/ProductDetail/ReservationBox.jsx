@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import WishPopup from '../../components/WishPopup';
@@ -8,6 +8,7 @@ import axios from 'axios';
 // 오른쪽: 인원선택, 총 금액, 찜, 예약하기, 혜택
 function ReservationBox({ product, pkg }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [count, setCount] = useState({ adult: 1, child: 0, infant: 0 });
   const [wishList, setWishList] = useState(
@@ -60,6 +61,25 @@ function ReservationBox({ product, pkg }) {
   };
 
   const handleReserve = async () => {
+    // 1. 로그인하여 localStorage에 저장된 회원 정보 불러오기
+    let loginMember = null;
+    try {
+      loginMember = JSON.parse(localStorage.getItem('loginMember') || 'null');
+    } catch (e) {
+      loginMember = null;
+    }
+
+    // 2. 로그인 안 했으면 로그인 페이지로 (로그인 후 이 상품으로 돌아오도록 주소 전달)
+    if (!loginMember) {
+      alert('로그인이 필요한 서비스입니다.');
+      navigate('/login', { state: { from: location.pathname } });
+      return;
+    }
+
+    // 3. 여기부터 예약 정보 만들기
+    const memberId = loginMember.member_id ?? null;
+    const packageId = pkg?.id ?? null;
+
     const peopleParts = [
       count.adult > 0 ? `성인 ${count.adult}명` : null,
       count.child > 0 ? `아동 ${count.child}명` : null,
@@ -68,23 +88,12 @@ function ReservationBox({ product, pkg }) {
 
     const thumbSrc = `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`;
     const bookingId = `BK-${Date.now()}`;
-    const packageId = pkg?.id?? null;
     const reservationNum = `${String(Date.now()).slice(-11)}`;
-
-    //로그인하여 localStorage에 할당된 member_id 불러오기
-    let loginMember = null;
-    try {
-      loginMember = JSON.parse(localStorage.getItem('loginMember') || 'null');
-    } catch (e) {
-      loginMember = null;
-    }
-
-    const memberId = loginMember?.member_id ?? null;
 
     const newBooking = {
       id: bookingId,
       member_id: memberId,
-      package_id:packageId,
+      package_id: packageId,
       productId: product.id || pkg.id || '1001',
       title: product.title || pkg.title,
       badge: product.badge || pkg.badge || '해외',

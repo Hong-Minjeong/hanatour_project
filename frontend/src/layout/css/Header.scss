@@ -172,6 +172,7 @@ button {
       .btn_all {
         width: $btnAllW;
         @include menu_btn(16px);
+        width: 100px;
         font-weight: 500;
         display: flex;
         align-items: center;
@@ -186,6 +187,7 @@ button {
 
       // 1뎁스
       .depth1_pc {
+        padding-left: 30px;
         display: flex;
         align-items: stretch;
 
@@ -263,7 +265,7 @@ button {
         margin-left: auto;
         padding: 5px 0;
         display: flex;
-        gap: 10px;
+        gap: 20px;
 
         li {
           a {

@@ -5,17 +5,17 @@
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars } from '@fortawesome/free-solid-svg-icons';
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import React, { useState, useEffect } from 'react'
 
 import '../layout/css/Header.css';
 import { gnbMenu, iconMenuPC } from '../data/menuData';
 
-function Gnb({member}) {
+function Gnb({ member }) {
   // 전체 메뉴 버튼 눌렀는지 확인
   const [isAllOpen, setIsAllOpen] = useState(false);
 
-  const nickname = member?.nickname || member?.name; 
+  const nickname = member?.nickname || member?.name;
 
   // 마이메뉴 호버 변경 할지 체크하는 함수, 로그인했는지 체크해서 t/f 변경
   const isLoggedIn = !!member;
@@ -23,6 +23,18 @@ function Gnb({member}) {
   //현재 주소 정보
   const location = useLocation();
 
+  const navigate = useNavigate();
+
+
+  // 아이콘 메뉴 클릭 시 로그인 체크
+  const handleIconClick = (e) => {
+    if (!isLoggedIn) {
+      e.preventDefault(); 
+      alert('회원 전용 메뉴입니다. 로그인해 주세요.');
+      navigate('/login');
+    }
+    // 로그인 상태면 Link가 원래 주소로 이동
+  };
 
   // 주소(pathname)가 바뀔 때마다 전체메뉴 닫기
   useEffect(() => {
@@ -62,11 +74,15 @@ function Gnb({member}) {
           <ul className="icon_menu">
             {iconMenuPC.map((menu) => (
               <li key={menu.id} className={menu.id === 1 ? 'my_menu' : ''}>
-                {/* 로그인 체크해서 했으면 -> 예약페이지/찜페이지 / 아니면 로그인 페이지로 이동 */}
-                <Link to={menu.title === "찜" ? "/wishlist" : menu.path}>
+                {/* 로그인 했으면 -> 원래 페이지 / 아니면 알림 후 로그인 페이지 */}
+                <Link
+                  to={menu.title === "찜" ? "/wishlist" : menu.path}
+                  onClick={handleIconClick}
+                >
                   <FontAwesomeIcon icon={menu.icon} />
                   <span>{menu.title}</span>
                 </Link>
+
 
                 {menu.id === 1 && (
                   // 마이메뉴 호버했을때, 로그인 전, 로그인 후
@@ -97,7 +113,7 @@ function Gnb({member}) {
                     ) : (
                       // 로그인 안했을때 보이는 호버 메뉴
                       <>
-                        <p className='drop_title'>마이메뉴는 <br/>회원 전용 메뉴입니다.</p>
+                        <p className='drop_title'>마이메뉴는 <br />회원 전용 메뉴입니다.</p>
                         <div className="drop_body">
                           <Link to="/login" className="btn_login">로그인</Link>
                           <Link to="/join" className="btn_join">회원가입</Link>

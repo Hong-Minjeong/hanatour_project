@@ -103,6 +103,7 @@ button {
     border: none;
     font-size: 16px;
     cursor: pointer;
+    width: 100px;
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -114,6 +115,7 @@ button {
     vertical-align: 0;
   }
   .gnb_pc .header_pc .depth1_pc {
+    padding-left: 30px;
     display: flex;
     align-items: stretch;
   }
@@ -179,7 +181,7 @@ button {
     margin-left: auto;
     padding: 5px 0;
     display: flex;
-    gap: 10px;
+    gap: 20px;
   }
   .gnb_pc .header_pc .icon_menu li a {
     display: flex;
