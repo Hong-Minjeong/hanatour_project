@@ -99,7 +99,7 @@ function Layout() {
       {!isAdmin && <Footer />}
       {!isAdmin && <PCQuickMenu />}
 
-      <BottomNav />
+      <BottomNav member={member} />
     </>
   );
 }

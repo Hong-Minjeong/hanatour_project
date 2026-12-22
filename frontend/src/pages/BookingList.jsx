@@ -22,7 +22,7 @@ const SIDEBAR_MENUS = [
 ];
 
 function resolvePublicImage(src) {
-  const fallback = `${process.env.PUBLIC_URL}/images/productlist/osaka.jpg`;
+  const fallback = `${process.env.PUBLIC_URL}/images/productlist/osaka_01.png`;
   if (!src) return fallback;
   if (/^https?:\/\//i.test(src)) return src;
 
@@ -150,7 +150,7 @@ function normalizeServerBooking(row) {
 
   return {
     id: row.reservation_id,
-    productId: row.product_code || row.package_id || "1001",
+    productId: row.product_id,
     title: row.title || "예약 상품",
     badge: row.is_canceled ? "취소됨" : "해외",
     image: resolvePublicImage(row.thumbnail || row.image),
@@ -232,9 +232,22 @@ export default function BookingList() {
     );
   };
 
-  const handleCancelBooking = (id) => {
-    setBookings((prev) => prev.filter((item) => item.id !== id));
-  };
+const handleCancelBooking = (id) => {
+  if (!window.confirm("정말 예약을 취소하시겠습니까?")) return;
+
+  const token =
+    localStorage.getItem("token") || localStorage.getItem("accessToken");
+
+  axios.delete(`${API_BASE_URL}/reservations/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    .then(() => {
+      setBookings((prev) => prev.filter((item) => item.id !== id));
+    })
+    .catch((err) => {
+      alert(err.response?.data?.error || "예약 취소에 실패했습니다.");
+    });
+};
 
   return (
     <div className="bookingListPage">

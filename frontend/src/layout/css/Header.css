@@ -474,6 +474,8 @@ button {
     border-top: 2px solid #848484;
     padding: 20px 10px;
     display: flex;
+    flex-wrap: wrap;
+    row-gap: 10px;
     justify-content: center;
   }
   .m_nav .m_nav_bottom li {

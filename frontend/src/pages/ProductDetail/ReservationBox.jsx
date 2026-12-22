@@ -8,6 +8,7 @@ import axios from 'axios';
 // 오른쪽: 인원선택, 총 금액, 찜, 예약하기, 혜택
 function ReservationBox({ product, pkg }) {
   const navigate = useNavigate();
+  const isLogin = localStorage.getItem('loginMember') && localStorage.getItem('token');
   const location = useLocation();
 
   const [count, setCount] = useState({ adult: 1, child: 0, infant: 0 });
@@ -34,26 +35,31 @@ function ReservationBox({ product, pkg }) {
 
   // DepartureItem과 같은 형식의 찜 id
   const wishId = `${pkg.id}-${product.id}`;
-  const isWished = wishList.some((v) => v.id === wishId);
+  const isWished = !!isLogin && wishList.some((v) => v.id === wishId);
 
   const handleWish = () => {
+    // 로그인 확인: 회원 정보나 토큰이 하나라도 없으면 막기
+    if (!localStorage.getItem('loginMember') || !localStorage.getItem('token')) {
+      alert('로그인 후 찜할 수 있습니다.');
+      return;
+    }
     const saved = JSON.parse(localStorage.getItem('wishlist')) || [];
     const wished = saved.some((v) => v.id === wishId);
 
     const next = wished
       ? saved.filter((v) => v.id !== wishId)
       : [
-          ...saved,
-          {
-            id: wishId,
-            title: product.title,
-            price: product.price,
-            image: `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`,
-            travelDate: product.schedule.split(' → ')[0],
-            category: 'PACKAGE',
-            badge: '해외',
-          },
-        ];
+        ...saved,
+        {
+          id: wishId,
+          title: product.title,
+          price: product.price,
+          image: `${process.env.PUBLIC_URL}/images/productlist/${product.img || pkg.img}`,
+          travelDate: product.schedule.split(' → ')[0],
+          category: 'PACKAGE',
+          badge: '해외',
+        },
+      ];
 
     localStorage.setItem('wishlist', JSON.stringify(next));
     setWishList(next);
@@ -130,14 +136,18 @@ function ReservationBox({ product, pkg }) {
         'http://localhost:9070/reservations',
         {
           package_id: packageId,
-          product_code: String(product.id || pkg.id || '1001'),
+          product_id: product.id,             // 추가: 2001 (상세 페이지 링크용)
+          product_code: product.productCode,  // 변경: JOP... (관리자 주문내역용)
+          product_price: total,               // 추가: 상품 금액
+          period_text: product.schedule,      // 추가: 여행 일정
+          thumbnail: product.img || pkg.img,  // 추가: 사진 파일명
           title: product.title || pkg.title,
           adult_count: count.adult,
           child_count: count.child,
           infant_count: count.infant,
           discount_price: 0,
           total_price: total,
-          payment_method: 'card',
+          payment_method: '신용카드',
         },
         {
           headers: { Authorization: `Bearer ${token}` },

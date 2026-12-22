@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import axios from "axios";
 import "./css/Login.css";
 
 function Login({ setMember }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   // 1. 입력값과 체크박스 상태
   const [userId, setUserId] = useState("");
@@ -63,7 +64,7 @@ function Login({ setMember }) {
 
       const displayName = res.data.member?.name || trimmedId;
       alert(`${displayName}님, 로그인되었습니다!`);
-      navigate("/");
+      navigate(location.state?.from || "/");
     } catch (err) {
       const message =
         err.response?.data?.error || "로그인 중 오류가 발생했습니다.";

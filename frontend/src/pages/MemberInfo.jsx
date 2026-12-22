@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import axios from "axios";
 import "./css/MemberInfo.scss";
 
@@ -17,6 +17,9 @@ const ID_PW_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
 
 function MemberInfo() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const terms = location.state?.agreedTerms || {};
+  const channels = location.state?.marketingChannels || {};
 
   const [formData, setFormData] = useState({
     userId: "",
@@ -109,6 +112,16 @@ function MemberInfo() {
       email: `${formData.emailId.trim()}@${finalDomain}`,
       phone: `${formData.phone1}-${formData.phone2}-${formData.phone3}`,
       birth_date: formattedBirth,
+      // 광고 수신 방법
+      ad_email: !!channels.email,
+      ad_sms: !!channels.sms,
+      ad_kakao: !!channels.kakao,
+      // 선택 약관 (숫자는 TermsAgreement.jsx의 termsData id)
+      agree_location: !!terms[4],
+      agree_marketing_third: !!terms[5],
+      agree_marketing: !!terms[6],
+      agree_ad: !!terms[7],
+      agree_booking_link: !!terms[8],
     };
 
     try {

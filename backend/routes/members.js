@@ -7,7 +7,12 @@ module.exports = (connection, secretKey = 'test') => {
 
   // 회원가입 (POST /members)
   router.post('/', async (req, res) => {
-    const { login_id, password, name, nickname, email, phone, birth_date } = req.body;
+    const {
+      login_id, password, name, nickname, email, phone, birth_date,
+      ad_email, ad_sms, ad_kakao,
+      agree_location, agree_marketing_third, agree_marketing, agree_ad, agree_booking_link,
+    } = req.body;
+
     if (!login_id || !password || !name || !email || !phone || !birth_date) {
       return res.status(400).json({ error: '필수 항목을 모두 입력해 주세요.' });
     }
@@ -15,8 +20,16 @@ module.exports = (connection, secretKey = 'test') => {
     try {
       const hash = await bcrypt.hash(password, 10); // 비밀번호 암호화
       connection.query(
-        'INSERT INTO members (login_id, password_hash, name, nickname, email, phone, birth_date) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [login_id, hash, name, nickname || null, email, phone, birth_date],
+        `INSERT INTO members
+        (login_id, password_hash, name, nickname, email, phone, birth_date,
+         ad_email, ad_sms, ad_kakao,
+         agree_location, agree_marketing_third, agree_marketing, agree_ad, agree_booking_link)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          login_id, hash, name, nickname || null, email, phone, birth_date,
+          !!ad_email, !!ad_sms, !!ad_kakao,
+          !!agree_location, !!agree_marketing_third, !!agree_marketing, !!agree_ad, !!agree_booking_link,
+        ],
         (err) => {
           if (err) {
             if (err.code === 'ER_DUP_ENTRY') {
@@ -58,6 +71,11 @@ module.exports = (connection, secretKey = 'test') => {
         if (!ok) {
           return res.status(401).json({ error: '비밀번호가 일치하지 않습니다.' });
         }
+        connection.query(
+          'UPDATE members SET last_login_at = NOW() WHERE member_id = ?',
+          [member.member_id],
+          (err) => { if (err) console.log('최종접속일 저장 오류:', err); }
+        );
 
         const token = jwt.sign(
           { id: member.member_id, login_id: member.login_id, role: 'user' },

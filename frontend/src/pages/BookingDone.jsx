@@ -6,7 +6,7 @@ const DEFAULT_BOOKING = {
   title:
     "[출발확정] 오사카/교토/고베 3일 #일본야타이(포장마차)즐기기 #교토산책 #낭만항구고베 #오사카시내호텔숙박",
   badge: "해외",
-  thumbnail: `${process.env.PUBLIC_URL}/images/productlist/osaka.jpg`,
+  thumbnail: `${process.env.PUBLIC_URL}/images/productlist/osaka_01.png`,
   period: "2026.12.01(화) ~ 2026.12.03(목)",
   duration: "2박 3일",
   routeAndPeople: "인천 출발 오사카 도착 성인 1명",

@@ -77,8 +77,8 @@ function MainSlide() {
         <article className="dtInputForm">
           <div className="dtInputFormInner">
             <div className="selectDtMenu">
-              <input type="radio" value="해외여행" name="dt" id="dtMenuAboard" defaultChecked/><label for="dtMenuAboard">해외여행</label>
-              <input type="radio" value="국내여행" name="dt" id="dtMenuLocal"/><label for="dtMenuLocal">국내여행</label>
+              <input type="radio" value="해외여행" name="dt" id="dtMenuAboard" defaultChecked/><label htmlFor="dtMenuAboard">해외여행</label>
+              <input type="radio" value="국내여행" name="dt" id="dtMenuLocal"/><label htmlFor="dtMenuLocal">국내여행</label>
             </div>
             <ClickForm />
           </div>

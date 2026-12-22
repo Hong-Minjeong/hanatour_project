@@ -2066,6 +2066,7 @@
   }
   .eventSection .eventInner .eventTitle {
     width: 100%;
+    box-sizing: border-box;
     font-size: 26px;
     padding: 30px 4.07%;
   }
@@ -2578,6 +2579,7 @@
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 1;
+    line-clamp: 1;
     -webkit-box-orient: vertical;
   }
   .anhSection > .anhInner > .anhContentList .anhContent .carddesign2 > a > .carddesign2Text > .txt {
@@ -2616,7 +2618,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: row;
-    gap: 14px;
+    gap: 8px;
   }
   .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li {
     border: 1px solid #5E2BB8;
@@ -2631,14 +2633,19 @@
     width: 100%;
     font-size: 16px;
     font-weight: normal;
-    padding: 7px 20px;
+    padding: 7px 4px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
   }
   .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li > span {
-    position: absolute;
+    position: relative;
     z-index: 11;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
   }
   .tourTicketSection > .tourTicketInner > .tourTicketInnerLeft > .tourTicketTabmenuList > li.act {
     color: #fff;
@@ -2675,6 +2682,7 @@
   .eventSection .eventInner .eventTitle {
     width: 100%;
     font-size: 18px;
+    box-sizing: border-box;
     padding: 10px 4.07%;
   }
   .eventSection .eventInner .eventTitle br {

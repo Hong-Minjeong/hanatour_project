@@ -14,13 +14,11 @@ function Header({ member, onLogout }) {
   const activeMenu = gnbMenu.find((menu) => menu.id === activeId); //선택한 메뉴의 id를 찾아 활성화중인 탭으로 하고, 아래 목록 출력용
   const navigate = useNavigate();
 
-
   const handleLogout = (e) => {
     e.preventDefault();
     onLogout(); // removeItem + setMember(null)은 App에서 처리
     window.location.href = "/"; //브라우저가 페이지를 처음부터 다시 불러와 새로고침처럼 깜빡이며 갱신됨, 연출차이라서 navigate("/");로 바꿔도 돼요.
   };
-
 
   return (
     <>
@@ -118,6 +116,14 @@ function Header({ member, onLogout }) {
           )}
 
           <ul className='m_nav_bottom'>
+            {member ? (
+              <li><Link to="/" onClick={handleLogout}>로그아웃</Link></li>
+            ) : (
+              <>
+                <li><Link to="/login" onClick={() => setIsNavOpen(false)}>로그인</Link></li>
+                <li><Link to="/join" onClick={() => setIsNavOpen(false)}>회원가입</Link></li>
+              </>
+            )}
             <li><Link to="/">고객센터</Link></li>
             <li><Link to="/">자주묻는 질문</Link></li>
             <li><Link to="/">공지사항</Link></li>

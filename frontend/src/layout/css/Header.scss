@@ -215,7 +215,7 @@ button {
             }
           }
 
-          &:hover > a::after {
+          &:hover>a::after {
             width: 100%;
           }
 
@@ -320,13 +320,15 @@ button {
               flex-direction: column;
               gap: 8px;
 
-              ul{
+              ul {
                 padding: 5px 0;
-                &:not(:last-child){
+
+                &:not(:last-child) {
                   border-bottom: 1px solid $fontColor;
                 }
-                li{
-                  a{
+
+                li {
+                  a {
                     font-size: 13px;
                     line-height: 16px;
                   }
@@ -384,7 +386,7 @@ button {
         display: flex;
         gap: 40px;
         box-sizing: border-box;
-        
+
 
         ul {
           flex: 1;
@@ -416,12 +418,13 @@ button {
         }
       }
     }
+
     //열려있으면 호버해도 안보이게
     &.all_open .depth1_pc>li:hover .depth2 {
       display: none;
     }
   }
-} 
+}
 
 // 모바일 태블릿
 @media screen and (max-width:1024px) {
@@ -452,10 +455,11 @@ button {
       @include menu_btn(50px);
       width: 50px;
       height: 50px;
-      padding: 0; 
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+
       svg {
         width: 100%;
         height: 100%;
@@ -554,6 +558,8 @@ button {
       border-top: 2px solid $grayColor;
       padding: 20px 10px;
       display: flex;
+      flex-wrap: wrap;
+      row-gap: 10px;
       justify-content: center;
 
       li {

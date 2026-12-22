@@ -6,6 +6,7 @@ import WishPopup from '../../components/WishPopup';
 
 function DepartureItem({ departures, pkg }) {
   const navigate = useNavigate();
+  const isLogin = localStorage.getItem('loginMember') && localStorage.getItem('token');
 
   const [wishList, setWishList] = useState(
     () => JSON.parse(localStorage.getItem('wishlist')) || []
@@ -14,9 +15,14 @@ function DepartureItem({ departures, pkg }) {
 
   // 패키지 id + 출발상품 id (예: "2-1")
   const getWishId = (item) => `${pkg.id}-${item.id}`;
-  const isWished = (item) => wishList.some((v) => v.id === getWishId(item));
+  const isWished = (item) => !!isLogin && wishList.some((v) => v.id === getWishId(item));
 
   const handleWish = (item) => {
+    if (!localStorage.getItem('loginMember') || !localStorage.getItem('token')) {
+      alert('로그인 후 찜할 수 있습니다.');
+      return;
+    }
+
     // 다른 패키지에서 찜한 것이 덮어써지지 않게, 누를 때 새로 읽기
     const saved = JSON.parse(localStorage.getItem('wishlist')) || [];
     const id = getWishId(item);

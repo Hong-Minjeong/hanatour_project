@@ -1,6 +1,84 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router";
+import { packageList } from "../data/products";
 import "./css/ProductCompare.scss";
+
+// products.js에서 id로 출발상품을 찾아 비교표에 맞는 이름으로 바꾸기
+function findRealInfo(productId) {
+  const found = packageList
+    .flatMap((pkg) => pkg.departures)
+    .find((d) => d.id === Number(productId));
+  if (!found) return {};
+
+  // '호텔 3.5성급, 쇼핑 1회, 현지 투어매니저 있음' → 3조각으로 나누기
+  const [, shopping, guide] = found.hotel.split(", ");
+
+  return {
+    code: found.productCode,
+    reservationStatus: `잔여 ${found.seats}석`,
+    departureDate: found.departAt.split(" ")[0],
+    period: found.schedule.split(" ").slice(-2).join(" "),
+    cities: found.visitCities,
+    airline: found.airline,
+    departureInfo: `${found.departAt} → ${found.departArriveAt} · ${found.departFlight}`,
+    arrivalInfo: `${found.returnAt} → ${found.returnArriveAt} · ${found.returnFlight}`,
+    shoppingCount: shopping.replace("쇼핑 ", ""),
+    localGuide: guide,
+  };
+}
+
+const list = (lines) => (
+  <ul className="compareBulletList">
+    {lines.map((line, i) => (
+      <li key={i}>{line}</li>
+    ))}
+  </ul>
+);
+
+const twoLines = (first, second) => (
+  <>
+    <div>{first}</div>
+    <div className="subInfoText">{second}</div>
+  </>
+);
+
+// filters: 이 카테고리가 체크되면 보이는 행
+const COMPARE_SECTIONS = [
+  {
+    title: "기본정보",
+    rows: [
+      { label: "예약현황", filters: ["예약현황"], render: (item) => item.reservationStatus },
+      { label: "POINT", filters: ["POINT"], render: (item) => item.point },
+    ],
+  },
+  {
+    title: "일정",
+    rows: [
+      { label: "출발일", filters: ["출발일"], render: (item) => item.departureDate },
+      { label: "여행기간", filters: ["여행기간"], render: (item) => item.period },
+      { label: "방문도시", filters: ["방문도시"], render: (item) => item.cities },
+      { label: "이용항공", filters: ["이용항공"], render: (item) => item.airline },
+      { label: "출발 / 도착", filters: ["출발", "도착"], render: (item) => twoLines(item.departureInfo, item.arrivalInfo) },
+    ],
+  },
+  {
+    title: "선택관광/쇼핑",
+    rows: [
+      { label: "선택관광", filters: ["선택관광"], render: (item) => list(item.optionalTours) },
+      { label: "쇼핑횟수", filters: ["쇼핑횟수"], render: (item) => item.shoppingCount },
+      { label: "자유일정", filters: ["자유일정"], render: (item) => item.freeSchedule },
+      { label: "인솔 / 현지", filters: ["인솔 투어매니저", "현지투어매니저"], render: (item) => twoLines(item.escortGuide, item.localGuide) },
+    ],
+  },
+  {
+    title: "포함/불포함/선택경비",
+    rows: [
+      { label: "포함내역", filters: ["포함내역"], render: (item) => list(item.included) },
+      { label: "불포함내역", filters: ["불포함내역"], render: (item) => list(item.excluded) },
+      { label: "선택경비", filters: ["불포함내역"], render: (item) => list(item.optionalExpense) },
+    ],
+  },
+];
 
 const FILTER_CATEGORIES = [
   "쇼핑횟수",
@@ -29,7 +107,7 @@ const DEFAULT_COMPARE_PRODUCTS = [
     code: "JOP1312612017C9",
     priceLabel: "성인 1인",
     price: 699900,
-    image: `${process.env.PUBLIC_URL}/images/osaka_01.png`,
+    image: `${process.env.PUBLIC_URL}/images/productlist/osaka_01.png`,
     reservationStatus: "출발확정 / 잔여 10석",
     point: "선착순할인",
     departureDate: "2026.12.01(화)",
@@ -66,7 +144,7 @@ const DEFAULT_COMPARE_PRODUCTS = [
     code: "JOP1312612017CL",
     priceLabel: "성인 1인",
     price: 649900,
-    image: `${process.env.PUBLIC_URL}/images/osaka_02.png`,
+    image: `${process.env.PUBLIC_URL}/images/productlist/osaka_02.png`,
     reservationStatus: "예약가능 / 잔여 20석",
     point: "여행페스타, 선착순할인",
     departureDate: "2026.12.01(화)",
@@ -102,13 +180,17 @@ function normalizeCompareItem(raw, idx) {
   const base = DEFAULT_COMPARE_PRODUCTS[idx % DEFAULT_COMPARE_PRODUCTS.length];
   const rawPrice = Number(String(raw.price ?? base.price).replace(/[^0-9]/g, ""));
 
+  const productId = raw.productId || String(raw.id).split("-").pop();
+  const real = findRealInfo(productId);
+
   return {
     ...base,
     ...raw,
+    ...real,
     id: raw.id || `CMP-${idx + 1}`,
-    productId: raw.productId || base.productId || "1001",
+    productId,
     title: raw.title || raw.name || base.title,
-    code: raw.code || raw.productCode || base.code,
+    code: real.code || raw.code || base.code,
     price: Number.isNaN(rawPrice) ? base.price : rawPrice,
     image: raw.image || raw.img || base.image,
     optionalTours: Array.isArray(raw.optionalTours)
@@ -135,11 +217,17 @@ export default function ProductCompare() {
 
   const [isFilterOpen, setIsFilterOpen] = useState(true);
   const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState([
-    "쇼핑횟수",
-    "여행기간",
-    "선택관광",
-  ]);
+  const [selectedFilters, setSelectedFilters] = useState([]);
+
+  // 체크한 것이 없으면 전체, 있으면 체크한 행만. 행이 하나도 없는 구역은 제목도 숨김
+  const visibleSections = COMPARE_SECTIONS.map((section) => ({
+    ...section,
+    rows: section.rows.filter(
+      (row) =>
+        selectedFilters.length === 0 ||
+        row.filters.some((name) => selectedFilters.includes(name))
+    ),
+  })).filter((section) => section.rows.length > 0);
   const [shareMessage, setShareMessage] = useState("");
 
   useEffect(() => {
@@ -309,346 +397,44 @@ export default function ProductCompare() {
         <div className="compareDesktopTableWrap">
           <table className="compareTable">
             <tbody>
-              <tr className="sectionGroupRow">
-                <td colSpan={3}>기본정보</td>
-              </tr>
-              <tr>
-                <th scope="row">예약현황</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.reservationStatus}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">POINT</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.point}</td>
-                ))}
-              </tr>
-
-              <tr className="sectionGroupRow">
-                <td colSpan={3}>일정</td>
-              </tr>
-              <tr>
-                <th scope="row">출발일</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.departureDate}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">여행기간</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.period}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">방문도시</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.cities}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">이용항공</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.airline}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">출발 / 도착</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>
-                    <div>{item.departureInfo}</div>
-                    <div className="subInfoText">{item.arrivalInfo}</div>
-                  </td>
-                ))}
-              </tr>
-
-              <tr className="sectionGroupRow">
-                <td colSpan={3}>선택관광/쇼핑</td>
-              </tr>
-              <tr>
-                <th scope="row">선택관광</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>
-                    <ul className="compareBulletList">
-                      {item.optionalTours.map((tour, i) => (
-                        <li key={i}>{tour}</li>
+              {visibleSections.map((section) => (
+                <Fragment key={section.title}>
+                  <tr className="sectionGroupRow">
+                    <td colSpan={3}>{section.title}</td>
+                  </tr>
+                  {section.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">{row.label}</th>
+                      {compareList.map((item) => (
+                        <td key={item.id}>{row.render(item)}</td>
                       ))}
-                    </ul>
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">쇼핑횟수</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.shoppingCount}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">자유일정</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>{item.freeSchedule}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">인솔 / 현지</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>
-                    <div>{item.escortGuide}</div>
-                    <div className="subInfoText">{item.localGuide}</div>
-                  </td>
-                ))}
-              </tr>
-
-              <tr className="sectionGroupRow">
-                <td colSpan={3}>포함/불포함/선택경비</td>
-              </tr>
-              <tr>
-                <th scope="row">포함내역</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>
-                    <ul className="compareBulletList">
-                      {item.included.map((line, i) => (
-                        <li key={i}>{line}</li>
-                      ))}
-                    </ul>
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">불포함내역</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>
-                    <ul className="compareBulletList">
-                      {item.excluded.map((line, i) => (
-                        <li key={i}>{line}</li>
-                      ))}
-                    </ul>
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">선택경비</th>
-                {compareList.map((item) => (
-                  <td key={item.id}>
-                    <ul className="compareBulletList">
-                      {item.optionalExpense.map((line, i) => (
-                        <li key={i}>{line}</li>
-                      ))}
-                    </ul>
-                  </td>
-                ))}
-              </tr>
+                    </tr>
+                  ))}
+                </Fragment>
+              ))}
             </tbody>
           </table>
         </div>
 
         {/* 태블릿/모바일 2열 비교 리스트 (PC와 동일한 섹션/항목/톤 통일) */}
         <div className="compareMobileSpecList">
-          <div className="mobileSectionBanner">기본정보</div>
-          <div className="mobileSpecGroup">
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">예약현황</span>
-                <strong className="specValue is-accent">
-                  {compareList[0]?.reservationStatus}
-                </strong>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">예약현황</span>
-                <strong className="specValue is-accent">
-                  {compareList[1]?.reservationStatus}
-                </strong>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">POINT</span>
-                <span className="specValue">{compareList[0]?.point}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">POINT</span>
-                <span className="specValue">{compareList[1]?.point}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mobileSectionBanner">일정</div>
-          <div className="mobileSpecGroup">
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">출발일</span>
-                <span className="specValue">{compareList[0]?.departureDate}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">출발일</span>
-                <span className="specValue">{compareList[1]?.departureDate}</span>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">여행기간</span>
-                <span className="specValue">{compareList[0]?.period}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">여행기간</span>
-                <span className="specValue">{compareList[1]?.period}</span>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">방문도시</span>
-                <span className="specValue">{compareList[0]?.cities}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">방문도시</span>
-                <span className="specValue">{compareList[1]?.cities}</span>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">이용항공</span>
-                <span className="specValue">{compareList[0]?.airline}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">이용항공</span>
-                <span className="specValue">{compareList[1]?.airline}</span>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">출발 / 도착</span>
-                <span className="specValue">{compareList[0]?.departureInfo}</span>
-                <span className="specSubValue">{compareList[0]?.arrivalInfo}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">출발 / 도착</span>
-                <span className="specValue">{compareList[1]?.departureInfo}</span>
-                <span className="specSubValue">{compareList[1]?.arrivalInfo}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mobileSectionBanner">선택관광/쇼핑</div>
-          <div className="mobileSpecGroup">
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">선택관광</span>
-                {compareList[0]?.optionalTours.map((t, i) => (
-                  <span key={i} className="specValue">
-                    {t}
-                  </span>
+          {visibleSections.map((section) => (
+            <Fragment key={section.title}>
+              <div className="mobileSectionBanner">{section.title}</div>
+              <div className="mobileSpecGroup">
+                {section.rows.map((row) => (
+                  <div className="mobileSpecRow" key={row.label}>
+                    {compareList.map((item) => (
+                      <div className="mobileSpecCell" key={item.id}>
+                        <span className="specLabel">{row.label}</span>
+                        <div className={`specValue ${row.label === "예약현황" ? "is-accent" : ""}`}>{row.render(item)}</div>
+                      </div>
+                    ))}
+                  </div>
                 ))}
               </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">선택관광</span>
-                {compareList[1]?.optionalTours.map((t, i) => (
-                  <span key={i} className="specValue">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">쇼핑횟수</span>
-                <span className="specValue">{compareList[0]?.shoppingCount}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">쇼핑횟수</span>
-                <span className="specValue">{compareList[1]?.shoppingCount}</span>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">자유일정</span>
-                <span className="specValue">{compareList[0]?.freeSchedule}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">자유일정</span>
-                <span className="specValue">{compareList[1]?.freeSchedule}</span>
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">인솔 / 현지</span>
-                <span className="specValue">{compareList[0]?.escortGuide}</span>
-                <span className="specSubValue">{compareList[0]?.localGuide}</span>
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">인솔 / 현지</span>
-                <span className="specValue">{compareList[1]?.escortGuide}</span>
-                <span className="specSubValue">{compareList[1]?.localGuide}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mobileSectionBanner">포함/불포함/선택경비</div>
-          <div className="mobileSpecGroup">
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">포함내역</span>
-                {compareList[0]?.included.map((line, i) => (
-                  <span key={i} className="specValue">
-                    {line}
-                  </span>
-                ))}
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">포함내역</span>
-                {compareList[1]?.included.map((line, i) => (
-                  <span key={i} className="specValue">
-                    {line}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">불포함내역</span>
-                {compareList[0]?.excluded.map((line, i) => (
-                  <span key={i} className="specValue">
-                    {line}
-                  </span>
-                ))}
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">불포함내역</span>
-                {compareList[1]?.excluded.map((line, i) => (
-                  <span key={i} className="specValue">
-                    {line}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mobileSpecRow">
-              <div className="mobileSpecCell">
-                <span className="specLabel">선택경비</span>
-                {compareList[0]?.optionalExpense.map((line, i) => (
-                  <span key={i} className="specValue">
-                    {line}
-                  </span>
-                ))}
-              </div>
-              <div className="mobileSpecCell">
-                <span className="specLabel">선택경비</span>
-                {compareList[1]?.optionalExpense.map((line, i) => (
-                  <span key={i} className="specValue">
-                    {line}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+            </Fragment>
+          ))}
         </div>
       </div>
 

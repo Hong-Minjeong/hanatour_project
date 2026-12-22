@@ -32,8 +32,8 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     // 한글 파일명 깨짐 방지
     const originalName = Buffer.from(file.originalname, 'latin1').toString('utf8');
-    // osaka_01.png 그대로 저장 (같은 이름이면 덮어씀)
-    cb(null, originalName);
+    // osaka_01.png 그대로 저장 
+    cb(null, `${Date.now()}_${originalName}`);
   }
 });
 
@@ -58,6 +58,7 @@ const connection = mysql.createConnection({
   user: 'root',
   password: '',
   database: 'hanatour',
+  dateStrings: true
 });
 
 // 4. db 접속 시 에러가 나는 경우와 접속 성공 시 메시지 띄우기
@@ -247,6 +248,8 @@ app.use('/reservations', reservationsRouter);
 app.post('/admin/login', async (req, res) => {
   // 프론트에서 보내는 이름(username, password)과 맞춤
   const { username, password } = req.body;
+
+  if (!username || !password) return res.status(400).json({ error: '아이디와 비밀번호를 입력해 주세요.' });
 
   connection.query(
     "SELECT * FROM admins WHERE login_id=?", [username], async (err, result) => {
