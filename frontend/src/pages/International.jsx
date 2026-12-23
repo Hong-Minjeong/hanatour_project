@@ -27,43 +27,43 @@ function International() {
   const ageTour = [
     {
       id: '1', list: [
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
+        { region: '오사카', img: '/images/international/LOsaka.webp', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.webp', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.webp', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.webp', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.webp', path: '/products/osaka' },
       ]
     }, {
       id: '2', list: [
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
-        { region: '괌', img: '/images/international/LGuam.jpg', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.webp', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.webp', path: '/products/osaka' },
+        { region: '오사카', img: '/images/international/LOsaka.webp', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.webp', path: '/products/osaka' },
+        { region: '괌', img: '/images/international/LGuam.webp', path: '/products/osaka' },
       ]
     }, {
       id: '3', list: [
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
+        { region: '오사카', img: '/images/international/LOsaka.webp', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.webp', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.webp', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.webp', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.webp', path: '/products/osaka' },
       ]
     }, {
       id: '4', list: [
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
-        { region: '오사카', img: '/images/international/LOsaka.jpg', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.webp', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.webp', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.webp', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.webp', path: '/products/osaka' },
+        { region: '오사카', img: '/images/international/LOsaka.webp', path: '/products/osaka' },
       ]
     }, {
       id: '5', list: [
-        { region: '후쿠오카', img: '/images/international/LFukuoka.jpg', path: '/products/osaka' },
-        { region: '다낭', img: '/images/international/LDanang.jpg', path: '/products/osaka' },
-        { region: '삿포로', img: '/images/international/LSapporo.jpg', path: '/products/osaka' },
-        { region: '타이베이', img: '/images/international/LTaipei.jpg', path: '/products/osaka' },
-        { region: '나트랑', img: '/images/international/LNhaTrang.jpg', path: '/products/osaka' },
+        { region: '후쿠오카', img: '/images/international/LFukuoka.webp', path: '/products/osaka' },
+        { region: '다낭', img: '/images/international/LDanang.webp', path: '/products/osaka' },
+        { region: '삿포로', img: '/images/international/LSapporo.webp', path: '/products/osaka' },
+        { region: '타이베이', img: '/images/international/LTaipei.webp', path: '/products/osaka' },
+        { region: '나트랑', img: '/images/international/LNhaTrang.webp', path: '/products/osaka' },
       ]
     },
 
@@ -77,10 +77,10 @@ function International() {
   //bigSrc : 카테고리를 통해 선택된 regions.title의 값을 가져와 .regionTour의 regionTourImg > img에 들어감
   //smallSrc : .regionTourList의 버튼 배경으로 들어감
   const regions = [
-    { category: '6', title: '미주/캐나다', bigSrc: '/images/international/BAmericas.jpg', smallSrc: '' },
-    { category: '7', title: '영국', bigSrc: '/images/international/BUK.jpg', smallSrc: '' },
-    { category: '3', title: '일본', bigSrc: '/images/international/BJapan.jpg', smallSrc: '' },
-    { category: '8', title: '홍콩', bigSrc: '/images/international/BHongkong.jpg', smallSrc: '' }
+    { category: '6', title: '미주/캐나다', bigSrc: '/images/international/BAmericas.webp', smallSrc: '' },
+    { category: '7', title: '영국', bigSrc: '/images/international/BUK.webp', smallSrc: '' },
+    { category: '3', title: '일본', bigSrc: '/images/international/BJapan.webp', smallSrc: '' },
+    { category: '8', title: '홍콩', bigSrc: '/images/international/BHongkong.webp', smallSrc: '' }
   ]
 
   const [regionId, setRegionId] = useState('6');
@@ -120,9 +120,9 @@ function International() {
             <li key={item.region}>
               <Link to={item.path}>
                 {index < 3 && (
-                  <img src={`${process.env.PUBLIC_URL}/images/international/L${index + 1}.png`} alt={`${index + 1}위`} className='rank' />
+                  <img src={`${process.env.PUBLIC_URL}/images/international/L${index + 1}.webp`} alt={`${index + 1}위`} className='rank' />
                 )}
-                <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={item.region} className='region' />
+                <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={`${item.region} 여행지`} className='region' />
                 <p>{item.region}</p>
               </Link>
             </li>
@@ -136,19 +136,20 @@ function International() {
 
           {/* 뒤의 카드 이미지 */}
         <div className="regionTourImg">
-          <img src={`${process.env.PUBLIC_URL}${activeRegion.bigSrc}`} alt={activeRegion.title} />
+          <img src={`${process.env.PUBLIC_URL}${activeRegion.bigSrc}`} alt={`${activeRegion.title} 대표 이미지`} />
         </div>
           {/* 버튼 목록 */}
         <ul className="regionTourList">
           {regions.map((r) => (
             <li key={r.category}>
               <button
+                type="button"
                 className={regionId === r.category ? 'active' : ''}
                 style={r.smallSrc ? { backgroundImage: `url(${process.env.PUBLIC_URL}${r.smallSrc})` } : undefined}
                 onClick={() => setRegionId(r.category)}
               >
                 {r.title}
-                <FontAwesomeIcon icon={faArrowRight} />
+                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
               </button>
             </li>
           ))}
@@ -167,11 +168,11 @@ function International() {
       {/* 광고 배너 2개 */}
       <section className='adBanner'>
         <Link to='/products/osaka'>
-          <img src={`${process.env.PUBLIC_URL}/images/international/ad1.png`} alt="" className='iBanner iBannerLeft' />
+          <img src={`${process.env.PUBLIC_URL}/images/international/ad1.webp`} alt="해외여행 이벤트 배너 1" className='iBanner iBannerLeft' />
         </Link>
         
         <Link to='/products/osaka'>
-          <img src={`${process.env.PUBLIC_URL}/images/international/ad2.png`} alt="" className='iBanner iBannerRight' />
+          <img src={`${process.env.PUBLIC_URL}/images/international/ad2.webp`} alt="해외여행 이벤트 배너 2" className='iBanner iBannerRight' />
         </Link>
       </section>
 

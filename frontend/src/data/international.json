@@ -4,7 +4,7 @@
     "title": "싱가포르 5일 #센토사 #가든스바이더베이",
     "txt": "최대 1만 N포인트",
     "price": 979000,
-    "img": "/images/international/SoutheastAsia1.jpg",
+    "img": "/images/international/SoutheastAsia1.webp",
     "category": "1",
     "path":"/products/osaka" 
   },
@@ -13,7 +13,7 @@
     "title": "마나도 5일 #부나켄호핑투어 #1일자유일정",
     "txt": "즉시확정",
     "price": 719000,
-    "img": "/images/international/SoutheastAsia2.jpg",
+    "img": "/images/international/SoutheastAsia2.webp",
     "category": "1",
     "path":"/products/osaka" 
   },
@@ -22,7 +22,7 @@
     "title": "푸꾸옥 5,6일 #래디슨 #디럭스룸 #야시장",
     "txt": "NO쇼핑 / NO유류인상",
     "price": 499000,
-    "img": "/images/international/SoutheastAsia3.jpg",
+    "img": "/images/international/SoutheastAsia3.webp",
     "category": "1",
     "path":"/products/osaka" 
   },
@@ -31,7 +31,7 @@
     "title": "방콕/파타야 5,6일 #NO옵션",
     "txt": "전일정 5성급 호텔",
     "price": 729000,
-    "img": "/images/international/SoutheastAsia4.jpg",
+    "img": "/images/international/SoutheastAsia4.webp",
     "category": "1",
     "path":"/products/osaka" 
   },
@@ -40,7 +40,7 @@
     "title": "스페인 일주 8,9일 #프라도 미술관",
     "txt": "전일정 4성급 호텔 / 바르셀로나 자유시간",
     "price": 2499000,
-    "img": "/images/international/Europe1.jpg",
+    "img": "/images/international/Europe1.webp",
     "category": "2",
     "path":"/products/osaka" 
   },
@@ -49,7 +49,7 @@
     "title": "이탈리아 일주 8,9일 ",
     "txt": "핵심일주 / 나폴리, 폼페이, 소렌토",
     "price": 3990000,
-    "img": "/images/international/Europe2.jpg",
+    "img": "/images/international/Europe2.webp",
     "category": "2",
     "path":"/products/osaka" 
   },
@@ -58,7 +58,7 @@
     "title": "튀르키예(터키) 8,9,10일 ",
     "txt": "터키 국내선 2회",
     "price": 2590900,
-    "img": "/images/international/Europe3.jpg",
+    "img": "/images/international/Europe3.webp",
     "category": "2",
     "path":"/products/osaka" 
   },
@@ -67,7 +67,7 @@
     "title": "동유럽 3/4국 9일 #시내호텔 #2대야간투어",
     "txt": "프라하&부다페스트 야간투어",
     "price": 3099000,
-    "img": "/images/international/Europe4.jpg",
+    "img": "/images/international/Europe4.webp",
     "category": "2",
     "path":"/products/osaka" 
   },
@@ -76,7 +76,7 @@
     "title": "오사카 3,4일 #근교관광 #교토산책 or 유니버설스튜디오",
     "txt": "출발확정",
     "price": 694100,
-    "img": "/images/international/Japan1.jpg",
+    "img": "/images/international/Japan1.webp",
     "category": "3",
     "path":"/products/osaka" 
   },
@@ -85,7 +85,7 @@
     "title": "규슈 3,4일 #노천/료칸/특급온천등",
     "txt": "인당 최대 10만원 즉시할인",
     "price": 599000,
-    "img": "/images/international/Japan2.jpg",
+    "img": "/images/international/Japan2.webp",
     "category": "3",
     "path":"/products/osaka" 
   },
@@ -94,7 +94,7 @@
     "title": "가고시마 3,4일 #온천힐링과 미식",
     "txt": "흑돼지요리 등 특식",
     "price": 494000,
-    "img": "/images/international/Japan3.jpg",
+    "img": "/images/international/Japan3.webp",
     "category": "3",
     "path":"/products/osaka" 
   },
@@ -103,7 +103,7 @@
     "title": "요나고 3일  #온천 여행 #소도시",
     "txt": "만화의 고향",
     "price": 949000,
-    "img": "/images/international/Japan4.jpg",
+    "img": "/images/international/Japan4.webp",
     "category": "3",
     "path":"/products/osaka" 
   },
@@ -112,7 +112,7 @@
     "title": "카자흐스탄 5일 #뷰깡패코스",
     "txt": "2030전용",
     "price": 2149000,
-    "img": "/images/international/CentralAsia1.jpg",
+    "img": "/images/international/CentralAsia1.webp",
     "category": "4",
     "path":"/products/osaka" 
   },
@@ -121,7 +121,7 @@
     "title": "튀르키예/조지아/알마티 3국 10일",
     "txt": "특별한 3국 루트",
     "price": 3779000,
-    "img": "/images/international/CentralAsia2.jpg",
+    "img": "/images/international/CentralAsia2.webp",
     "category": "4",
     "path":"/products/osaka" 
   },
@@ -130,7 +130,7 @@
     "title": "중앙아시아 9일 #우즈백 #노쇼핑",
     "txt": "5성 호텔 2박",
     "price": 4099000,
-    "img": "/images/international/CentralAsia3.jpg",
+    "img": "/images/international/CentralAsia3.webp",
     "category": "4",
     "path":"/products/osaka" 
   },
@@ -139,7 +139,7 @@
     "title": "중앙아시아 8일 #2국 일주",
     "txt": "ALL포함",
     "price": 3599000,
-    "img": "/images/international/CentralAsia4.jpg",
+    "img": "/images/international/CentralAsia4.webp",
     "category": "4",
     "path":"/products/osaka" 
   },
@@ -148,7 +148,7 @@
     "title": "괌 4,5일 #PIC 리조트 #골드패스",
     "txt": "무제한 워터파크 & 액티비티",
     "price": 789000,
-    "img": "/images/international/Oceania1.jpg",
+    "img": "/images/international/Oceania1.webp",
     "category": "5",
     "path":"/products/osaka" 
   },
@@ -157,7 +157,7 @@
     "title": "괌 4,5일 #롯데호텔 ",
     "txt": "믿고 가는 한국계 특급호텔",
     "price": 679000,
-    "img": "/images/international/Oceania2.jpg",
+    "img": "/images/international/Oceania2.webp",
     "category": "5",
     "path":"/products/osaka" 
   },
@@ -166,7 +166,7 @@
     "title": "시드니 6,7일 #포트스티븐스 투어",
     "txt": "전일정 4성호텔 이용",
     "price": 1399000,
-    "img": "/images/international/Oceania3.jpg",
+    "img": "/images/international/Oceania3.webp",
     "category": "5",
     "path":"/products/osaka" 
   },
@@ -175,7 +175,7 @@
     "title": "시드니/골드코스트 6,7일",
     "txt": "전일정 4성호텔 이용",
     "price": 2549000,
-    "img": "/images/international/Oceania4.jpg",
+    "img": "/images/international/Oceania4.webp",
     "category": "5",
     "path":"/products/osaka" 
   },
@@ -184,7 +184,7 @@
     "title": "미서부 9,10일 #전일정 VIP리무진버스 #노쇼핑 #5대캐니언",
     "txt": "라스베이거스중심가 특급호텔",
     "price": 3499000,
-    "img": "/images/international/WestCoast1.jpg",
+    "img": "/images/international/WestCoast1.webp",
     "category": "6",
     "path":"/products/osaka" 
   },
@@ -193,7 +193,7 @@
     "title": "캐나다 항공일주 10일 #베스트셀러#퀘벡*몬트리올",
     "txt": "밴프 숙박 및 나이아가라 고층 폭포뷰",
     "price": 8354100,
-    "img": "/images/international/WestCoast2.jpg",
+    "img": "/images/international/WestCoast2.webp",
     "category": "6",
     "path":"/products/osaka" 
   },
@@ -202,7 +202,7 @@
     "title": "오아후/마우이 7일 #쉐라톤 계열 호텔 #렌터카 48시간 포함",
     "txt": "이웃섬 숙박 및 오아후 2일관광",
     "price": 5309000,
-    "img": "/images/international/WestCoast3.jpg",
+    "img": "/images/international/WestCoast3.webp",
     "category": "6",
     "path":"/products/osaka" 
   },
@@ -211,7 +211,7 @@
     "title": "영국일주 8~11일",
     "txt": "잉글랜드,스코틀랜드,아일랜드 #최적의코스",
     "price": 3999000,
-    "img": "/images/international/UK1.jpg",
+    "img": "/images/international/UK1.webp",
     "category": "7",
     "path":"/products/osaka" 
   },
@@ -220,7 +220,7 @@
     "title": "서유럽 4국 9일~12일",
     "txt": "영국/프랑스/스위스/이탈리아를 여행하는 유럽 대표 인기상품",
     "price": 5549000,
-    "img": "/images/international/UK2.jpg",
+    "img": "/images/international/UK2.webp",
     "category": "7",
     "path":"/products/osaka" 
   },
@@ -229,7 +229,7 @@
     "title": "클래식한 매력 런던/파리 7일",
     "txt": "가족을 위한 맞춤여행",
     "price": 24000000,
-    "img": "/images/international/UK3.jpg",
+    "img": "/images/international/UK3.webp",
     "category": "7",
     "path":"/products/osaka" 
   },
@@ -238,7 +238,7 @@
     "title": "홍콩/마카오 3~4일 #베스트셀러 #핵심일정",
     "txt": "가성비+가심비",
     "price": 699000,
-    "img": "/images/international/HongKong1.jpg",
+    "img": "/images/international/HongKong1.webp",
     "category": "8",
     "path":"/products/osaka" 
   },
@@ -247,7 +247,7 @@
     "title": "홍콩/마카오/주하이 4일",
     "txt": "#도시여행+힐링더하기 #무제한뷔페 #노쇼핑",
     "price": 999000,
-    "img": "/images/international/HongKong2.jpg",
+    "img": "/images/international/HongKong2.webp",
     "category": "8",
     "path":"/products/osaka" 
   },
@@ -256,7 +256,7 @@
     "title": "홍콩&마카오 프라이빗 투어",
     "txt": "주요 관광지를 모두 돌아볼 수 있는 프라이빗 투어",
     "price": 9800000,
-    "img": "/images/international/HongKong3.jpg",
+    "img": "/images/international/HongKong3.webp",
     "category": "8",
     "path":"/products/osaka" 
   }

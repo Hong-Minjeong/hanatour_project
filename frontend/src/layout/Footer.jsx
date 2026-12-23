@@ -114,7 +114,7 @@ function Footer() {
             </div>
 
             <div className='awardItem'>
-              <img src={`${process.env.PUBLIC_URL}/images/footer/f_L_2.png`} alt='...' />
+              <img src={`${process.env.PUBLIC_URL}/images/footer/f_L_2.jpg`} alt='...' />
               <p>
                 KMAC 선정
                 <br />
@@ -138,7 +138,7 @@ function Footer() {
 
           <div className='footerAwardsRight'>
             <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_1.jpg`} alt='인증마크1' />
-            <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_2.png`} alt='인증마크2' />
+            <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_2.jpg`} alt='인증마크2' />
             <img src={`${process.env.PUBLIC_URL}/images/footer/f_R_3.png`} alt='인증마크3' />
           </div>
         </div>

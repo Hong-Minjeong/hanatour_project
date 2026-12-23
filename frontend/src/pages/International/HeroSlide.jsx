@@ -8,11 +8,11 @@ import 'swiper/css';
 
 // 슬라이드 데이터 (나중에 props나 data 파일로 분리 가능)
 const defaultSlides = [
-  { img: 'slideImg1.jpg', path: '/products/osaka', title: '추천! 이달의 해외여행', sub: '패키지부터 자유여행까지.\n내 취향에 딱 맞는 여행상품' },
-  { img: 'slideImg2.jpg', path: '/products/osaka', title: '올해는 유럽으로\n유럽여행 완전정복', sub: '올해 연말은 낭만적인 유럽에서\n얼리버드 봄 여행도 할인받고 떠나요' },
-  { img: 'slideImg3.jpg', path: '/products/osaka', title: '온기가 머무는 곳,\n일본 겨울 여행', sub: '혜택 가득 화끈한 겨울 특가!\n미식 & 설경 & 온천까지, 일본에서 건네는 겨울의 휴식' },
-  { img: 'slideImg4.jpg', path: '/products/osaka', title: '동남아 겨울 특가\n따뜻한 겨울! 하나투어와 함께!', sub: '#NO쇼핑 #NO선택관광\n#연휴상품 #취향여행 #자유여행' },
-  { img: 'slideImg5.jpg', path: '/products/osaka', title: '자유여행 올인위크\n단 7일, 역대급 할인 혜택', sub: '최대 59% 할인 특가 + 쿠폰팩 제공\n예약자 100% 당첨이벤트 혜택까지' },
+  { img: 'slideImg1.webp', path: '/products/osaka', title: '추천! 이달의 해외여행', sub: '패키지부터 자유여행까지.\n내 취향에 딱 맞는 여행상품' },
+  { img: 'slideImg2.webp', path: '/products/osaka', title: '올해는 유럽으로\n유럽여행 완전정복', sub: '올해 연말은 낭만적인 유럽에서\n얼리버드 봄 여행도 할인받고 떠나요' },
+  { img: 'slideImg3.webp', path: '/products/osaka', title: '온기가 머무는 곳,\n일본 겨울 여행', sub: '혜택 가득 화끈한 겨울 특가!\n미식 & 설경 & 온천까지, 일본에서 건네는 겨울의 휴식' },
+  { img: 'slideImg4.webp', path: '/products/osaka', title: '동남아 겨울 특가\n따뜻한 겨울! 하나투어와 함께!', sub: '#NO쇼핑 #NO선택관광\n#연휴상품 #취향여행 #자유여행' },
+  { img: 'slideImg5.webp', path: '/products/osaka', title: '자유여행 올인위크\n단 7일, 역대급 할인 혜택', sub: '최대 59% 할인 특가 + 쿠폰팩 제공\n예약자 100% 당첨이벤트 혜택까지' },
 ];
 
 function HeroSlide({ className = '', slides = defaultSlides }) {
@@ -36,7 +36,13 @@ function HeroSlide({ className = '', slides = defaultSlides }) {
         {slides.map((slide, i) => (
           <SwiperSlide key={i}>
             <Link to={slide.path} className="heroSlideLink">
-              <img src={`${process.env.PUBLIC_URL}/images/international/${slide.img}`} alt={slide.title} />
+              <img
+                src={`${process.env.PUBLIC_URL}/images/international/${slide.img}`}
+                alt={slide.title}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding={i === 0 ? 'sync' : 'async'}
+                fetchPriority={i === 0 ? 'high' : undefined}
+              />
             </Link>
           </SwiperSlide>
         ))}
