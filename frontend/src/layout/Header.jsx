@@ -17,7 +17,7 @@ function Header({ member, onLogout }) {
   const handleLogout = (e) => {
     e.preventDefault();
     onLogout(); // removeItem + setMember(null)은 App에서 처리
-    window.location.href = "/"; //브라우저가 페이지를 처음부터 다시 불러와 새로고침처럼 깜빡이며 갱신됨, 연출차이라서 navigate("/");로 바꿔도 돼요.
+    navigate("/");
   };
 
   return (
@@ -37,13 +37,13 @@ function Header({ member, onLogout }) {
 
               {member ?
                 <>
-                  <Link to='/' onClick={handleLogout}>로그아웃</Link>
-                  <Link to='/'>고객센터</Link>
+                  <li><Link to='/' onClick={handleLogout}>로그아웃</Link></li>
+                  <li><Link to='/'>고객센터</Link></li>
                 </> :
                 <>
-                  <Link to='/login'>로그인</Link>
-                  <Link to='/join'>회원가입</Link>
-                  <Link to='/'>고객센터</Link>
+                  <li><Link to='/login'>로그인</Link></li>
+                  <li><Link to='/join'>회원가입</Link></li>
+                  <li><Link to='/'>고객센터</Link></li>
                 </>}
             </ul>
 
@@ -58,7 +58,7 @@ function Header({ member, onLogout }) {
               {/* 검색창 */}
               <div className='search_box'>
                 <input type="text" placeholder="어디로 떠나실건가요?"></input>
-                <button type="button">
+                <button type="button" aria-label="검색">
                   <FontAwesomeIcon icon={faMagnifyingGlass} />
                 </button>
               </div>
@@ -76,7 +76,7 @@ function Header({ member, onLogout }) {
               <img src={`${process.env.PUBLIC_URL}/images/header/logo_tm.png`} alt="하나투어" />
             </Link>
           </h1>
-          <button type="button" className="btn_toggle" onClick={() => setIsNavOpen(true)}>
+          <button type="button" className="btn_toggle" aria-label="메뉴 열기" onClick={() => setIsNavOpen(true)}>
             <FontAwesomeIcon icon={faBars} />
           </button>
         </div>
@@ -86,7 +86,7 @@ function Header({ member, onLogout }) {
           <div className="m_nav_top">
             <div className="search_box">
               <input type="text" placeholder="어디로 떠나실건가요?" />
-              <button type="button"><FontAwesomeIcon icon={faMagnifyingGlass} /></button>
+              <button type="button" aria-label="검색"><FontAwesomeIcon icon={faMagnifyingGlass} /></button>
             </div>
             <button type="button" className="btn_close" onClick={() => setIsNavOpen(false)}>
               <span className="blind">닫기</span>

@@ -45,8 +45,8 @@ button {
     display: flex;
     gap: 10px;
   }
-  .header_top .util li > a {
-    font-size: 13px;
+  .header_top .util a {
+    font-size: 15px;
   }
   .header_top > div {
     display: flex;
