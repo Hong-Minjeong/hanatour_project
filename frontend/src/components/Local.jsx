@@ -37,8 +37,8 @@ function Local() {
   
   //테마여행 데이터 배열객체 변수
   const localTheme = [
-    {category:3, title1:'국내여행?', title2:'내맘대로!', image:`/images/main/localThemeImg${imageSuffix}1.jpg`, alt:'국내여행 테마이미지1'},
-    {category:3, title1:'겨울하면?', title2:'아름다운 설경!', image:`/images/main/localThemeImg${imageSuffix}2.jpg`, alt:'국내여행 테마이미지2'}
+    {category:3, title1:'국내여행?', title2:'내맘대로!', image:`/images/main/localThemeImg${imageSuffix}1.webp`, alt:'국내여행 테마이미지1'},
+    {category:3, title1:'겨울하면?', title2:'아름다운 설경!', image:`/images/main/localThemeImg${imageSuffix}2.webp`, alt:'국내여행 테마이미지2'}
   ]
 
   //현재 테마 인덱스 관리를 위한 상태변수
@@ -93,10 +93,10 @@ function Local() {
           })}
         </Swiper>
         <button ref={prevLocal} className="localButtonPrev">
-        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 왼쪽 이동 버튼" />
+        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.webp`} alt="슬라이드 왼쪽 이동 버튼" />
         </button>
         <button ref={nextLocal} className="localButtonNext">
-          <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 오른쪽 이동 버튼" />
+          <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.webp`} alt="슬라이드 오른쪽 이동 버튼" />
         </button>
       </section>
     </>

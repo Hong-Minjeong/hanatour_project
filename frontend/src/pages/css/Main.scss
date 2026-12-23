@@ -235,8 +235,12 @@
     //이미지 슬라이드 영역 서식
     .imgSlide {
       z-index: 1;
+      height: clamp(360px, 41.667vw, 700px);
 
       .imgSwiperSlide {
+        picture {
+          display: contents;
+        }
 
         //슬라이드 이미지 서식
         a {
@@ -1090,6 +1094,11 @@
     >.mainSlide {
       position: relative;
 
+      // 추가: 모바일 슬라이드 높이
+      .imgSlide {
+        height: 300px;
+      }
+
       //슬라이드 텍스트 영역 서식
       .mainSlideText {
         width: 40%;
@@ -1101,6 +1110,7 @@
           h2 {
             a {
               font-size: 30px;
+              margin-bottom: 20px;
             }
           }
 
@@ -1925,9 +1935,9 @@
             cursor: pointer;
 
             >span {
-              position: relative; 
+              position: relative;
               z-index: 11;
-              display: flex; 
+              display: flex;
               align-items: center;
               gap: 4px;
               white-space: nowrap;

@@ -1,7 +1,7 @@
 [
   {
     "id":1,
-    "image":"/images/main/slideImg1.jpg",
+    "image":"/images/main/slideImg1.webp",
     "alt":"겨울 여행 이미지 배너",
     "title1":"계절의 끝",
     "title2":"겨울 여행",
@@ -11,7 +11,7 @@
   },
   {
     "id":2,
-    "image":"/images/main/slideImg2.jpg",
+    "image":"/images/main/slideImg2.webp",
     "alt":"베트남 여행 이미지 배너",
     "title1":"취향저격",
     "title2":"베트남 특가",
@@ -21,7 +21,7 @@
   },
   {
     "id":3,
-    "image":"/images/main/slideImg3.jpg",
+    "image":"/images/main/slideImg3.webp",
     "alt":"호주 & 뉴질랜드 여행 이미지 배너",
     "title1":"내가 손꼽아 기다린 여행",
     "title2":"호주 & 뉴질랜드",
@@ -31,7 +31,7 @@
   },
   {
     "id":4,
-    "image":"/images/main/slideImg4.jpg",
+    "image":"/images/main/slideImg4.webp",
     "alt":"중국 여행 이미지 배너",
     "title1":"설경, 온천, 미식여행",
     "title2":"겨울에 떠나는 중국",
@@ -41,7 +41,7 @@
   },
   {
     "id":5,
-    "image":"/images/main/slideImg5.jpg",
+    "image":"/images/main/slideImg5.webp",
     "alt":"홍콩 여행 이미지 배너",
     "title1":"또 가고 싶은",
     "title2":"매력적인 홍콩",
@@ -51,7 +51,7 @@
   },
   {
     "id":6,
-    "image":"/images/main/slideImg6.jpg",
+    "image":"/images/main/slideImg6.webp",
     "alt":"싱가포르 여행 이미지 배너",
     "title1":"즐길 타이밍은 바로 지금!",
     "title2":"지금 싱가포르로",
@@ -61,7 +61,7 @@
   },
   {
     "id":7,
-    "image":"/images/main/slideImg7.jpg",
+    "image":"/images/main/slideImg7.webp",
     "alt":"마나도 여행 이미지 배너",
     "title1":"자연이 준 선물,",
     "title2":"마나도",
@@ -71,7 +71,7 @@
   },
   {
     "id":8,
-    "image":"/images/main/slideImg8.jpg",
+    "image":"/images/main/slideImg8.webp",
     "alt":"사이판 여행 이미지 배너",
     "title1":"투명한 바다와 푸른 하늘",
     "title2":"사이판",

@@ -37,8 +37,8 @@ function Abroad() {
 
   //테마여행 데이터 배열객체 변수
   const abTheme = [
-    { category:2, title1:'해외여행?', title2:'내맘대로!', image:`/images/main/abroadThemeImg${imageSuffix}1.jpg`, alt:'해외여행 테마이미지1'},
-    { category:2, title1:'가성비는?', title2:'엔저여행!', image:`/images/main/abroadThemeImg${imageSuffix}2.jpg`, alt:'해외여행 테마이미지2'}   
+    { category:2, title1:'해외여행?', title2:'내맘대로!', image:`/images/main/abroadThemeImg${imageSuffix}1.webp`, alt:'해외여행 테마이미지1'},
+    { category:2, title1:'가성비는?', title2:'엔저여행!', image:`/images/main/abroadThemeImg${imageSuffix}2.webp`, alt:'해외여행 테마이미지2'}   
   ]
 
   //현재 테마 인덱스 관리를 위한 상태변수
@@ -93,10 +93,10 @@ function Abroad() {
         })}
       </Swiper>
       <button ref={prevAbroad} className="abroadButtonPrev">
-        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 왼쪽 이동 버튼" />
+        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.webp`} alt="슬라이드 왼쪽 이동 버튼" />
       </button>
       <button ref={nextAbroad} className="abroadButtonNext">
-        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 오른쪽 이동 버튼" />
+        <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.webp`} alt="슬라이드 오른쪽 이동 버튼" />
       </button>
     </section>
   )

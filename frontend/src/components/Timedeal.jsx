@@ -66,11 +66,11 @@ function Timedeal() {
             </Swiper>
           </div>
           <button type="button" className="timedealButtonPrev">
-            <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 왼쪽 이동 버튼" />
+            <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.webp`} alt="슬라이드 왼쪽 이동 버튼" />
           </button>
           <div className="timedealPagination"></div>
           <button type="button" className="timedealButtonNext">
-            <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.png`} alt="슬라이드 오른쪽 이동 버튼" />
+            <img src={`${process.env.PUBLIC_URL}/images/main/swiperSlideButton.webp`} alt="슬라이드 오른쪽 이동 버튼" />
           </button>
         </article>
       </section>

@@ -5,7 +5,7 @@ function Carddesign() {
   return (
     <>
       <div className="carddesign">
-        <img src={`${process.env.PUBLIC_URL}/images/main/timedealImg1.jpg`} alt="타임딜 상품이미지1"/>
+        <img src={`${process.env.PUBLIC_URL}/images/main/timedealImg1.webp`} alt="타임딜 상품이미지1"/>
         <h3>[인천/부산/청주/대구] 훗카이도 4일</h3>
         <p className="tCost">949000</p>
         <p className="dCost"><span className="dRate">5%</span>899000<span className="won">원~</span></p>

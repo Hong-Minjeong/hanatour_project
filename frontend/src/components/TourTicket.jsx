@@ -9,10 +9,10 @@ function TourTicket() {
 
   //각 탭메뉴에 들어갈 데이터 배열객체
   const region = [
-    {title:'일본', bgSrc:'/images/main/tourTicketTabmenuImg1.jpg'},
-    {title:'태국', bgSrc:'/images/main/tourTicketTabmenuImg2.jpg'},
-    {title:'유럽', bgSrc:'/images/main/tourTicketTabmenuImg3.jpg'},
-    {title:'미국', bgSrc:'/images/main/tourTicketTabmenuImg4.jpg'}
+    {title:'일본', bgSrc:'/images/main/tourTicketTabmenuImg1.webp'},
+    {title:'태국', bgSrc:'/images/main/tourTicketTabmenuImg2.webp'},
+    {title:'유럽', bgSrc:'/images/main/tourTicketTabmenuImg3.webp'},
+    {title:'미국', bgSrc:'/images/main/tourTicketTabmenuImg4.webp'}
   ]
 
   return (

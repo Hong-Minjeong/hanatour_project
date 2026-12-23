@@ -1,0 +1,7 @@
+frontend위치에서
+1. npm install -D sharp
+그 다음 
+2. node convert.js
+
+convert.js에 
+const dir = './public/images/main'; 이 부분의 경로를 수정해서 webp를 만든다

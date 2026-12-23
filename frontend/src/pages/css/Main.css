@@ -803,6 +803,10 @@
 }
 .mainSlideSection > .mainSlide .imgSlide {
   z-index: 1;
+  height: clamp(360px, 41.667vw, 700px);
+}
+.mainSlideSection > .mainSlide .imgSlide .imgSwiperSlide picture {
+  display: contents;
 }
 .mainSlideSection > .mainSlide .imgSlide .imgSwiperSlide a {
   display: block;
@@ -1540,11 +1544,15 @@
   .mainSlideSection > .mainSlide {
     position: relative;
   }
+  .mainSlideSection > .mainSlide .imgSlide {
+    height: 300px;
+  }
   .mainSlideSection > .mainSlide .mainSlideText {
     width: 40%;
   }
   .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner h2 a {
     font-size: 30px;
+    margin-bottom: 20px;
   }
   .mainSlideSection > .mainSlide .mainSlideText .mainSlideTextInner > p > a {
     font-size: 16px;
