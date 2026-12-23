@@ -35,17 +35,17 @@ function Event() {
           <ul className="eventCarddesignList">
             <li>
               <Link to='/international'>
-                <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign${deviceType}1.png`} />
+                <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign${deviceType}1.png`} alt='하나투어 앱 결제시 10만원 결제일 할인1'/>
               </Link>
             </li>
             <li>
               <Link to='/international'>
-                <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign${deviceType}2.png`} />
+                <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign${deviceType}2.png`}  alt='하나투어 앱 결제시 10만원 결제일 할인2'/>
               </Link>
             </li>
             <li>
               <Link to='/international'>
-                <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign${deviceType}3.png`} />
+                <img src={`${process.env.PUBLIC_URL}/images/main/eventCarddesign${deviceType}3.png`} alt='하나투어 앱 결제시 10만원 결제일 할인3' />
               </Link>
             </li>
           </ul>

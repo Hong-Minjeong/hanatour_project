@@ -1,4 +1,3 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 .quickMenu {
   width: 100px;
   position: fixed;
@@ -47,7 +46,7 @@
   .quickMenu.on {
     display: block;
     top: auto;
-    bottom: 125px;
+    bottom: 80px;
     transform: translateY(0);
     width: 30px;
     height: 30px;

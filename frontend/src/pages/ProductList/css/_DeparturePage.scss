@@ -120,7 +120,7 @@ button {
 .depList {
   display: flex;
   width: 90%;
-  margin: 10px auto 30px;
+  margin: 20px auto 20px;
   align-items: center;
   justify-content: space-between;
 
@@ -132,6 +132,11 @@ button {
       padding-right: 10px;
       border-right: 1px solid #333;
       margin: 10px;
+    }
+    li{
+      select{
+        height: 30px;
+      }
     }
   }
 }
