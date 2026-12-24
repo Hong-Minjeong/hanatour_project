@@ -49,7 +49,6 @@ $border-light: #e6e6ec;
   a {
     display: block;
     padding: 11px 4px;
-    font-size: $smallFontSize;
     color: $fontColor;
     text-decoration: none;
     transition: color 0.15s ease;
@@ -98,7 +97,7 @@ $border-light: #e6e6ec;
 }
 
 /* ---------------- 오른쪽 예약내역 메인 ---------------- */
-.bookingMainTitle{
+.bookingMainTitle {
   margin: 0 0 16px;
   font-size: 20px;
   font-weight: 700;
@@ -172,7 +171,7 @@ $border-light: #e6e6ec;
 
 .bookingTitleRow {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 10px;
@@ -213,7 +212,7 @@ $border-light: #e6e6ec;
 }
 
 .bookingBottomRow {
-  margin-top: 12px;
+  margin-top: 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -228,7 +227,7 @@ $border-light: #e6e6ec;
   font-size: $smallFontSize;
 
   .bookingNumLabel {
-    color: $grayColor;
+    color: $grayColor2;
   }
 
   .bookingNumValue {
@@ -370,7 +369,7 @@ $border-light: #e6e6ec;
   }
 
   .timelineDate {
-    color: $grayColor;
+    color: $grayColor2;
     min-width: 106px;
   }
 
@@ -393,7 +392,7 @@ $border-light: #e6e6ec;
   font-size: $smallFontSize;
 
   .label {
-    color: $grayColor;
+    color: $grayColor2;
   }
 
   .value {
@@ -436,7 +435,7 @@ $border-light: #e6e6ec;
   height: 15px;
   margin-left: 3px;
   border-radius: 50%;
-  background: $grayColor;
+  background: $grayColor2;
   color: $whiteColor;
   font-size: 10px;
   font-weight: 700;
@@ -482,6 +481,13 @@ $border-light: #e6e6ec;
     grid-template-columns: 1fr;
     gap: 20px;
   }
+
+  // .bookingBottomRow {
+  //   margin-top: 30px;
+  //   display: flex;
+  //   align-items: center;
+  //   flex-direction: column;
+  // }
 }
 
 /* 모바일 세로 스택 (640px 이하) */
@@ -496,13 +502,11 @@ $border-light: #e6e6ec;
   }
 
   .bookingCardTop {
-    flex-direction: column;
     gap: 14px;
   }
 
   .bookingThumbWrap {
-    width: 100%;
-    max-width: 260px;
+    width: 42%; 
   }
 
   .bookingTitle {
@@ -510,8 +514,8 @@ $border-light: #e6e6ec;
   }
 
   .bookingBottomRow {
-    flex-direction: column;
-    align-items: flex-start;
+    margin-top: 14px;
+    // align-items: flex-start;
   }
 
   .timelineItem {
@@ -521,5 +525,50 @@ $border-light: #e6e6ec;
     .timelineDate {
       min-width: auto;
     }
+  }
+}
+
+/* 작은 모바일 (480px 이하): 세로 배치 + 사진 꽉 차게 */
+@media (max-width: 480px) {
+  .bookingCardTop {
+    flex-direction: column;
+  }
+
+  .bookingThumbWrap {
+    width: 100%;
+  }
+
+  .bookingInfoCol {
+    width: 100%;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 915px) {
+  .bookingThumbWrap {
+    position: relative;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
+  .bookingThumb {
+    position: absolute;
+    inset: 0;
+  }
+
+  // 제목 한 줄 + 말줄임
+  .bookingTitleRow {
+    flex-wrap: nowrap; // '해외' 배지가 아랫줄로 안 내려가게
+  }
+
+  .bookingTitle {
+    min-width: 0; // flex 안에서 제목이 줄어들 수 있게
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // 상세 내역을 펼치면 제목 전체 표시
+  .bookingCard.is-open .bookingTitle {
+    white-space: normal;
   }
 }

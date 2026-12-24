@@ -137,9 +137,6 @@ export default function BookingDone() {
                   </span>
                   <div className="metaContent dateMeta">
                     <span className="dateRange">{booking.period}</span>
-                    {booking.duration && (
-                      <span className="stayDuration">{booking.duration}</span>
-                    )}
                   </div>
                 </li>
 

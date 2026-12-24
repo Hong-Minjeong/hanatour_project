@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
 import "./css/BookingList.scss";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown, faChevronUp } from "@fortawesome/free-solid-svg-icons";
 
 const API_BASE_URL = "http://localhost:9070";
 
@@ -157,7 +159,7 @@ function normalizeServerBooking(row) {
     period: createdDate ? `예약일: ${createdDate}` : "",
     route: formatPeopleRoute(row),
     bookingNumber: row.reservation_no || String(row.reservation_id),
-    isOpen: true,
+    isOpen: false,
     itinerary: [
       { day: "1일차", date: createdDate, desc: "출발 및 이동" },
       { day: "2일차", date: "", desc: "현지 일정" },
@@ -232,22 +234,22 @@ export default function BookingList() {
     );
   };
 
-const handleCancelBooking = (id) => {
-  if (!window.confirm("정말 예약을 취소하시겠습니까?")) return;
+  const handleCancelBooking = (id) => {
+    if (!window.confirm("정말 예약을 취소하시겠습니까?")) return;
 
-  const token =
-    localStorage.getItem("token") || localStorage.getItem("accessToken");
+    const token =
+      localStorage.getItem("token") || localStorage.getItem("accessToken");
 
-  axios.delete(`${API_BASE_URL}/reservations/${id}`, {
+    axios.delete(`${API_BASE_URL}/reservations/${id}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
-    .then(() => {
-      setBookings((prev) => prev.filter((item) => item.id !== id));
-    })
-    .catch((err) => {
-      alert(err.response?.data?.error || "예약 취소에 실패했습니다.");
-    });
-};
+      .then(() => {
+        setBookings((prev) => prev.filter((item) => item.id !== id));
+      })
+      .catch((err) => {
+        alert(err.response?.data?.error || "예약 취소에 실패했습니다.");
+      });
+  };
 
   return (
     <div className="bookingListPage">
@@ -356,12 +358,13 @@ const handleCancelBooking = (id) => {
                         <button
                           type="button"
                           className={`detailToggleBtn ${item.isOpen ? "is-filled" : "is-outline"}`}
-                          onClick={() => toggleDetail(item.id)}
+                          onClick={() => toggleDetail(item.id)}            
                         >
                           <span>상세 내역 확인</span>
-                          <span className="chevronIcon" aria-hidden="true">
-                            {item.isOpen ? "∨" : "∧"}
-                          </span>
+                          <FontAwesomeIcon
+                            icon={item.isOpen ? faChevronUp : faChevronDown}
+                            className="chevronIcon"
+                          />
                         </button>
                       </div>
                     </div>

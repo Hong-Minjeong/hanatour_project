@@ -32,7 +32,7 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
       height: 68px;
       border-radius: 50%;
       background-color: $subColor2;
-      border: 2.5px solid $mainColor1;
+      border: 3px solid $mainColor1;
       color: $mainColor1;
       margin-bottom: 20px;
 
@@ -86,10 +86,10 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
 
         .ticketTitle {
           margin: 0 0 14px;
-          font-size: 16px;
+          font-size: 18px;
           font-weight: 700;
           line-height: 1.5;
-          color: $blackColor;
+          color: $fontColor;
           word-break: keep-all;
 
           .ticketBadge {
@@ -121,7 +121,7 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
           display: flex;
           align-items: flex-start;
           gap: 10px;
-          font-size: 14px;
+          font-size: 16px;
           color: $fontColor;
 
           .metaIcon {
@@ -182,7 +182,7 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
           font-size: 24px;
           font-weight: 800;
           letter-spacing: -0.02em;
-          color: $blackColor;
+          color: $fontColor;
         }
       }
     }
@@ -211,9 +211,9 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
     .btnHistory {
       height: 46px;
       padding: 0 34px;
-      border: 1px solid $grayColor;
+      border: 1px solid $grayColor2;
       background-color: $whiteColor;
-      color: $grayColor;
+      color: $grayColor2;
 
       &:hover {
         border-color: $mainColor1;
@@ -247,7 +247,7 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
       .checkIconCircle {
         width: 58px;
         height: 58px;
-        border-width: 2.5px;
+        border-width: 3px;
         margin-bottom: 14px;
 
         svg {
@@ -292,7 +292,7 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
           }
 
           .ticketMetaItem {
-            font-size: 13.5px;
+            font-size: 15px;
             gap: 8px;
 
             .metaContent.dateMeta {
@@ -324,7 +324,7 @@ $softPurpleBorder: rgba($mainColor1, 0.25);
 
           .footerValue {
             font-size: 17px;
-            color: $blackColor;
+            color: $fontColor;
           }
         }
       }

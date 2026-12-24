@@ -44,7 +44,7 @@
 .mypageMenuItem a {
   display: block;
   padding: 11px 4px;
-  font-size: 13px;
+  font-size: 16px;
   color: #333333;
   text-decoration: none;
   transition: color 0.15s ease;
@@ -168,7 +168,7 @@
   text-align: center;
   border: 1px solid #E9E4F3;
   border-radius: 16px;
-  color: #848484;
+  color: #666666;
   font-size: 13px;
 }
 
@@ -260,7 +260,7 @@
   font-size: 13px;
 }
 .wishlistMetaRow .metaLabel {
-  color: #848484;
+  color: #666666;
   flex-shrink: 0;
 }
 .wishlistMetaRow .metaDate {
@@ -397,6 +397,7 @@
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 0;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;

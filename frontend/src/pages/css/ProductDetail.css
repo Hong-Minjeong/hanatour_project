@@ -230,7 +230,7 @@
 }
 .schedulePrice .tripSchedule .flight {
   margin: 0 8px 0 12px;
-  color: #3F87DC;
+  color: #3976CF;
 }
 .schedulePrice .priceSection {
   padding-top: 26px;
@@ -268,7 +268,8 @@
   display: block;
   font-weight: 400;
   font-size: 14px;
-  color: #555;
+  color: #634F4E;
+  margin-top: 5px;
 }
 .schedulePrice .priceSection tbody th, .schedulePrice .priceSection tbody td {
   border-bottom: 2px solid #aaa;
@@ -277,16 +278,22 @@
   font-size: 22px;
 }
 .schedulePrice .priceSection tbody span {
-  font-size: 12px;
-  color: #888;
+  font-size: 13px;
+  color: #666666;
   word-break: keep-all;
+}
+.schedulePrice .priceSection tbody td span {
+  display: inline-block;
+  width: 60%;
+  line-height: 1.1;
+  margin-top: 5px;
 }
 .schedulePrice .priceNotice {
   padding: 22px 12px 30px;
   border-bottom: 2px solid #aaa;
   font-size: 14px;
   line-height: 1.8;
-  color: #888;
+  color: #666666;
 }
 .schedulePrice .priceNotice li {
   padding-left: 10px;
@@ -476,7 +483,7 @@
   height: 46px;
   border: 0;
   border-radius: 50%;
-  background: #f3f4f8;
+  background: #E9E4F3;
   font-size: 22px;
 }
 .reservationBox .counter span {

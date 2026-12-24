@@ -49,7 +49,7 @@ $border-light: #e6e6ec;
   a {
     display: block;
     padding: 11px 4px;
-    font-size: $smallFontSize;
+    font-size: $baseFontSize;
     color: $fontColor;
     text-decoration: none;
     transition: color 0.15s ease;
@@ -183,7 +183,7 @@ $border-light: #e6e6ec;
   text-align: center;
   border: 1px solid $subColor1;
   border-radius: 16px;
-  color: $grayColor;
+  color: $grayColor2;
   font-size: $smallFontSize;
 }
 
@@ -270,7 +270,7 @@ $border-light: #e6e6ec;
   font-size: $smallFontSize;
 
   .metaLabel {
-    color: $grayColor;
+    color: $grayColor2;
     flex-shrink: 0;
   }
 
@@ -426,6 +426,7 @@ $border-light: #e6e6ec;
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp:0;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;

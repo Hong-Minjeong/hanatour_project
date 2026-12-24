@@ -44,7 +44,6 @@
 .mypageMenuItem a {
   display: block;
   padding: 11px 4px;
-  font-size: 13px;
   color: #333333;
   text-decoration: none;
   transition: color 0.15s ease;
@@ -162,7 +161,7 @@
 
 .bookingTitleRow {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 10px;
@@ -206,7 +205,7 @@
 }
 
 .bookingBottomRow {
-  margin-top: 12px;
+  margin-top: 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -221,7 +220,7 @@
   font-size: 13px;
 }
 .bookingNumWrap .bookingNumLabel {
-  color: #848484;
+  color: #666666;
 }
 .bookingNumWrap .bookingNumValue {
   color: #333333;
@@ -359,7 +358,7 @@
   min-width: 42px;
 }
 .timelineItem .timelineDate {
-  color: #848484;
+  color: #666666;
   min-width: 106px;
 }
 .timelineItem .timelineDesc {
@@ -380,7 +379,7 @@
   font-size: 13px;
 }
 .paymentRow .label {
-  color: #848484;
+  color: #666666;
 }
 .paymentRow .value {
   color: #333333;
@@ -417,7 +416,7 @@
   height: 15px;
   margin-left: 3px;
   border-radius: 50%;
-  background: #848484;
+  background: #666666;
   color: #ffffff;
   font-size: 10px;
   font-weight: 700;
@@ -470,19 +469,16 @@
     border-radius: 14px;
   }
   .bookingCardTop {
-    flex-direction: column;
     gap: 14px;
   }
   .bookingThumbWrap {
-    width: 100%;
-    max-width: 260px;
+    width: 42%;
   }
   .bookingTitle {
     font-size: 15px;
   }
   .bookingBottomRow {
-    flex-direction: column;
-    align-items: flex-start;
+    margin-top: 14px;
   }
   .timelineItem {
     flex-wrap: wrap;
@@ -490,5 +486,40 @@
   }
   .timelineItem .timelineDate {
     min-width: auto;
+  }
+}
+/* 작은 모바일 (480px 이하): 세로 배치 + 사진 꽉 차게 */
+@media (max-width: 480px) {
+  .bookingCardTop {
+    flex-direction: column;
+  }
+  .bookingThumbWrap {
+    width: 100%;
+  }
+  .bookingInfoCol {
+    width: 100%;
+  }
+}
+@media (min-width: 481px) and (max-width: 915px) {
+  .bookingThumbWrap {
+    position: relative;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+  .bookingThumb {
+    position: absolute;
+    inset: 0;
+  }
+  .bookingTitleRow {
+    flex-wrap: nowrap;
+  }
+  .bookingTitle {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bookingCard.is-open .bookingTitle {
+    white-space: normal;
   }
 }/*# sourceMappingURL=BookingList.css.map */
