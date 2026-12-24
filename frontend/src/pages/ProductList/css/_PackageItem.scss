@@ -114,7 +114,7 @@
       word-break: keep-all;
       .badges {
         .dep { display: none; } // 출발지 배지 숨김
-        .type { padding: 0; border: none; } // 패키지: 글자만 보라색
+        .type { padding: 2px; border: none; } // 패키지: 글자만 보라색
       }
       h3 { font-size: 1.125rem; }
       .meta { margin-top: 12px; font-size: 0.8125rem; }
@@ -166,7 +166,7 @@
       word-break: keep-all;
       .badges {
         .dep { display: none; }
-        .type { padding: 0; border: none; }
+        .type { padding: 2px; border: none; }
       }
       h3 { font-size: 1rem; }
       .meta { margin-top: 12px; font-size: 0.8125rem; }

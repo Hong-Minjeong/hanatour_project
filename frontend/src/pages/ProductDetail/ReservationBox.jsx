@@ -183,7 +183,7 @@ function ReservationBox({ product, pkg }) {
         {peopleList.map((p) => (
           <li key={p.key}>
             <p>
-              {p.label}
+              <span>{p.label}</span>
               <strong>{p.price ? `${p.price.toLocaleString()}원` : '-'}</strong>
             </p>
             <div className="counter">

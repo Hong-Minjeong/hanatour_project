@@ -1,3 +1,4 @@
+@use '../../../layout/css/App';
 // PC에서는 숨김
 .schedulePrice .flightCard { display: none; }
 
@@ -23,14 +24,13 @@
       line-height: 1.8;
     }
     dt { font-weight: 700; }
-    .flight { margin: 0 8px 0 12px; color: #00c4d4; }
+    .flight { margin: 0 8px 0 12px; color: App.$subColor3; }
   }
 
   .priceSection {
     padding-top: 26px;
-
     h3 { padding-left: 12px; }
-
+    th{font-weight: 600;}
     table {
       width: 100%;
       margin-top: 24px;
@@ -70,7 +70,6 @@
     li {
       padding-left: 10px;
       text-indent: -10px;
-
       &::before { content: '- '; }
     }
   }
@@ -80,6 +79,7 @@
     gap: 16px;
     padding: 16px 0;
     border-bottom: 2px solid #aaa;
+    font-weight: 600;
 
     div {
       flex: 1;

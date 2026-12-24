@@ -22,8 +22,8 @@ function ProductDetail() {
     <section className="productDetail">
       <ProductSummary product={product} pkg={pkg} />
       <div className="campaign">
-        <img src={`${process.env.PUBLIC_URL}/images/productlist/camp1.png`}/>
-        <img src={`${process.env.PUBLIC_URL}/images/productlist/camp2.png`}/>
+        <img src={`${process.env.PUBLIC_URL}/images/productlist/camp1.png`} alt="안심결제 캠페인"/>
+        <img src={`${process.env.PUBLIC_URL}/images/productlist/camp2.png`}alt="소비자 중심 경영 실천"/>
       </div>
 
       <div className="detailBody">

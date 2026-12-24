@@ -108,7 +108,7 @@
     display: none;
   }
   .packageItem .packageInfo .badges .type {
-    padding: 0;
+    padding: 2px;
     border: none;
   }
   .packageItem .packageInfo h3 {
@@ -177,7 +177,7 @@
     display: none;
   }
   .packageItem .packageInfo .badges .type {
-    padding: 0;
+    padding: 2px;
     border: none;
   }
   .packageItem .packageInfo h3 {
