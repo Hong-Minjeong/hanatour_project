@@ -15,7 +15,7 @@
   margin-top: 12px;
   font-size: 16px;
   line-height: 1.5;
-  color: #848484;
+  color: #666666;
 }
 .joinWrap .benefitList {
   display: flex;
@@ -38,7 +38,7 @@
 }
 .joinWrap .benefitList .benefitItem .benefitTxt .sub {
   font-size: 13px;
-  color: #848484;
+  color: #666666;
 }
 .joinWrap .benefitList .benefitItem .benefitTxt .title {
   font-size: 16px;

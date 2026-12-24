@@ -56,12 +56,12 @@ function HeroSlide({ className = '', slides = defaultSlides }) {
             <p>{slides[current].sub}</p>
           </Link>
           <div className="pagenation">
-            <button type="button" onClick={() => swiperRef.current?.slidePrev()}>
-              <FontAwesomeIcon icon={faAngleLeft} />
+            <button type="button" aria-label="이전 슬라이드" onClick={() => swiperRef.current?.slidePrev()}>
+              <FontAwesomeIcon icon={faAngleLeft} aria-hidden="true" />
             </button>
             <p className="pageNum">{current + 1}/{slides.length}</p>
-            <button type="button" onClick={() => swiperRef.current?.slideNext()}>
-              <FontAwesomeIcon icon={faAngleRight} />
+            <button type="button" aria-label="다음 슬라이드" onClick={() => swiperRef.current?.slideNext()}>
+              <FontAwesomeIcon icon={faAngleRight} aria-hidden="true" />
             </button>
           </div>
         </div>

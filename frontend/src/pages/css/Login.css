@@ -88,15 +88,24 @@
   gap: 30px;
   border-bottom: 1px solid #d9d9d9;
 }
-.loginWrap .snsList img {
-  width: 48px;
-  height: auto;
+.loginWrap .snsList button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: transform 0.12s ease, filter 0.12s ease;
 }
-.loginWrap .snsList img:active {
+.loginWrap .snsList button:active {
   transform: scale(0.94);
   filter: brightness(0.85);
+}
+.loginWrap .snsList img {
+  width: 48px;
+  height: auto;
+  display: block;
 }
 .loginWrap .joinGuide {
   font-size: 16px;

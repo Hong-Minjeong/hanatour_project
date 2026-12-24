@@ -66,8 +66,11 @@ function Login({ setMember }) {
       alert(`${displayName}님, 로그인되었습니다!`);
       navigate(location.state?.from || "/");
     } catch (err) {
+      const serverError = err.response?.data?.error;
       const message =
-        err.response?.data?.error || "로그인 중 오류가 발생했습니다.";
+        typeof serverError === "string"
+          ? serverError
+          : "로그인 중 오류가 발생했습니다.";
       alert(message);
     }
   };
@@ -84,12 +87,14 @@ function Login({ setMember }) {
             <input
               type="text"
               placeholder="아이디(이메일 계정)"
+              aria-label="아이디(이메일 계정)"
               value={userId}
               onChange={(e) => setUserId(e.target.value)}
             />
             <input
               type="password"
               placeholder="비밀번호"
+              aria-label="비밀번호"
               value={userPw}
               onChange={(e) => setUserPw(e.target.value)}
             />
@@ -117,15 +122,21 @@ function Login({ setMember }) {
           </div>
 
           <p className="snsTitle">간편하게 로그인하기</p>
-          <ul className="snsList">
+          <ul className="snsList" aria-label="간편 로그인">
             <li>
-              <img src={`${process.env.PUBLIC_URL}/images/login/naver.png`} alt="네이버" />
+              <button type="button" aria-label="네이버 간편 로그인">
+                <img src={`${process.env.PUBLIC_URL}/images/login/naver.png`} alt="네이버" />
+              </button>
             </li>
             <li>
-              <img src={`${process.env.PUBLIC_URL}/images/login/kakao.png`} alt="카카오" />
+              <button type="button" aria-label="카카오 간편 로그인">
+                <img src={`${process.env.PUBLIC_URL}/images/login/kakao.png`} alt="카카오" />
+              </button>
             </li>
             <li>
-              <img src={`${process.env.PUBLIC_URL}/images/login/apple.png`} alt="애플" />
+              <button type="button" aria-label="애플 간편 로그인">
+                <img src={`${process.env.PUBLIC_URL}/images/login/apple.png`} alt="애플" />
+              </button>
             </li>
           </ul>
 
