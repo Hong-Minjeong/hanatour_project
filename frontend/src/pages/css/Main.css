@@ -314,7 +314,7 @@
   border: none;
   border-radius: 50px;
   color: #ffffff;
-  background: #848484;
+  background: #666666;
   font-size: 18px;
   padding: 8px 16px;
   cursor: pointer;
@@ -517,7 +517,6 @@
     border: none;
     border-radius: 50px;
     color: #ffffff;
-    background: rgba(0, 0, 0, 0.3);
     font-size: 18px;
     padding: 8px 16px;
     cursor: pointer;
