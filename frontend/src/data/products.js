@@ -17,7 +17,7 @@ export const packageList = [
     places: '오사카, 고베, 교토, 나라',
     period: '3/4일',
     price: 699900,
-    img: 'osaka_01.png',
+    img: 'osaka_01.webp',
 
     departures: [
       {
@@ -25,7 +25,7 @@ export const packageList = [
         title: '[출발확정] [김포] 오사카/교토/나라/고베 3일#오사카시내호텔 #꽉찬일정 #핵심관광 #오하라',
         airline: '제주항공',
         seats: 2,
-        schedule: '12/01(일) 13:00 → 12/03(화) 20:10 2박 3일',
+        schedule: '12/01(화) 13:00 → 12/03(목) 20:10 2박 3일',
         hotel: '호텔 4.5성급, 쇼핑 없음, 현지 투어매니저 있음',
         price: 699000,
         productCode: 'JOP1312612317C0',
@@ -39,7 +39,7 @@ export const packageList = [
         bookedSeats: 10,
         childPrice: 699000,
         infantPrice: 158330,
-        images: ['osaka_01.png'],   // 파일명 4개 추후 추가
+        images: ['osaka_01.webp'],   // 파일명 4개 추후 추가
       },
     ],
   },
@@ -52,7 +52,7 @@ export const packageList = [
     places: '오사카, 고베, 교토',
     period: '3/4일',
     price: 649900,
-    img: 'osaka_02.png',
+    img: 'osaka_02.webp',
 
     departures: [
       {
@@ -74,7 +74,7 @@ export const packageList = [
         bookedSeats: 10,
         childPrice: 649000,
         infantPrice: 55490,
-        images: ['osaka_02.png'],   // 파일명 4개 추후 추가
+        images: ['osaka_02.webp'],   // 파일명 4개 추후 추가
       },
       {
         id: 2002,
@@ -95,7 +95,7 @@ export const packageList = [
         bookedSeats: 16,
         childPrice: 849900,
         infantPrice: 79990,
-        images: ['osaka_02.png'],   // 파일명 4개 추후 추가
+        images: ['osaka_02.webp'],   // 파일명 4개 추후 추가
       },
       {
         id: 2003,
@@ -116,7 +116,7 @@ export const packageList = [
         bookedSeats: 0,
         childPrice: 849900,
         infantPrice: 55490,
-        images: ['osaka_02.png'],   // 파일명 4개 추후 추가
+        images: ['osaka_02.webp'],   // 파일명 4개 추후 추가
       },
     ],
   },
@@ -129,7 +129,7 @@ export const packageList = [
     places: '오사카',
     period: '3/4일',
     price: 419900,
-    img: 'osaka_03.png',
+    img: 'osaka_03.webp',
 
     departures: [
       {
@@ -137,7 +137,7 @@ export const packageList = [
         title: '오사카 자유여행 4일 #브래킷츠호텔 #혼마치역 #도보2분 #더블룸 #비즈니스호텔 #시내중심숙박',
         airline: '트리니티항공(구)티웨이항공',
         seats: 4,
-        schedule: '12/01(화) 07:55 → 12/05(토) 13:25 3박 4일',
+        schedule: '12/01(화) 07:55 → 12/04(금) 13:25 3박 4일',
         hotel: '호텔 3성급, 쇼핑 없음, 현지 투어매니저 없음',
         price: 419900,
         productCode: 'JOP1312612017C4',
@@ -151,7 +151,7 @@ export const packageList = [
         bookedSeats: 0,
         childPrice: 419900,
         infantPrice: 45490,
-        images: ['osaka_03.png'],   // 파일명 4개 추후 추가
+        images: ['osaka_03.webp'],   // 파일명 4개 추후 추가
       },
       {
         id: 3002,
@@ -172,7 +172,7 @@ export const packageList = [
         bookedSeats: 0,
         childPrice: 579900,
         infantPrice: 50490,
-        images: ['osaka_03.png'],   // 파일명 4개 추후 추가
+        images: ['osaka_03.webp'],   // 파일명 4개 추후 추가
       },
     ],
   },

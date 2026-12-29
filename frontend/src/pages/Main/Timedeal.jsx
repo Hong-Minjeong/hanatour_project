@@ -4,8 +4,8 @@ import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
-import Carddesign1 from './Carddesign1'
-import MainData from '../data/main.json'
+import Carddesign1 from '../../components/Carddesign1'
+import MainData from '../../data/main.json'
 import useViewportType from './useViewportType'
 
 const SWIPER_CONFIG = {

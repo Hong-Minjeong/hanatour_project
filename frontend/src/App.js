@@ -97,7 +97,7 @@ function Layout() {
         <Route path="*" element={<Main />} />
       </Routes>
       {!isAdmin && <Footer />}
-      {!isAdmin && <PCQuickMenu />}
+      {!isAdmin && <PCQuickMenu member={member} />}
 
       <BottomNav member={member} />
     </>

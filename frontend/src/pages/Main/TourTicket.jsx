@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import Carddesign2 from './Carddesign2'
+import Carddesign2 from '../../components/Carddesign2'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
-import MainData from '../data/main.json'
+import MainData from '../../data/main.json'
 
 function TourTicket() {
   const [tabMenu, setTabMenu] = useState(0);

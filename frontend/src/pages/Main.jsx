@@ -1,13 +1,12 @@
 import React from 'react'
-import MainSlide from '../components/MainSlide'
-import Timedeal from '../components/Timedeal'
-import Abroad from '../components/Abroad'
-import Local from '../components/Local'
-import Magazine from '../components/Magazine'
-import AnH from '../components/AnH'
-import TourTicket from '../components/TourTicket'
-import Event from '../components/Event'
-
+import MainSlide from './Main/MainSlide'
+import Timedeal from './Main/Timedeal'
+import Abroad from './Main/Abroad'
+import Local from './Main/Local'
+import Magazine from './Main/Magazine'
+import AnH from './Main/AnH'
+import TourTicket from './Main/TourTicket'
+import Event from './Main/Event'
 
 function Main() {
   return (

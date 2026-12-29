@@ -24,7 +24,7 @@ const SIDEBAR_MENUS = [
 ];
 
 function resolvePublicImage(src) {
-  const fallback = `${process.env.PUBLIC_URL}/images/productlist/osaka_01.png`;
+  const fallback = `${process.env.PUBLIC_URL}/images/productlist/osaka_01.webp`;
   if (!src) return fallback;
   if (/^https?:\/\//i.test(src)) return src;
 
@@ -35,12 +35,12 @@ function resolvePublicImage(src) {
   if (cleaned.startsWith("images/")) {
     return `${process.env.PUBLIC_URL}/${cleaned}`;
   }
-  if (cleaned.startsWith(process.env.PUBLIC_URL.replace(/^\/+/, ""))) {
-    return `${process.env.PUBLIC_URL}/${cleaned.replace(
-      new RegExp(`^${process.env.PUBLIC_URL.replace(/^\/+/, "")}/?`),
-      ""
-    )}`;
-  }
+  // if (cleaned.startsWith(process.env.PUBLIC_URL.replace(/^\/+/, ""))) {
+  //   return `${process.env.PUBLIC_URL}/${cleaned.replace(
+  //     new RegExp(`^${process.env.PUBLIC_URL.replace(/^\/+/, "")}/?`),
+  //     ""
+  //   )}`;
+  // }
 
   // DB packages.thumbnail에 파일명(예: osaka_01.png)이 오는 경우
   return `${API_BASE_URL}/uploads/${cleaned}`;
@@ -323,7 +323,7 @@ export default function BookingList() {
                         className="bookingThumb"
                         onError={(e) => {
                           e.currentTarget.onerror = null;
-                          e.currentTarget.src = `${process.env.PUBLIC_URL}/images/productlist/osaka_01.png`;
+                          e.currentTarget.src = `${process.env.PUBLIC_URL}/images/productlist/osaka_01.webp`;
                         }}
                       />
                     </div>

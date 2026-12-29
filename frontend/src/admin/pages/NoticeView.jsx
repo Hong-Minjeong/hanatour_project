@@ -3,6 +3,10 @@ import { useNavigate, useParams } from "react-router";
 import axios from "axios";
 import "../css/Notice.scss";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLink, faPencil } from "@fortawesome/free-solid-svg-icons";
+import { faUser, faTrashCan, faFileImage } from "@fortawesome/free-regular-svg-icons";
+
 const API_URL = "http://localhost:9070/notices";
 
 export default function NoticeView() {
@@ -85,8 +89,12 @@ export default function NoticeView() {
   }
 
   const formattedDate = notice.created_at
-    ? String(notice.created_at).slice(0, 16).replace("T", " ")
+    ? String(notice.created_at).slice(2, 16).replace("T", " ")
     : "";
+
+  const linkHref = /^https?:\/\//i.test(notice.link_url || "")
+    ? notice.link_url
+    : `https://${notice.link_url}`;
 
   return (
     <section className="adminNoticeView">
@@ -102,7 +110,7 @@ export default function NoticeView() {
         <h2 className="noticeViewTitle">{notice.title}</h2>
         <div className="noticeViewMetaRow">
           <div className="noticeAuthorInfo">
-            <span className="authorAvatar" aria-hidden="true">👤</span>
+            <span className="authorAvatar" aria-hidden="true"><FontAwesomeIcon icon={faUser} /></span>
             <strong className="authorName">관리자</strong>
             <span className="noticeDateText">{formattedDate}</span>
             <span className="noticeViewCount">조회 {notice.view_count}</span>
@@ -115,7 +123,7 @@ export default function NoticeView() {
               aria-label="게시글 삭제"
               onClick={handleDelete}
             >
-              🗑
+              <FontAwesomeIcon icon={faTrashCan} />
             </button>
             <button
               type="button"
@@ -123,7 +131,7 @@ export default function NoticeView() {
               aria-label="게시글 수정"
               onClick={handleEdit}
             >
-              ✎
+              <FontAwesomeIcon icon={faPencil} />
             </button>
           </div>
         </div>
@@ -131,18 +139,34 @@ export default function NoticeView() {
 
       <div className="noticeViewBody">
         <p>{notice.content}</p>
-        {notice.link_url && (
-          <p className="noticeViewLink">
-            링크:{" "}
-            <a href={notice.link_url} target="_blank" rel="noreferrer">
-              {notice.link_url}
-            </a>
-          </p>
-        )}
-        {notice.file_path && (
-          <p className="noticeViewFile">첨부파일: {notice.file_path}</p>
-        )}
       </div>
+
+      {(notice.link_url || notice.file_path) && (
+        <ul className="noticeViewAttach">
+          {notice.link_url && (
+            <li>
+              <FontAwesomeIcon icon={faLink} />
+              <span>링크</span>
+              <a href={linkHref} target="_blank" rel="noreferrer">
+                {notice.link_url}
+              </a>
+            </li>
+          )}
+          {notice.file_path && (
+            <li>
+              <FontAwesomeIcon icon={faFileImage} />
+              <span>첨부</span>
+              <a
+                href={`http://localhost:9070/uploads/${encodeURIComponent(notice.file_path)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {notice.file_path.replace(/^\d{13}_/, "")}
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
     </section>
   );
 }

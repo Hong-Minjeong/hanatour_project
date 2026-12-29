@@ -439,6 +439,8 @@
     bottom: 5%;
     width: 50px;
     justify-content: center;
+    background: rgba(0, 0, 0, 0.5019607843);
+    border: none;
   }
   .heroSection .heroSlide .heroSlideText .pagenation button {
     display: none;
@@ -616,6 +618,8 @@
     bottom: 5%;
     width: 50px;
     justify-content: center;
+    background: rgba(0, 0, 0, 0.5019607843);
+    border: none;
   }
   .heroSection .heroSlide .heroSlideText .pagenation button {
     display: none;

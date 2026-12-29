@@ -19,6 +19,7 @@ export default function NoticeForm() {
     link_url: "",
     file_path: "",
   });
+  const [file, setFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   // 수정 모드일 때 기존 값 채우기 (목록/상세에서 넘어온 state가 있으면 먼저 쓰고, 없으면 DB에서 단건 조회)
@@ -61,9 +62,9 @@ export default function NoticeForm() {
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setForm((prev) => ({ ...prev, file_path: file.name }));
+    const selected = e.target.files?.[0];
+    if (!selected) return;
+    setFile(selected);
   };
 
   const handleSubmit = async (e) => {
@@ -78,15 +79,30 @@ export default function NoticeForm() {
       return;
     }
 
-    const payload = {
-      title: form.title.trim(),
-      content: form.content.trim(),
-      link_url: form.link_url.trim() || null,
-      file_path: form.file_path || null,
-    };
+    // const payload = {
+    //   title: form.title.trim(),
+    //   content: form.content.trim(),
+    //   link_url: form.link_url.trim() || null,
+    //   file_path: form.file_path || null,
+    // };
 
     try {
       setSubmitting(true);
+
+      let filePath = form.file_path || null;
+      if (file) {
+        const formData = new FormData();
+        formData.append("file", file);
+        const res = await axios.post(`${API_URL}/upload`, formData);
+        filePath = res.data.file_path;
+      }
+
+      const payload = {
+        title: form.title.trim(),
+        content: form.content.trim(),
+        link_url: form.link_url.trim() || null,
+        file_path: filePath,
+      };
 
       if (isEditMode) {
         await axios.put(`${API_URL}/${id}`, payload);
@@ -142,10 +158,10 @@ export default function NoticeForm() {
           <span className="attachIcon" aria-hidden="true">📄</span>
           <label className="fileSelectBtn">
             파일 선택
-            <input type="file" hidden onChange={handleFileChange} />
+            <input type="file" accept="image/*" hidden onChange={handleFileChange} />
           </label>
           <span className="fileNameText">
-            {form.file_path || "선택된 파일 없음"}
+            {file?.name || form.file_path || "선택된 파일 없음"}
           </span>
         </div>
 
@@ -161,8 +177,8 @@ export default function NoticeForm() {
             {submitting
               ? "저장 중..."
               : isEditMode
-              ? "수정 완료"
-              : "작성완료"}
+                ? "수정 완료"
+                : "작성완료"}
           </button>
         </div>
       </form>

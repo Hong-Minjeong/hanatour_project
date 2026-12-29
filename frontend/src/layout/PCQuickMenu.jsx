@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import './css/PCQuickMenu.css'
-import {Link} from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
 
-function PCQuickMenu() {
+function PCQuickMenu({ member }) {
+  const navigate = useNavigate();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -21,13 +22,21 @@ function PCQuickMenu() {
     });
   }
 
+  const handleRecentClick = (e) => {
+    if (!member) {
+      e.preventDefault();
+      alert('회원 전용 메뉴입니다. 로그인해 주세요.');
+      navigate('/login', { state: { from: '/mypage/recent' } });
+    }
+  };
+
   return (
     <aside className={`quickMenu ${show ? 'on' : ''}`}>
-      <button type='button' className='btn_top ' onClick={onScrollTop}> 
-        <FontAwesomeIcon icon={faArrowUp} /> 
+      <button type='button' className='btn_top ' onClick={onScrollTop}>
+        <FontAwesomeIcon icon={faArrowUp} />
         <span>TOP</span>
       </button>
-      <div><Link to="/mypage/wishlist" className="btn_recent">최근 본 상품</Link></div>
+      <div><Link to="/mypage/wishlist" className="btn_recent" onClick={handleRecentClick}>최근 본 상품</Link></div>
     </aside>
   )
 }

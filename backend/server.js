@@ -54,9 +54,9 @@ app.use('/uploads', express.static(uploadDir));
 // 3. mysql DB 정보 설정
 const mysql = require('mysql'); // sql 변수 생성
 const connection = mysql.createConnection({
-  host: 'localhost',
+  host: process.env.DB_HOST || 'localhost',
   user: 'root',
-  password: '',
+  password: process.env.DB_PASSWORD || '',
   database: 'hanatour',
   dateStrings: true
 });
@@ -203,7 +203,7 @@ app.get('/packages/list/:region', (req, res) => {
   회원목록 조회 (members)
 ===========================*/
 app.get('/members', (req, res) => {
-  connection.query('select * from members', (err, results) => {
+  connection.query('select member_id, login_id, name, nickname, phone, email, birth_date, mileage, created_at, last_login_at from members', (err, results) => {
     if (err) {//조회 실패시
       console.log('쿼리문 오류:', err);
       res.status(500).json({ err: 'DB 쿼리 오류' });
@@ -233,6 +233,10 @@ app.get('/orders', (req, res) => {
   라우터 분리 (routes 폴더)
 ===========================*/
 const noticesRouter = require('./routes/notices')(connection);
+app.post('/notices/upload', upload.single('file'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: '파일이 없습니다.' });
+  res.json({ file_path: req.file.filename });
+});
 app.use('/notices', noticesRouter);
 
 const membersRouter = require('./routes/members')(connection, SECRET_KEY);

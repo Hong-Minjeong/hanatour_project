@@ -5,8 +5,8 @@ import { Link } from 'react-router'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
-import Carddesign2 from './Carddesign2'
-import MainData from '../data/main.json'
+import Carddesign2 from '../../components/Carddesign2'
+import MainData from '../../data/main.json'
 import useViewportType from './useViewportType'
 
 function Local() {

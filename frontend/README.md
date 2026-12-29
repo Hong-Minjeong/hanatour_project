@@ -18,16 +18,11 @@ src 폴더
     
     components : 여러 페이지에서 쓰이는 콤포넌트
 
-
-관리자 페이지
-- src -> admin 폴더
-- 로그인시 : admin / 1234
-
 접속링크
 http://localhost:3000/admin
 
 첫 화면 (상품 리스트)
-http://localhost:3000/admin/products
+http://localhost:3000/admin/adproducts
 
 
 

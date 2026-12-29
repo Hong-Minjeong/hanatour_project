@@ -482,6 +482,9 @@ $interSectionPadding: 2% 0 5%;
           bottom: 5%;
           width: 50px;
           justify-content: center;
+          background: #00000080;
+          
+          border: none;
 
           button {
             display: none;
@@ -689,6 +692,8 @@ $interSectionPadding: 2% 0 5%;
           bottom: 5%;
           width: 50px;
           justify-content: center;
+          background: #00000080;
+          border: none;
 
           button {
             display: none;

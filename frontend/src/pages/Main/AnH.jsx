@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
-import Carddesign2 from './Carddesign2'
-import MainData from '../data/main.json'
+import Carddesign2 from '../../components/Carddesign2'
+import MainData from '../../data/main.json'
 
 function AnH() {
   //탭매뉴 상태변수
