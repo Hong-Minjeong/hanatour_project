@@ -2071,10 +2071,6 @@
     gap: 0;
     list-style: none;
   }
-  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a {
-    max-width: 320px;
-    margin: 0 auto;
-  }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > h3 {
     font-size: 15px;
     line-height: 20px;
@@ -2095,7 +2091,6 @@
   }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .TagBox {
     font-size: 13px;
-    left: 10%;
   }
   .timedealSection > .timedealInner > .timedealButtonPrev {
     width: 40px;
