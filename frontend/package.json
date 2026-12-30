@@ -2,7 +2,6 @@
   "name": "hanatour_p",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://parkjrang.github.io/hanatour_project_build/",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -50,5 +49,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

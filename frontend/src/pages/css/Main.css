@@ -2071,6 +2071,10 @@
     gap: 0;
     list-style: none;
   }
+  .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a {
+    max-width: 320px;
+    margin: 0 auto;
+  }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > h3 {
     font-size: 15px;
     line-height: 20px;
@@ -2091,9 +2095,10 @@
   }
   .timedealSection > .timedealInner > .timedealInnerBox > .timedealContentList .timedealContent .carddesign1 > a > .TagBox {
     font-size: 13px;
+    left: 10%;
   }
   .timedealSection > .timedealInner > .timedealButtonPrev {
-    width: 28px;
+    width: 40px;
     order: 2;
     margin-top: 24px;
     cursor: pointer;
@@ -2115,7 +2120,7 @@
     color: #333333;
   }
   .timedealSection > .timedealInner > .timedealButtonNext {
-    width: 28px;
+    width: 40px;
     order: 4;
     margin-top: 24px;
     cursor: pointer;
@@ -2247,7 +2252,7 @@
   .localWrap .localInner > .abroadContentList,
   .localWrap .localInner > .localContentList {
     position: static;
-    width: 84%;
+    width: 91.86%;
     margin: 28px auto 0 auto;
     display: flex;
     justify-content: space-between;
@@ -2261,6 +2266,12 @@
   .localWrap .localInner > .abroadContentList > li,
   .localWrap .localInner > .localContentList > li {
     width: 32%;
+  }
+  .abroadButtonPrev,
+  .abroadButtonNext,
+  .localButtonPrev,
+  .localButtonNext {
+    display: none;
   }
   .magazineSection {
     width: 100%;

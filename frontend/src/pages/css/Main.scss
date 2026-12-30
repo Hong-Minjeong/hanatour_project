@@ -1419,11 +1419,13 @@
   @include timedealResponsive($sectionPad: 40px 0,
     $titleFontSize: 22px,
     $titleMarginBottom: 20px,
-    $btnWidth: 28px,
+    $btnWidth: 40px,
     $ctrlMarginTop: 24px,
     $pagiMarginX: 28px,
     $pagiFontSize: 15px) {
     .timedealContent .carddesign1>a {
+      max-width:320px;
+      margin:0 auto;
       >h3 {
         font-size: 15px;
         line-height: 20px;
@@ -1449,6 +1451,7 @@
 
       >.TagBox {
         font-size: 13px;
+        left:10%;
       }
     }
   }
@@ -1460,8 +1463,14 @@
     $pagiBottom: 12px,
     $titleTop: 8vw,
     $titleSize: clamp(18px, 4.5vw, 24px),
-    $listWidth: 84%,
+    $listWidth: 91.86%,
     $listMarginTop: 28px) {}
+  .abroadButtonPrev,
+  .abroadButtonNext,
+  .localButtonPrev,
+  .localButtonNext{
+    display:none;
+  }
 
   //Magazine 섹션 서식
   .magazineSection {
