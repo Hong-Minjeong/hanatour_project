@@ -13,7 +13,7 @@
 }
 .loginWrap .loginLogo img {
   width: auto;
-  height: 30px;
+  height: 40px;
 }
 .loginWrap .inputBox {
   display: flex;
@@ -148,7 +148,7 @@
     padding: 28px 16px 44px;
   }
   .loginWrap .loginLogo img {
-    height: 26px;
+    height: 34px;
   }
   .loginWrap .loginSubMenu {
     padding: 22px 0;

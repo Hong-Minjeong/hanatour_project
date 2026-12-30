@@ -32,7 +32,7 @@ function PCQuickMenu({ member }) {
 
   return (
     <aside className={`quickMenu ${show ? 'on' : ''}`}>
-      <button type='button' className='btn_top ' onClick={onScrollTop}>
+      <button type='button' className='btn_top ' onClick={onScrollTop} aria-label='탑 버튼'>
         <FontAwesomeIcon icon={faArrowUp} />
         <span>TOP</span>
       </button>

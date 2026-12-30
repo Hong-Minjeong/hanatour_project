@@ -102,16 +102,10 @@ button {
 
 //PC 헤더
 @media screen and (min-width:1025px) {
+  .m_top, .m_nav {display: none;}
+
   .header_pc_wrap {
     display: block;
-  }
-
-  .m_top,
-  .m_nav {
-    display: none;
-  }
-
-  .header_pc_wrap {
     width: 100%;
     height: 100%;
     font-family: 'Pretendard';
@@ -144,6 +138,9 @@ button {
     >div {
       display: flex;
       align-items: center;
+      img{
+        height: 42px;
+      }
 
       .search_box {
         @include search_box(449px, 20px, 22px);
