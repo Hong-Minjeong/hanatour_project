@@ -25,6 +25,13 @@
     }
     dt { font-weight: 700; }
     .flight { margin: 0 8px 0 12px; color: App.$subColor3; }
+    .redHighlight{
+      color: red;
+      font-weight: bold;
+    }
+    .bold{
+      font-weight: bold;
+    }
   }
 
   .priceSection {

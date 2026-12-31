@@ -138,7 +138,7 @@ function ReservationBox({ product, pkg }) {
     let savedReservationNo = reservationNum;
     try {
       const res = await axios.post(
-        'https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/reservations',
+        'http://localhost:9070/reservations',
         {
           package_id: packageId,
           product_id: product.id,             // 추가: 2001 (상세 페이지 링크용)
@@ -220,7 +220,7 @@ function ReservationBox({ product, pkg }) {
                 onClick={() => changeCount(p.key, 1)}
                 disabled={
                   !p.price ||
-                  (p.key !== 'infant' && count.adult + count.child >= product.seats)
+                  count.adult + count.child + count.infant >= product.seats //전체 인원수를 더해 남은 좌석안에서 선택 가능하도록
                 }
               >
                 +

@@ -232,6 +232,13 @@
   margin: 0 8px 0 12px;
   color: #3976CF;
 }
+.schedulePrice .tripSchedule .redHighlight {
+  color: red;
+  font-weight: bold;
+}
+.schedulePrice .tripSchedule .bold {
+  font-weight: bold;
+}
 .schedulePrice .priceSection {
   padding-top: 26px;
 }
@@ -487,7 +494,7 @@
   font-size: 22px;
 }
 .reservationBox .counter span {
-  min-width: 16px;
+  min-width: 32px;
   text-align: center;
   font-size: 22px;
 }

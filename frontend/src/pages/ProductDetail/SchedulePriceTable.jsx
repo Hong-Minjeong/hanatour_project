@@ -57,9 +57,9 @@ function SchedulePriceTable({ product }) {
           <dt className="city">여행도시</dt>
           <dd className="city">{product.visitCities || '-'}</dd>
 
-          <dt >예약현황</dt>
+          <dt>예약현황</dt>
           <dd>
-            예약 : {product.bookedSeats ?? 0}명 좌석 : {(product.bookedSeats ?? 0) + product.seats}석
+            현재 예약인원 : <span className='redHighlight'>{product.bookedSeats ?? 0}</span>명 | 최대 좌석 : <span className='bold'>{(product.bookedSeats ?? 0) + product.seats}</span>석
             (최소출발 : 성인10명)
           </dd>
         </dl>
