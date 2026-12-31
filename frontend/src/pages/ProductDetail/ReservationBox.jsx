@@ -16,6 +16,7 @@ function ReservationBox({ product, pkg }) {
     () => JSON.parse(localStorage.getItem('wishlist')) || []
   );
   const [showPopup, setShowPopup] = useState(false);
+  const [isSaving, setIsSaving] = useState(false); // 예약 저장 중인지
 
   const peopleList = [
     { key: 'adult', label: '성인', price: product.price },
@@ -67,6 +68,8 @@ function ReservationBox({ product, pkg }) {
   };
 
   const handleReserve = async () => {
+    if (isSaving) return; // ★ 저장 중이면 두 번째 클릭 무시
+
     // 1. 로그인하여 localStorage에 저장된 회원 정보 및 JWT 토큰 불러오기
     let loginMember = null;
     try {
@@ -129,11 +132,13 @@ function ReservationBox({ product, pkg }) {
       mileage: '0',
     };
 
+    setIsSaving(true); // 저장 시작 -> 버튼 잠금
+
     // 4. 백엔드 DB에 예약 저장 (POST /reservations + Bearer 토큰)
     let savedReservationNo = reservationNum;
     try {
       const res = await axios.post(
-        'http://localhost:9070/reservations',
+        'https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/reservations',
         {
           package_id: packageId,
           product_id: product.id,             // 추가: 2001 (상세 페이지 링크용)
@@ -160,8 +165,21 @@ function ReservationBox({ product, pkg }) {
       }
     } catch (err) {
       console.error('DB 예약 저장 실패:', err.response?.status, err.response?.data);
+
+      // 로그인이 만료된 경우 -> 로그인 페이지로
+      if (err.response?.status === 401) {
+        localStorage.removeItem('loginMember');
+        localStorage.removeItem('token');
+        localStorage.removeItem('accessToken');
+        alert('로그인이 만료되었습니다. 다시 로그인해 주세요.');
+        navigate('/login', { state: { from: location.pathname } });
+        return;
+      }
+
       alert(err.response?.data?.error || '예약 저장 중 오류가 발생했습니다.');
       return;
+    } finally {
+      setIsSaving(false); // ★ 성공하든 실패하든 버튼 잠금 해제
     }
 
     // 5. 완료 화면 폴백용 localStorage 저장
@@ -232,8 +250,11 @@ function ReservationBox({ product, pkg }) {
           >
             <FontAwesomeIcon icon={faHeart} />
           </button>
-          <button type="button" className="btn_reserve" onClick={handleReserve}>
-            예약하기
+          <button
+            type="button" className="btn_reserve" onClick={handleReserve}
+            disabled={isSaving}
+          >
+            {isSaving ? '예약 중...' : '예약하기'}
           </button>
         </div>
       </div>

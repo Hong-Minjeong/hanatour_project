@@ -27,11 +27,11 @@ function Gnb({ member }) {
 
 
   // 아이콘 메뉴 클릭 시 로그인 체크
-  const handleIconClick = (e) => {
+  const handleIconClick = (e,item) => {
     if (!isLoggedIn) {
       e.preventDefault(); 
       alert('회원 전용 메뉴입니다. 로그인해 주세요.');
-      navigate('/login');
+      navigate('/login', { state: { from: item.path } });
     }
     // 로그인 상태면 Link가 원래 주소로 이동
   };
@@ -77,7 +77,7 @@ function Gnb({ member }) {
                 {/* 로그인 했으면 -> 원래 페이지 / 아니면 알림 후 로그인 페이지 */}
                 <Link
                   to={menu.title === "찜" ? "/wishlist" : menu.path}
-                  onClick={handleIconClick}
+                  onClick={(e) => handleIconClick(e, menu)}
                 >
                   <FontAwesomeIcon icon={menu.icon} />
                   <span>{menu.title}</span>

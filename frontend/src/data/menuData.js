@@ -63,9 +63,8 @@ export const gnbMenu = [
 // ];
 
 // 헤더 오른쪽: 아이콘 메뉴 ()
-// 경로가 PC랑 모바일/태블릿이랑 달랐던것 같아서 추후 고민을 더 해보고....
 export const iconMenuPC = [
-  { id: 1, title: '마이페이지',  path: '/mypage', icon: faUser }, 
+  { id: 1, title: '마이페이지',  path: '/bookinglist', icon: faUser }, 
   { id: 2, title: '예약내역', path: '/bookinglist', icon: faFileLines },
   { id: 3, title: '찜',  path: '/mypage', icon: faHeart },
 ];

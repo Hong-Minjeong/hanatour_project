@@ -17,7 +17,14 @@ function Header({ member, onLogout }) {
   const handleLogout = (e) => {
     e.preventDefault();
     onLogout(); // removeItem + setMember(null)은 App에서 처리
+    setIsNavOpen(false); // 모바일 메뉴 닫기
     navigate("/");
+  };
+
+  // 이동하지 않고 모바일 메뉴만 닫기 (아직 페이지가 없는 메뉴용)
+  const handleCloseOnly = (e) => {
+    e.preventDefault(); // 메인으로 이동하는 것 막기
+    setIsNavOpen(false);
   };
 
   return (
@@ -124,9 +131,9 @@ function Header({ member, onLogout }) {
                 <li><Link to="/join" onClick={() => setIsNavOpen(false)}>회원가입</Link></li>
               </>
             )}
-            <li><Link to="/">고객센터</Link></li>
-            <li><Link to="/">자주묻는 질문</Link></li>
-            <li><Link to="/">공지사항</Link></li>
+            <li><Link to="/" onClick={handleCloseOnly}>고객센터</Link></li>
+            <li><Link to="/" onClick={handleCloseOnly}>자주묻는 질문</Link></li>
+            <li><Link to="/" onClick={handleCloseOnly}>공지사항</Link></li>
           </ul>
 
         </nav>

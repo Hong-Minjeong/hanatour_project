@@ -2,7 +2,7 @@ const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
 
-const dir = './public/images/main'; // ★ webp로 변경할 이미지 경로
+const dir = './public/images/productlist'; // ★ webp로 변경할 이미지 경로
 
 async function run() {
   for (const file of fs.readdirSync(dir)) {
@@ -18,6 +18,15 @@ async function run() {
       await sharp(src).resize({ width: 828 }).webp({ quality: 80 })
         .toFile(path.join(dir, `${name}_m.webp`));
     }
+
+    // 상품 이미지만 목록용 썸네일(_thumb) 추가
+    if (/^osaka\d+$/.test(name)) {
+      await sharp(src)
+        .resize({ height: 400, withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toFile(path.join(dir, `${name}_thumb.webp`));
+    }
+
     console.log(`${file} 변환 완료`);
   }
   console.log('전체 완료');

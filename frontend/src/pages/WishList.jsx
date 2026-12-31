@@ -91,6 +91,14 @@ export default function Wishlist() {
   }, [wishlist, selectedCategory]);
 
   const handleToggleCompare = (id) => {
+
+    //3개, 4개 고를수 있어서 2개까지만 선택할 수 있도록 추가
+    if (!compareIds.includes(id) &&
+      compareIds.length >= 2) {
+      alert('2개까지 비교할 수 있습니다.');
+      return;
+    }
+
     setCompareIds((prev) =>
       prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
     );

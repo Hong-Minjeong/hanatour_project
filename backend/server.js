@@ -53,7 +53,8 @@ app.use('/uploads', express.static(uploadDir));
 
 // 3. mysql DB 정보 설정
 const mysql = require('mysql'); // sql 변수 생성
-const connection = mysql.createConnection({
+const connection = mysql.createPool({
+  connectionLimit: 10,
   host: process.env.DB_HOST || 'localhost',
   user: 'root',
   password: process.env.DB_PASSWORD || '',
@@ -62,7 +63,8 @@ const connection = mysql.createConnection({
 });
 
 // 4. db 접속 시 에러가 나는 경우와 접속 성공 시 메시지 띄우기
-connection.connect((err) => {
+connection.query('SELECT 1', (err) => {
+
   if (err) {
     console.log('MYSQL 연결 실패: ', err);
     return;
@@ -253,7 +255,9 @@ app.post('/admin/login', async (req, res) => {
   // 프론트에서 보내는 이름(username, password)과 맞춤
   const { username, password } = req.body;
 
-  if (!username || !password) return res.status(400).json({ error: '아이디와 비밀번호를 입력해 주세요.' });
+  if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
+    return res.status(400).json({ error: '아이디와 비밀번호를 입력해 주세요.' });
+  }
 
   connection.query(
     "SELECT * FROM admins WHERE login_id=?", [username], async (err, result) => {

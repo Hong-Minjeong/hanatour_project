@@ -49,7 +49,7 @@ module.exports = (connection, secretKey = 'test') => {
   // 로그인 (POST /members/login)
   router.post('/login', (req, res) => {
     const { login_id, password } = req.body;
-    if (!login_id || !password) {
+    if (typeof login_id !== 'string' || typeof password !== 'string' || !login_id || !password) {
       return res.status(400).json({ error: '아이디와 비밀번호를 입력해 주세요.' });
     }
 

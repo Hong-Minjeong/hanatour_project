@@ -140,6 +140,31 @@ function formatPeopleRoute(row) {
   return parts.length > 0 ? parts.join(" · ") : "성인 1명";
 }
 
+// DB의 period_text로 일차별 일정 만들기
+// 예: '12/01(화) 12:50 → 12/04(금) 18:35 3박 4일'
+function makeItinerary(periodText) {
+  const text = periodText || "";
+  const start = text.match(/^(\d+)\/(\d+)/); // 맨 앞의 출발 월/일
+  const days = text.match(/(\d+)일\s*$/); // 맨 뒤의 '4일'
+  const totalDays = days ? Number(days[1]) : 3;
+  const weekNames = ["일", "월", "화", "수", "목", "금", "토"];
+
+  return Array.from({ length: totalDays }, (_, i) => {
+    let date = "";
+    if (start) {
+      // DB에 연도가 없어서 2026으로 고정
+      const d = new Date(2026, Number(start[1]) - 1, Number(start[2]) + i);
+      date = `${d.getMonth() + 1}/${d.getDate()}(${weekNames[d.getDay()]})`;
+    }
+
+    let desc = "현지 일정";
+    if (i === 0) desc = "출발 및 이동";
+    else if (i === totalDays - 1) desc = "귀국 이동";
+
+    return { day: `${i + 1}일차`, date, desc };
+  });
+}
+
 function normalizeServerBooking(row) {
   if (!row || typeof row !== "object") return null;
 
@@ -160,11 +185,7 @@ function normalizeServerBooking(row) {
     route: formatPeopleRoute(row),
     bookingNumber: row.reservation_no || String(row.reservation_id),
     isOpen: false,
-    itinerary: [
-      { day: "1일차", date: createdDate, desc: "출발 및 이동" },
-      { day: "2일차", date: "", desc: "현지 일정" },
-      { day: "3일차", date: "", desc: "귀국 이동" },
-    ],
+    itinerary: makeItinerary(row.period_text),
     productPrice,
     discountPrice,
     totalPrice,
@@ -358,7 +379,7 @@ export default function BookingList() {
                         <button
                           type="button"
                           className={`detailToggleBtn ${item.isOpen ? "is-filled" : "is-outline"}`}
-                          onClick={() => toggleDetail(item.id)}            
+                          onClick={() => toggleDetail(item.id)}
                         >
                           <span>상세 내역 확인</span>
                           <FontAwesomeIcon

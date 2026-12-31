@@ -102,6 +102,22 @@ function MemberInfo() {
       return;
     }
 
+    // 실제로 있는 날짜인지 확인
+    const year = Number(formData.birth.slice(0, 4));
+    const month = Number(formData.birth.slice(4, 6));
+    const day = Number(formData.birth.slice(6, 8));
+    const birthDate = new Date(year, month - 1, day);
+
+    const isRealDate =
+      birthDate.getFullYear() === year &&
+      birthDate.getMonth() === month - 1 &&
+      birthDate.getDate() === day;
+
+    if (!isRealDate || year < 1900 || birthDate > new Date()) {
+      alert("생년월일을 정확히 입력해주세요. (예: 19001022)");
+      return;
+    }
+
     const formattedBirth = `${formData.birth.slice(0, 4)}-${formData.birth.slice(4, 6)}-${formData.birth.slice(6, 8)}`;
 
     const payload = {
@@ -125,7 +141,7 @@ function MemberInfo() {
     };
 
     try {
-      await axios.post("http://localhost:9070/members", payload);
+      await axios.post("https://port-0-hanatour-back-my70aku36714af30.sel3.cloudtype.app/members", payload);
       alert("회원가입이 완료되었습니다!");
       navigate("/login");
     } catch (err) {
