@@ -1,6 +1,6 @@
 .admin_wrap .admin_header {
   width: 100%;
-  background-color: #ccc;
+  background-color: #E9E4F3;
   display: flex;
   justify-content: space-between;
   padding: 10px;
@@ -11,6 +11,7 @@
 .admin_wrap .admin_header button {
   font-weight: bold;
   font-size: 22px;
+  color: #5E2BB8;
 }
 .admin_wrap .admin_body {
   display: grid;
@@ -24,7 +25,7 @@
   gap: 8px;
   padding: 24px 10px;
   box-sizing: border-box;
-  background-color: #ccc;
+  background-color: #E9E4F3;
 }
 .admin_wrap .admin_body .admin_nav a {
   padding: 12px;
@@ -32,14 +33,14 @@
   font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
-  color: #444;
+  color: #5E2BB8;
   text-decoration: none;
 }
 .admin_wrap .admin_body .admin_nav a:hover {
   background-color: #bbb;
 }
 .admin_wrap .admin_body .admin_nav a.active {
-  background-color: #444;
+  background-color: #5E2BB8;
   color: #fff;
 }
 .admin_wrap .admin_body .admin_content {

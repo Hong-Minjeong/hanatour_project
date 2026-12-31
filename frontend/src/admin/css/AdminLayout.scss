@@ -1,4 +1,4 @@
-$color: #ccc;
+$color: #E9E4F3;
 
 .admin_wrap {
   .admin_header {
@@ -14,8 +14,8 @@ $color: #ccc;
     button {
       font-weight: bold;
       font-size: 22px;
+      color: #5E2BB8;
     }
-
   }
 
   .admin_body {
@@ -38,7 +38,7 @@ $color: #ccc;
         font-size: 18px;
         font-weight: 600;
         line-height: 1.4; // 줄간격
-        color: #444;
+        color: #5E2BB8;
         text-decoration: none;
 
         &:hover {
@@ -47,7 +47,7 @@ $color: #ccc;
 
         // 선택한 메뉴
         &.active {
-          background-color: #444;
+          background-color: #5E2BB8;
           color: #fff;
         }
       }

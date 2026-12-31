@@ -1,4 +1,4 @@
-@mixin adBtn($bc: #222, $c: #fff) {
+@mixin adBtn($bc: #5E2BB8, $c: #fff) {
   display: block;
   padding: 8px 20px;
   background-color: $bc;
@@ -8,6 +8,10 @@
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+
+  &:hover{
+    filter: brightness(0.9);
+  }
 }
 
 .adProductList {
@@ -50,7 +54,7 @@
     }
 
     thead {
-      background-color: #d9d9d9;
+      background-color: #E9E4F3;
       border-top: 1px solid #666;
       border-bottom: 1px solid #666;
 
@@ -105,7 +109,7 @@
         }
 
         .deleteBtn {
-          @include adBtn(#888);
+          @include adBtn(#E9E4F3,#333333);
           width: 96px;
           margin: 10px auto 0;
         }

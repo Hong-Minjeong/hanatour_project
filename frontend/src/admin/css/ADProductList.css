@@ -14,13 +14,18 @@
 .adProductList .listHead .addBtn {
   display: block;
   padding: 8px 20px;
-  background-color: #222;
+  background-color: #5E2BB8;
   color: #fff;
   border: none;
   border-radius: 20px;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+}
+.adProductList .listHead .addBtn:hover {
+  filter: brightness(0.9);
+}
+.adProductList .listHead .addBtn {
   padding: 10px 26px;
 }
 .adProductList table {
@@ -41,7 +46,7 @@
   border-left: none;
 }
 .adProductList table thead {
-  background-color: #d9d9d9;
+  background-color: #E9E4F3;
   border-top: 1px solid #666;
   border-bottom: 1px solid #666;
 }
@@ -81,26 +86,36 @@
 .adProductList table tbody .manage .btn {
   display: block;
   padding: 8px 20px;
-  background-color: #222;
+  background-color: #5E2BB8;
   color: #fff;
   border: none;
   border-radius: 20px;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+}
+.adProductList table tbody .manage .btn:hover {
+  filter: brightness(0.9);
+}
+.adProductList table tbody .manage .btn {
   width: 96px;
   margin: 0 auto;
 }
 .adProductList table tbody .manage .deleteBtn {
   display: block;
   padding: 8px 20px;
-  background-color: #888;
-  color: #fff;
+  background-color: #E9E4F3;
+  color: #333333;
   border: none;
   border-radius: 20px;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+}
+.adProductList table tbody .manage .deleteBtn:hover {
+  filter: brightness(0.9);
+}
+.adProductList table tbody .manage .deleteBtn {
   width: 96px;
   margin: 10px auto 0;
 }/*# sourceMappingURL=ADProductList.css.map */

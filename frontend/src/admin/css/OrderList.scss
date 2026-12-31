@@ -1,7 +1,5 @@
 @charset "utf-8";
 
-@use './ADProductList.scss' as *;
-
 .adminPageTitle {
   font-size: 20px;
   font-weight: 700;
@@ -21,7 +19,7 @@
 
     thead {
       height: 130px;
-      background: #d9d9d9;
+      background: #E9E4F3;
       border-top: 1px solid #333;
       border-bottom: 1px solid #333;
       font-weight: bold;
@@ -96,11 +94,12 @@
       color: #333;
       font-size: 13px;
       cursor: pointer;
+      border-radius: 4px;
 
       &.is-active {
-        background: #777;
-        border-color: #777;
-        color: #fff;
+        background: #E9E4F3;
+        border-color: #E9E4F3;
+        color: #5E2BB8;
         font-weight: 700;
       }
 

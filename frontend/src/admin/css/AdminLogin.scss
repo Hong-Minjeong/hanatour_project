@@ -13,13 +13,13 @@
     font-size: 68px;
     line-height: 1.3;
     text-align: center;
-    color: #333;
+    color: #5E2BB8;
   }
 
   form {
     margin-top: 50px;
     padding: 70px 0;
-    border: 1px solid #333;
+    border: 1px solid #5E2BB8;
     border-radius: 30px; 
 
     .loginFromWrap {
@@ -37,12 +37,12 @@
         margin-bottom: 25px;
         padding: 0 50px; 
         box-sizing: border-box; 
-        border: 1px solid #888;
+        border: 1px solid #5E2BB8;
         border-radius: 6px;
         font-size: 22px;
 
         &::placeholder {
-          color: #888;
+          color: #5E2BB8;
         }
       }
 
@@ -52,6 +52,7 @@
         gap: 8px;
         margin-bottom: 40px;
         font-size: 22px;
+        color: #5E2BB8;
 
         input {
           width: 24px;
@@ -69,7 +70,7 @@
         height: 70px;
         border: 0;
         border-radius: 6px;
-        background-color: #333;
+        background-color: #5E2BB8;
         color: #fff;
         font-size: 28px;
         font-weight: 700;
