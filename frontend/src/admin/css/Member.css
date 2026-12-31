@@ -54,6 +54,40 @@
 .adminMemberList .adminBoardTable tbody tr:nth-child(even) {
   background: #e3e3e3;
 }
+.adminMemberList .adminBoardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+.adminMemberList .adminPagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.adminMemberList .adminPagination .pageNumBtn,
+.adminMemberList .adminPagination .pageNextBtn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+.adminMemberList .adminPagination .pageNumBtn.is-active,
+.adminMemberList .adminPagination .pageNextBtn.is-active {
+  background: #777;
+  border-color: #777;
+  color: #fff;
+  font-weight: 700;
+}
+.adminMemberList .adminPagination .pageNumBtn:disabled,
+.adminMemberList .adminPagination .pageNextBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 
 /* ==========================================
     주문내역 (OrderList)
@@ -106,4 +140,38 @@
 }
 .adminOrderList .adminBoardTable tbody tr:last-child th:last-child {
   border-right: none;
+}
+.adminOrderList .adminBoardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+}
+.adminOrderList .adminPagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.adminOrderList .adminPagination .pageNumBtn,
+.adminOrderList .adminPagination .pageNextBtn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+.adminOrderList .adminPagination .pageNumBtn.is-active,
+.adminOrderList .adminPagination .pageNextBtn.is-active {
+  background: #777;
+  border-color: #777;
+  color: #fff;
+  font-weight: 700;
+}
+.adminOrderList .adminPagination .pageNumBtn:disabled,
+.adminOrderList .adminPagination .pageNextBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }/*# sourceMappingURL=Member.css.map */

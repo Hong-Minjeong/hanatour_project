@@ -11,49 +11,97 @@
     회원관리 목록 (MemberList)
    ========================================== */
 
-.adminMemberList{
-  background:#fff;
+.adminMemberList {
+  background: #fff;
   color: #333;
 
-  .adminBoardTable{
+  .adminBoardTable {
     width: 100%;
     border-collapse: collapse;
-    font-size:20px;
-    thead{
-      height:130px;
-      background:#d9d9d9;
-      border-top:1px solid #333;
-      border-bottom:1px solid #333;
-      font-weight:bold;
-      th{
-        align-content:center;
-        border-right:1px solid #333;
-        &:last-child{border-right:none;}
+    font-size: 20px;
+
+    thead {
+      height: 130px;
+      background: #d9d9d9;
+      border-top: 1px solid #333;
+      border-bottom: 1px solid #333;
+      font-weight: bold;
+
+      th {
+        align-content: center;
+        border-right: 1px solid #333;
+
+        &:last-child {
+          border-right: none;
+        }
       }
-      tr:last-child{
-        th{
-          border-top:1px solid #333;
-          border-right:1px solid #333;
+
+      tr:last-child {
+        th {
+          border-top: 1px solid #333;
+          border-right: 1px solid #333;
         }
       }
     }
-    tbody{
-      border-bottom:1px solid #333;
-      font-size:16px;
-      tr{height:66px;
-        th{
-          align-content:center;
-          border-right:1px solid #333;
-          border-bottom:1px solid #999;
-          &:last-child{
-            border-right:none;
+
+    tbody {
+      border-bottom: 1px solid #333;
+      font-size: 16px;
+
+      tr {
+        height: 66px;
+
+        th {
+          align-content: center;
+          border-right: 1px solid #333;
+          border-bottom: 1px solid #999;
+
+          &:last-child {
+            border-right: none;
           }
         }
-        &:nth-child(even){
-          background:#e3e3e3;
+
+        &:nth-child(even) {
+          background: #e3e3e3;
         }
       }
+    }
+  }
 
+  .adminBoardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 24px;
+  }
+
+  .adminPagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .pageNumBtn,
+    .pageNextBtn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #d9d9d9;
+      background: #fff;
+      color: #333;
+      font-size: 13px;
+      cursor: pointer;
+
+      &.is-active {
+        background: #777;
+        border-color: #777;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
     }
   }
 }
@@ -62,52 +110,103 @@
     주문내역 (OrderList)
    ========================================== */
 
-.adminOrderList{
-  background:#fff;
+.adminOrderList {
+  background: #fff;
   color: #333;
 
-  .adminBoardTable{
+  .adminBoardTable {
     width: 100%;
     border-collapse: collapse;
-    font-size:20px;
-    thead{
-      height:130px;
-      background:#d9d9d9;
-      border-top:1px solid #333;
-      border-bottom:1px solid #333;
-      font-weight:bold;
-      th{
-        align-content:center;
-        border-right:1px solid #333;
-        &:last-child{border-right:none;}
+    font-size: 20px;
+
+    thead {
+      height: 130px;
+      background: #d9d9d9;
+      border-top: 1px solid #333;
+      border-bottom: 1px solid #333;
+      font-weight: bold;
+
+      th {
+        align-content: center;
+        border-right: 1px solid #333;
+
+        &:last-child {
+          border-right: none;
+        }
       }
-      tr:last-child{
-        th{
-          border-top:1px solid #333;
-          border-right:1px solid #333;
-          &:last-child{
-            border-right:none;
+
+      tr:last-child {
+        th {
+          border-top: 1px solid #333;
+          border-right: 1px solid #333;
+
+          &:last-child {
+            border-right: none;
           }
         }
       }
     }
-    tbody{
-      height:66px;
-      border-bottom:1px solid #333;
-      font-size:16px;
-      th{
-        align-content:center;
-        border-right:1px solid #333;
-        &:last-child{border-right:none;}
+
+    tbody {
+      height: 66px;
+      border-bottom: 1px solid #333;
+      font-size: 16px;
+
+      th {
+        align-content: center;
+        border-right: 1px solid #333;
+
+        &:last-child {
+          border-right: none;
+        }
       }
-      tr:last-child{
-        th{
-          border-top:1px solid #333;
-          border-right:1px solid #333;
-          &:last-child{
-            border-right:none;
+
+      tr:last-child {
+        th {
+          border-top: 1px solid #333;
+          border-right: 1px solid #333;
+
+          &:last-child {
+            border-right: none;
           }
         }
+      }
+    }
+  }
+
+  .adminBoardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .adminPagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .pageNumBtn,
+    .pageNextBtn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #d9d9d9;
+      background: #fff;
+      color: #333;
+      font-size: 13px;
+      cursor: pointer;
+
+      &.is-active {
+        background: #777;
+        border-color: #777;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
       }
     }
   }
