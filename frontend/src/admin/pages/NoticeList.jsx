@@ -83,6 +83,12 @@ export default function NoticeList() {
     }
   };
 
+  // 새로 생성된 오늘날짜의 글에 new 표시
+  const isNew = (createdAt) => {
+    if (!createdAt) return false;
+    return new Date(createdAt).toDateString() === new Date().toDateString();
+  };
+
   if (loading) {
     return (
       <section className="adminNoticeList">
@@ -131,8 +137,9 @@ export default function NoticeList() {
           ) : (
             pagedNotices.map((item) => {
               const checked = selectedIds.includes(item.notice_id);
+              const d = new Date(item.created_at);
               const shortDate = item.created_at
-                ? String(item.created_at).slice(2, 10)
+                ? `${String(d.getFullYear()).slice(2)}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
                 : "";
 
               return (
@@ -154,7 +161,11 @@ export default function NoticeList() {
                       state={{ notice: item }}
                       className="noticeTitleLink"
                     >
-                      {item.title}
+                      <span className="noticeTitleText">{item.title}</span>
+                      {item.file_path && (
+                        <span className="clipIcon" role="img" aria-label="첨부 이미지 있음">📄</span>
+                      )}
+                      {isNew(item.created_at) && <span className="newBadge">NEW</span>}
                     </Link>
                   </td>
                   <td className="colAuthor">관리자</td>

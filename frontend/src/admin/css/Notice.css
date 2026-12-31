@@ -67,7 +67,7 @@
   color: #111;
   text-decoration: none;
 }
-.adminNoticeList .adminBoardTable .noticeTitleLink:hover {
+.adminNoticeList .adminBoardTable .noticeTitleLink:hover .noticeTitleText {
   text-decoration: underline;
 }
 .adminNoticeList .adminBoardTable .colAuthor {
@@ -123,6 +123,29 @@
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.newBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.clipIcon {
+  margin-left: 6px;
+  color: #888;
+  font-size: 13px;
+}
+
+.noticeTextareaContent {
+  font-family: inherit;
 }
 
 /* ==========================================

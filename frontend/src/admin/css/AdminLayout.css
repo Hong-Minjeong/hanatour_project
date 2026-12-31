@@ -21,13 +21,26 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  gap: 10px;
-  padding: 24px;
+  gap: 8px;
+  padding: 24px 10px;
+  box-sizing: border-box;
   background-color: #ccc;
 }
 .admin_wrap .admin_body .admin_nav a {
+  padding: 12px;
+  border-radius: 6px;
   font-size: 18px;
   font-weight: 600;
+  line-height: 1.4;
+  color: #444;
+  text-decoration: none;
+}
+.admin_wrap .admin_body .admin_nav a:hover {
+  background-color: #bbb;
+}
+.admin_wrap .admin_body .admin_nav a.active {
+  background-color: #444;
+  color: #fff;
 }
 .admin_wrap .admin_body .admin_content {
   min-width: 0;
