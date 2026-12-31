@@ -9,54 +9,125 @@
   margin-bottom: 24px;
 }
 
-.adminOrderList{
-  background:#fff;
+.adminOrderList {
+  background: #fff;
   color: #333;
 
-  .adminBoardTable{
+  .adminBoardTable {
     width: 100%;
     border-collapse: collapse;
-    font-size:20px;
-    text-align:center;
-    thead{
-      height:130px;
-      background:#d9d9d9;
-      border-top:1px solid #333;
-      border-bottom:1px solid #333;
-      font-weight:bold;
-      th{
-        align-content:center;
-        border-right:1px solid #333;
-        &:last-child{border-right:none;}
+    font-size: 20px;
+    text-align: center;
+
+    thead {
+      height: 130px;
+      background: #d9d9d9;
+      border-top: 1px solid #333;
+      border-bottom: 1px solid #333;
+      font-weight: bold;
+
+      th {
+        align-content: center;
+        border-right: 1px solid #333;
+
+        &:last-child {
+          border-right: none;
+        }
       }
-      tr:last-child{
-        th{
-          border-top:1px solid #333;
-          border-right:1px solid #333;
-          &:last-child{
-            border-right:none;
+
+      tr:last-child {
+        th {
+          border-top: 1px solid #333;
+          border-right: 1px solid #333;
+
+          &:last-child {
+            border-right: none;
           }
         }
       }
     }
-    tbody{
-      height:66px;
-      border-bottom:1px solid #333;
-      font-size:16px;
-      td{
-        align-content:center;
-        border-right:1px solid #333;
-        &:last-child{border-right:none;}
+
+    tbody {
+      height: 66px;
+      border-bottom: 1px solid #333;
+      font-size: 16px;
+
+      td {
+        align-content: center;
+        border-right: 1px solid #333;
+
+        &:last-child {
+          border-right: none;
+        }
       }
-      tr:last-child{
-        td{
-          border-top:1px solid #333;
-          border-right:1px solid #333;
-          &:last-child{
-            border-right:none;
+
+      tr:last-child {
+        td {
+          border-top: 1px solid #333;
+          border-right: 1px solid #333;
+
+          &:last-child {
+            border-right: none;
           }
         }
       }
+    }
+  }
+
+  .adminBoardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  .adminPagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .pageNumBtn,
+    .pageNextBtn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #d9d9d9;
+      background: #fff;
+      color: #333;
+      font-size: 13px;
+      cursor: pointer;
+
+      &.is-active {
+        background: #777;
+        border-color: #777;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    }
+  }
+
+  .adminBoardActions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .iconActionBtn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    color: #222;
+    cursor: pointer;
+    padding: 4px;
+
+    &:hover {
+      opacity: 0.65;
     }
   }
 }

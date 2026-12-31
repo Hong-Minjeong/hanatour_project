@@ -161,4 +161,55 @@
 }
 .adminOrderList .adminBoardTable tbody tr:last-child td:last-child {
   border-right: none;
+}
+.adminOrderList .adminBoardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.adminOrderList .adminPagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.adminOrderList .adminPagination .pageNumBtn,
+.adminOrderList .adminPagination .pageNextBtn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+.adminOrderList .adminPagination .pageNumBtn.is-active,
+.adminOrderList .adminPagination .pageNextBtn.is-active {
+  background: #777;
+  border-color: #777;
+  color: #fff;
+  font-weight: 700;
+}
+.adminOrderList .adminPagination .pageNumBtn:disabled,
+.adminOrderList .adminPagination .pageNextBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.adminOrderList .adminBoardActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.adminOrderList .iconActionBtn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #222;
+  cursor: pointer;
+  padding: 4px;
+}
+.adminOrderList .iconActionBtn:hover {
+  opacity: 0.65;
 }/*# sourceMappingURL=OrderList.css.map */
